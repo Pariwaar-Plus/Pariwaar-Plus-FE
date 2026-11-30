@@ -414,34 +414,37 @@ export default function HomePage() {
 
       {/* =========== CALL NOW =========== */}
       <section className="bg-[#2B1A12]">
-        <ContainerWrapper className="py-0! pt-14! flex gap-12 justify-center">
+        <ContainerWrapper className="md:py-0! md:pt-14! flex flex-col items-center  lg:flex-row  gap-12 justify-center">
           <Image
             src="/phone.png"
             alt="Phone"
             width={399}
             height={467}
             unoptimized
+            className="w-72 lg:w-99.75 lg:h-116.75 h-auto"
           />
-          <div className="max-w-2xl text-white">
-            <h2 className="text-6xl font-playfair font-bold text-[#FDE7D3]">
+          <div className="mb-12 max-w-2xl text-white md:text-center lg:text-start">
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-playfair font-bold text-[#FDE7D3]">
               Give us a call, and we will handle everything.
             </h2>
 
-            <div className="flex items-center gap-2 mt-4">
+            <div className="flex items-center md:justify-center lg:justify-start gap-2 mt-4">
               <div className="h-2 w-2 rounded-full bg-[#A45106]"></div>
-              <p className="text-[#A45106]">OUR CARE LINE IS OPEN 24/7</p>
+              <p className="text-[#A45106] text-sm md:text-lg">
+                OUR CARE LINE IS OPEN 24/7
+              </p>
             </div>
 
-            <h1 className="text-7xl font-playfair font-bold text-[#FDE7D3]">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-playfair font-bold text-[#FDE7D3]">
               98XXXXXXXX
             </h1>
 
-            <p className="my-4">
+            <p className="my-4 md:text-lg">
               One number for doctors, medicines, emergencies and daily visits —
               guaranteeing the health and longevity of your family.
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex md:justify-center lg:justify-start items-center gap-3">
               <button className="bg-[#1F0D04] text-white font-semibold py-3 px-8 rounded-full mt-4">
                 Call Now
               </button>
@@ -456,9 +459,9 @@ export default function HomePage() {
 
       {/* =========== HOW IT WORKS =========== */}
       <section className="bg-[#F8EEDF]">
-        <ContainerWrapper className="flex gap-6">
+        <ContainerWrapper className="flex flex-col lg:flex-row gap-6">
           {/* left side */}
-          <div className="w-[50%]">
+          <div className="w-full xl:w-[50%]">
             <div className="flex items-center gap-2">
               <div className="w-6 h-0.5 bg-[#E07B22]"></div>
               <h4 className="text-[#2B1203] text-sm font-medium">
@@ -466,7 +469,7 @@ export default function HomePage() {
               </h4>
             </div>
 
-            <h1 className="mt-1 mb-4 text-[#2B1203] text-7xl font-playfair font-bold max-w-xl ">
+            <h1 className="mt-1 mb-4 text-[#2B1203] text-4xl lg:text-6xl 2xl:text-7xl font-playfair font-bold max-w-xl ">
               A little <span className="italic text-[#E07B22]">care</span> goes
               a long way.
             </h1>
@@ -487,7 +490,7 @@ export default function HomePage() {
                     <span className="text-[#2B1203] font-bold">{item.id}</span>
                   </div>
                   <div>
-                    <h2 className="text-lg leading-5 font-semibold text-[#2B1203]">
+                    <h2 className="md:text-lg leading-5 font-semibold text-[#2B1203]">
                       {item.title}
                     </h2>
                     <p className="text-[#3D1A04D9]/85 text-sm xl:max-w-lg 2xl:max-w-2xl">
@@ -500,8 +503,8 @@ export default function HomePage() {
           </div>
 
           {/* right side */}
-          <div className="w-[50%] border border-white/70 rounded-4xl bg-[#FFF8F1]/72 backdrop-blur-xl shadow-[0px_28px_60px_-10px_#3D1A0424] p-8 space-y-6">
-            <h1 className="font-playfair text-center font-bold text-3xl text-[#2B1203]">
+          <div className="w-full xl:w-[50%] border border-white/70 rounded-4xl bg-[#FFF8F1]/72 backdrop-blur-xl shadow-[0px_28px_60px_-10px_#3D1A0424] p-6 md:p-8 space-y-6">
+            <h1 className="font-playfair text-center font-bold text-lg lg:text-3xl text-[#2B1203]">
               What is included in every plan
             </h1>
 
@@ -522,7 +525,7 @@ export default function HomePage() {
                     className="bg-[#E07B2238]/22"
                   />
                   <div>
-                    <h2 className="text-lg font-semibold text-[#2B1203]">
+                    <h2 className="md:text-lg font-semibold text-[#2B1203]">
                       {item.title}
                     </h2>
                     <p className="text-[#3D1A04D9]/85 text-sm">
@@ -539,18 +542,18 @@ export default function HomePage() {
       {/* =========== FEATURES =========== */}
       <section className="bg-[#FBF3E8]">
         <ContainerWrapper className="py-20!">
-          <h4 className="text-sm text-[#D9692B]">FEATURES</h4>
+          <h4 className="text-xs md:text-sm text-[#D9692B]">FEATURES</h4>
 
-          <h2 className="text-6xl font-playfair font-semibold max-w-4xl mb-3">
+          <h2 className="text-4xl md:text-6xl font-playfair font-semibold max-w-4xl mb-3">
             Everything your parents need,{" "}
             <span className="text-[#D9692B] italic">coordinated</span> for you
           </h2>
-          <p className="text-[#6B5548] text-lg max-w-2xl">
+          <p className="text-[#6B5548] md:text-lg max-w-2xl">
             Pariwaar+ is built around the real challenges NRN families face —
             language, distance, trust, and urgency.
           </p>
 
-          <div className="grid grid-cols-3 gap-4 mt-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3   gap-4 mt-8">
             {Features.map((feature) => (
               <div
                 key={feature.id}
@@ -575,7 +578,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="border border-[#EAE0D5] bg-[#FFF1E9CC]/80 p-6 rounded-lg flex items-center justify-between mt-12">
+          <div className="border border-[#EAE0D5] bg-[#FFF1E9CC]/80 p-6 rounded-lg flex flex-col md:flex-row items-center justify-between mt-12">
             <div className="flex items-center gap-2">
               <Image src="/fcheck.png" alt="fcheck" width={32} height={32} />
               <p>
@@ -603,10 +606,10 @@ export default function HomePage() {
               FAMILY STORIES
               <span className="flex-1 h-px bg-[#E07A38]" />
             </h4>
-            <h2 className="text-6xl font-medium font-playfair text-[#1C3128]">
+            <h2 className="text-4xl md:text-6xl font-medium font-playfair text-[#1C3128]">
               Miles apart. Closer than ever.
             </h2>
-            <p className="text-[#57534E] text-lg max-w-lg mx-auto">
+            <p className="text-[#57534E] md:text-lg max-w-lg mx-auto">
               Hear how Pariwaar+ brings comfort, care, and peace of mind to
               families across the world.
             </p>
@@ -628,7 +631,10 @@ export default function HomePage() {
           >
             <CarouselContent>
               {CarouselItems.map((item) => (
-                <CarouselItem key={item.id} className="basis-1/3 p-4">
+                <CarouselItem
+                  key={item.id}
+                  className="md:basis-1/2 lg:basis-1/3 p-2 md:p-4"
+                >
                   <div className="h-full bg-white/90 shadow-md shadow-[#B8896614]/8 p-8 rounded-4xl flex flex-col justify-between gap-6">
                     <div className="space-y-6">
                       <div className="flex items-center gap-1 text-[#E07A38]">
@@ -688,17 +694,17 @@ export default function HomePage() {
 
       {/* =========== FAQs =========== */}
       <section className="bg-[#F8EEDF]">
-        <ContainerWrapper className="flex items-center justify-between">
+        <ContainerWrapper className="flex flex-col space-y-20 lg:flex-row items-center justify-between">
           {/* left side */}
-          <div className="w-[50%] space-y-4">
+          <div className="w-full lg:w-[50%] space-y-4">
             <div className="flex items-center gap-2">
-              <h4 className="text-sm text-[#D4733A] font-medium">
+              <h4 className="text-xs md:text-sm text-[#D4733A] font-medium">
                 HOW IT WORKS
               </h4>
               <div className="w-12 h-px bg-[#E07B22]"></div>
             </div>
 
-            <h2 className="text-6xl font-playfair font-medium max-w-lg text-[#153A2F]">
+            <h2 className="text-4xl md:text-6xl font-playfair font-medium lg:max-w-lg text-[#153A2F]">
               Questions we hear most
             </h2>
 
@@ -707,7 +713,7 @@ export default function HomePage() {
             </p>
 
             <div className="bg-[#E1EDE5] border border-[#CDE1D3] w-fit py-2 px-4 rounded-2xl">
-              <p className="flex items-center gap-1">
+              <p className="text-sm flex items-center gap-1">
                 support@pariwaarplus.com.np <ArrowRight size={14} />
               </p>
             </div>
@@ -722,39 +728,45 @@ export default function HomePage() {
           </div>
 
           {/* right side */}
-          <div className="w-[50%] bg-[#FAF4EDE5] border border-[#EACFB8] p-6 rounded-2xl shadow-[0_4px_24px_0_#D4733A0F]">
+          <div className="w-full lg:w-[50%] bg-[#FAF4EDE5] border border-[#EACFB8] p-6 rounded-2xl shadow-[0_4px_24px_0_#D4733A0F]">
             <Accordion type="single" collapsible>
               {Faqs.map((faq) => (
                 <AccordionItem
                   key={faq.id}
                   value={`item-${faq.id}`}
                   className="
-  border-0 border-b border-[#EACFB8]
-  py-2
-  data-[state=open]:border
-  data-[state=open]:rounded-2xl
-  data-[state=open]:p-5
-  data-[state=open]:bg-[#F8ECE1]
-  data-[state=open]:border-[#E9CCA499]/60
-  data-[state=open]:shadow-[0_4px_16px_0_#D4733A1A]
-  [&:has(+[data-state=open])]:border-b-0
-"
+    border-0 border-b border-[#EACFB8]
+    py-2
+    data-[state=open]:border
+    data-[state=open]:rounded-2xl
+    data-[state=open]:bg-[#F8ECE1]
+    data-[state=open]:border-[#E9CCA499]/60
+    data-[state=open]:shadow-[0_4px_16px_0_#D4733A1A]
+    [&:has(+[data-state=open])]:border-b-0
+  "
                 >
                   <AccordionTrigger
-                    className="text-lg font-medium text-[#153A2F] font-playfair hover:no-underline cursor-pointer
-            **:data-[slot=accordion-trigger-icon]:ml-auto
-            **:data-[slot=accordion-trigger-icon]:rounded-full
-            **:data-[slot=accordion-trigger-icon]:size-9
-            **:data-[slot=accordion-trigger-icon]:p-2
-            **:data-[slot=accordion-trigger-icon]:bg-[#F8ECE1]
-            **:data-[slot=accordion-trigger-icon]:text-[#D4733A]
-            **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:bg-[#D4733A]
-            **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:text-white"
+                    className="
+    md:text-lg font-medium text-[#153A2F] font-playfair
+    hover:no-underline cursor-pointer
+    data-[state=open]:px-5
+    data-[state=open]:pt-5
+    data-[state=open]:pb-2
+    **:data-[slot=accordion-trigger-icon]:ml-auto
+    **:data-[slot=accordion-trigger-icon]:rounded-full
+    **:data-[slot=accordion-trigger-icon]:size-8
+    md:**:data-[slot=accordion-trigger-icon]:size-9
+    **:data-[slot=accordion-trigger-icon]:p-2
+    **:data-[slot=accordion-trigger-icon]:bg-[#F8ECE1]
+    **:data-[slot=accordion-trigger-icon]:text-[#D4733A]
+    **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:bg-[#D4733A]
+    **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:text-white
+  "
                   >
                     {faq.question}
                   </AccordionTrigger>
 
-                  <AccordionContent className="text-[#475450]">
+                  <AccordionContent className="text-[#475450] px-5 pb-5">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
@@ -771,21 +783,36 @@ export default function HomePage() {
         </ContainerWrapper>
       </section>
 
-      <section className="bg-[#271912] py-12">
+      {/* =========== CALL TO ACTION =========== */}
+      <section className="bg-[#271912] py-12 relative">
+        <Image
+          src="/footerlove.png"
+          alt="footer love"
+          width={250}
+          height={250}
+          className="absolute top-0 left-0"
+        />
+        <Image
+          src="/footerhome.png"
+          alt="footer home"
+          width={350}
+          height={350}
+          className="absolute top-0 right-0"
+        />
         <ContainerWrapper className="text-center space-y-5">
-          <h2 className="text-[#FAF5EF] text-5xl font-medium font-playfair">
+          <h2 className="text-[#FAF5EF] text-4xl md:text-5xl lg:text-6xl md:max-w-2xl md:mx-auto lg:max-w-full font-medium font-playfair">
             Start caring from wherever you are.
           </h2>
-          <p className="text-[#D2C5BC] text-base">
+          <p className="text-[#D2C5BC] text-base lg:text-lg">
             Join thousands of NRN families who rest easier every night, knowing
             आमाबुवा are looked after.
           </p>
 
-          <div className="flex items-center gap-4 justify-center">
-            <button className="bg-[#FBF7F2] shadow-[2px_1px_2px_0_#0000000D] py-2 px-6 rounded-4xl">
+          <div className="flex flex-col space-y-4 md:flex-row md:space-y-0 md:gap-4 w-full md:w-auto items-center justify-center">
+            <button className="w-full md:w-auto bg-[#FBF7F2] shadow-[2px_1px_2px_0_#0000000D] py-2 px-6 rounded-4xl">
               Create Your Account
             </button>
-            <button className="border border-[#FAF5EF] text-[#FAF5EF] py-2 px-6 rounded-4xl ">
+            <button className="w-full md:w-auto border border-[#FAF5EF] text-[#FAF5EF] py-2 px-6 rounded-4xl ">
               Learn More First
             </button>
           </div>
