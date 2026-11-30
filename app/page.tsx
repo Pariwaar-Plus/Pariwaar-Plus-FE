@@ -20,6 +20,12 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowRight, Bookmark, Menu, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const HowItWorksList = [
   {
@@ -176,6 +182,45 @@ const CarouselItems = [
     location: "New York, USA",
     review:
       "“Managing my father&apos;s care from abroad was difficult. Now, I can follow his health updates and medication without constantly worrying.”",
+  },
+];
+
+const Faqs = [
+  {
+    id: 1,
+    question: "How are care companions selected and trained?",
+    answer:
+      "Every companion goes through a careful selection process, including background verification, experience assessment, and training to ensure your family receives reliable and compassionate care.",
+  },
+  {
+    id: 2,
+    question: "Is my parents' health data private and secure?",
+    answer:
+      "Absolutely. We use encrypted systems to store and transmit health data, ensuring that only authorized family members and healthcare providers can access it.",
+  },
+  {
+    id: 3,
+    question: "What if my parents speak only Nepali or a local dialect?",
+    answer:
+      "All our care companions are fluent in Nepali, and we also provide support for local dialects to ensure clear communication and comfort for your parents.",
+  },
+  {
+    id: 4,
+    question: "What happens during a medical emergency?",
+    answer:
+      "In case of an emergency, our local response team is dispatched immediately. We also provide real-time alerts to family members abroad, ensuring quick action and support.",
+  },
+  {
+    id: 5,
+    question: "Which cities in Nepal are currently covered?",
+    answer:
+      "We currently operate in major cities across Nepal, including Kathmandu, Pokhara, and Lalitpur. Our network is expanding to cover more regions to ensure comprehensive care.",
+  },
+  {
+    id: 6,
+    question: "Can I cancel or pause my plan anytime?",
+    answer:
+      "Yes, we offer flexible plans that can be paused or canceled according to your needs. Please contact our support team for assistance with plan adjustments.",
   },
 ];
 
@@ -638,7 +683,213 @@ export default function HomePage() {
             </div>
           </Carousel>
         </ContainerWrapper>
+        <Separator className="bg-black! max-w-[1700px] mx-auto" />
       </section>
+
+      {/* =========== FAQs =========== */}
+      <section className="bg-[#F8EEDF]">
+        <ContainerWrapper className="flex items-center justify-between">
+          {/* left side */}
+          <div className="w-[50%] space-y-4">
+            <div className="flex items-center gap-2">
+              <h4 className="text-sm text-[#D4733A] font-medium">
+                HOW IT WORKS
+              </h4>
+              <div className="w-12 h-px bg-[#E07B22]"></div>
+            </div>
+
+            <h2 className="text-6xl font-playfair font-medium max-w-lg text-[#153A2F]">
+              Questions we hear most
+            </h2>
+
+            <p className="text-[#475450]">
+              Have more questions? Our Nepal-based team is always happy to help.
+            </p>
+
+            <div className="bg-[#E1EDE5] border border-[#CDE1D3] w-fit py-2 px-4 rounded-2xl">
+              <p className="flex items-center gap-1">
+                support@pariwaarplus.com.np <ArrowRight size={14} />
+              </p>
+            </div>
+
+            <Image
+              src="/faqhome.png"
+              alt="faqhome"
+              width={308}
+              height={141}
+              className="mt-9"
+            />
+          </div>
+
+          {/* right side */}
+          <div className="w-[50%] bg-[#FAF4EDE5] border border-[#EACFB8] p-6 rounded-2xl shadow-[0_4px_24px_0_#D4733A0F]">
+            <Accordion type="single" collapsible>
+              {Faqs.map((faq) => (
+                <AccordionItem
+                  key={faq.id}
+                  value={`item-${faq.id}`}
+                  className="
+  border-0 border-b border-[#EACFB8]
+  py-2
+  data-[state=open]:border
+  data-[state=open]:rounded-2xl
+  data-[state=open]:p-5
+  data-[state=open]:bg-[#F8ECE1]
+  data-[state=open]:border-[#E9CCA499]/60
+  data-[state=open]:shadow-[0_4px_16px_0_#D4733A1A]
+  [&:has(+[data-state=open])]:border-b-0
+"
+                >
+                  <AccordionTrigger
+                    className="text-lg font-medium text-[#153A2F] font-playfair hover:no-underline cursor-pointer
+            **:data-[slot=accordion-trigger-icon]:ml-auto
+            **:data-[slot=accordion-trigger-icon]:rounded-full
+            **:data-[slot=accordion-trigger-icon]:size-9
+            **:data-[slot=accordion-trigger-icon]:p-2
+            **:data-[slot=accordion-trigger-icon]:bg-[#F8ECE1]
+            **:data-[slot=accordion-trigger-icon]:text-[#D4733A]
+            **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:bg-[#D4733A]
+            **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:text-white"
+                  >
+                    {faq.question}
+                  </AccordionTrigger>
+
+                  <AccordionContent className="text-[#475450]">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+
+            <p className="flex items-center gap-1 pt-8 pb-4">
+              Didn&apos;t find answer?{" "}
+              <Link href="#" className="flex items-center gap-2 text-[#D4733A]">
+                Talk to our team <ArrowRight size={14} />
+              </Link>
+            </p>
+          </div>
+        </ContainerWrapper>
+      </section>
+
+      <section className="bg-[#271912] py-12">
+        <ContainerWrapper className="text-center space-y-5">
+          <h2 className="text-[#FAF5EF] text-5xl font-medium font-playfair">
+            Start caring from wherever you are.
+          </h2>
+          <p className="text-[#D2C5BC] text-base">
+            Join thousands of NRN families who rest easier every night, knowing
+            आमाबुवा are looked after.
+          </p>
+
+          <div className="flex items-center gap-4 justify-center">
+            <button className="bg-[#FBF7F2] shadow-[2px_1px_2px_0_#0000000D] py-2 px-6 rounded-4xl">
+              Create Your Account
+            </button>
+            <button className="border border-[#FAF5EF] text-[#FAF5EF] py-2 px-6 rounded-4xl ">
+              Learn More First
+            </button>
+          </div>
+        </ContainerWrapper>
+      </section>
+
+      {/* =========== FOOTER =========== */}
+      <footer className="bg-[#1C100A]">
+        <ContainerWrapper>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 py-12">
+            <div className="space-y-4 col-span-2">
+              <h3 className="font-playfair text-[#FAF4EE] text-2xl font-semibold">
+                Pariwarr <span className="text-[#DE7552]">+</span>
+              </h3>
+              <p className="text-[#A8988E]">
+                Nepal&apos;s trusted health monitoring and care coordination
+                platform for parents of Non-Resident Nepalis worldwide.
+              </p>
+              <div className="flex items-center gap-2">
+                <div className="bg-[#2B1B13] p-3 rounded-xl">
+                  <Image src="/fb.png" alt="fb" width={16} height={16} />
+                </div>
+                <div className="bg-[#2B1B13] p-3 rounded-xl">
+                  <Image src="/x.png" alt="fb" width={16} height={16} />
+                </div>
+                <div className="bg-[#2B1B13] p-3 rounded-xl">
+                  <Image src="/insta.png" alt="fb" width={16} height={16} />
+                </div>
+                <div className="bg-[#2B1B13] p-3 rounded-xl">
+                  <Image src="/yt.png" alt="fb" width={16} height={16} />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-medium mb-2 text-[#EFE4DC]">
+                PRODUCT
+              </h4>
+
+              <div className="flex flex-col gap-1">
+                <Link href={"#"} className="text-[#A8988E]">
+                  Features
+                </Link>
+                <Link href={"#"} className="text-[#A8988E]">
+                  How it Works
+                </Link>
+                <Link href={"#"} className="text-[#A8988E]">
+                  Family Stories
+                </Link>
+                <Link href={"#"} className="text-[#A8988E]">
+                  Mobile App
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-medium mb-2 text-[#EFE4DC]">
+                COMPANY
+              </h4>
+
+              <div className="flex flex-col gap-1">
+                <Link href={"#"} className="text-[#A8988E]">
+                  About Us
+                </Link>
+                <Link href={"#"} className="text-[#A8988E]">
+                  Our Companions
+                </Link>
+                <Link href={"#"} className="text-[#A8988E]">
+                  Careers
+                </Link>
+                <Link href={"#"} className="text-[#A8988E]">
+                  Press
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-medium mb-2 text-[#EFE4DC]">
+                SUPPORT
+              </h4>
+
+              <div className="flex flex-col gap-1">
+                <Link href={"#"} className="text-[#A8988E]">
+                  Help Centre
+                </Link>
+                <Link href={"#"} className="text-[#A8988E]">
+                  FAQ
+                </Link>
+                <Link href={"#"} className="text-[#A8988E]">
+                  Contact Us
+                </Link>
+                <Link href={"#"} className="text-[#A8988E]">
+                  Privacy Policy
+                </Link>
+              </div>
+            </div>
+          </div>
+          <Separator className="my-10 bg-[#2B1B13]" />
+
+          <p className="text-[#7F6F66]">
+            &copy; 2026 Pariwaar+. All rights reserved.
+          </p>
+        </ContainerWrapper>
+      </footer>
     </>
   );
 }
