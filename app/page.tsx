@@ -247,7 +247,7 @@ export default function HomePage() {
     <>
       {/* =========== HERO BG IMAGE =========== */}
       <div
-        className="relative isolate bg-cover bg-center bg-no-repeat"
+        className="relative bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/hero.png')" }}
       >
         <section className="max-w-[1700px] mx-auto pt-24 pb-6 px-4 md:px-8 lg:px-12">
