@@ -246,144 +246,142 @@ export default function HomePage() {
   return (
     <>
       {/* =========== HERO BG IMAGE =========== */}
-      <Image
-        src={"/hero.png"}
-        alt="Hero"
-        width={1920}
-        height={1080}
-        className="w-full h-full object-cover absolute top-0 left-0 -z-10"
-      />
-      <section className="max-w-[1700px] mx-auto pt-24 pb-6 px-4 md:px-8 lg:px-12">
-        {/* =========== NAVBAR =========== */}
-        <header className="fixed top-4 left-0 right-0 z-50 mx-auto max-w-[1700px] px-4 md:px-8 lg:px-12 flex items-center gap-2 sm:gap-4">
-          <nav className="relative flex-1 bg-[#0C0A09B2]/70 backdrop-blur-xl text-white flex items-center justify-between border border-white/24 rounded-full py-2 xl:py-3 px-6 xl:px-8">
-            {/* logo */}
-            <Link href="/" className="flex items-center gap-2">
-              <Image src={"/logo.png"} alt="Logo" width={36} height={36} />
-              <span className="text-xl">
-                Pariwaar<span className="text-yellow-500">+</span>
-              </span>
-            </Link>
+      <div
+        className="relative isolate bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/hero.png')" }}
+      >
+        <section className="max-w-[1700px] mx-auto pt-24 pb-6 px-4 md:px-8 lg:px-12">
+          {/* =========== NAVBAR =========== */}
+          <header className="fixed top-4 left-0 right-0 z-50 mx-auto max-w-[1700px] px-4 md:px-8 lg:px-12 flex items-center gap-2 sm:gap-4">
+            <nav className="relative flex-1 bg-[#0C0A09B2]/70 backdrop-blur-xl text-white flex items-center justify-between border border-white/24 rounded-full py-2 xl:py-3 px-6 xl:px-8">
+              {/* logo */}
+              <Link href="/" className="flex items-center gap-2">
+                <Image src={"/logo.png"} alt="Logo" width={36} height={36} />
+                <span className="text-xl">
+                  Pariwaar<span className="text-yellow-500">+</span>
+                </span>
+              </Link>
 
-            {/* center nav */}
-            <div className="hidden lg:flex items-center gap-8">
-              {[
-                { href: "#how", label: "How It Works" },
-                { href: "#features", label: "What Families Track" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {/* center nav */}
+              <div className="hidden lg:flex items-center gap-8">
+                {[
+                  { href: "#how", label: "How It Works" },
+                  { href: "#features", label: "What Families Track" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
 
-              <Separator orientation="vertical" className="h-5" />
+                <Separator orientation="vertical" className="h-5" />
 
-              {[
-                { href: "#testimonials", label: "FAQS" },
-                { href: "#support", label: "Support" },
-                { href: "#about", label: "About Us" },
-                { href: "#teams", label: "For Teams" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
-                >
-                  {item.label}
-                </Link>
-              ))}
+                {[
+                  { href: "#testimonials", label: "FAQS" },
+                  { href: "#support", label: "Support" },
+                  { href: "#about", label: "About Us" },
+                  { href: "#teams", label: "For Teams" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+
+              {/* right nav */}
+              <div className="hidden lg:flex items-center gap-4">
+                <button className="font-semibold cursor-pointer">
+                  <Link
+                    href={"/login"}
+                    className="relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
+                  >
+                    Login
+                  </Link>
+                </button>
+                <button className="cursor-pointer bg-orange-600 text-white py-3! px-8! rounded-full font-semibold">
+                  Get Started
+                </button>
+              </div>
+
+              {/* mobile menu icon */}
+              <button className="lg:hidden p-2 cursor-pointer">
+                <Menu />
+              </button>
+            </nav>
+
+            {/* bookmark */}
+            <div className="bg-[#0C0A09B2]/70 backdrop-blur-xl text-white flex items-center justify-center border border-white/24 rounded-full p-4">
+              <Bookmark />
+            </div>
+          </header>
+
+          {/* =========== HERO =========== */}
+          <section className="min-h-[calc(100vh-8rem)] flex flex-col justify-center py-12">
+            <div className="space-y-5 flex flex-col justify-center items-center lg:justify-start lg:items-start text-center lg:text-start mx-auto lg:mx-0 w-full lg:max-w-[50%]">
+              <h2 className="font-inter text-[#6EE7B7] font-semibold flex items-center gap-4 text-xs md:text-sm">
+                <span className="h-2 w-2 rounded-full bg-[#6EE7B7]"></span>
+                CARING FOR AGING PARENTS - FROM ANYWHERE IN THE WORLD
+              </h2>
+
+              <h1 className="font-playfair text-white font-medium text-5xl md:text-6xl 2xl:text-7xl">
+                Your parents deserve{" "}
+                <span className="text-[#FBBF24] italic">warmth</span>,<br />{" "}
+                even when you are <br /> far away.
+              </h1>
+
+              <p className="text-lg text-[#E7E5E4F2]/95 font-inter xl:max-w-lg 2xl:max-w-2xl">
+                Pariwaar+ connects families abroad with dedicated care
+                companions, vitals monitoring, and real-time updates - so{" "}
+                <span className="text-[#FBBF24]">आमाबुबा</span> are never truly
+                alone.
+              </p>
+
+              {/* buttons */}
+              <div className="flex flex-col md:flex-row items-center justify-center gap-4 w-full lg:w-auto mt-8">
+                <button className="w-full lg:w-auto bg-[#1C1917] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-3 px-8 border border-white/20">
+                  Get Started Free{" "}
+                  <ArrowRight className="text-[#FBBF24]" size={20} />
+                </button>
+                <button className="w-full lg:w-auto bg-white/10 text-white rounded-full font-semibold py-3 px-8 border border-white/30 backdrop-blur-xl">
+                  See How It Works
+                </button>
+              </div>
             </div>
 
-            {/* right nav */}
-            <div className="hidden lg:flex items-center gap-4">
-              <button className="font-semibold cursor-pointer">
-                <Link
-                  href={"/login"}
-                  className="relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
-                >
-                  Login
-                </Link>
-              </button>
-              <button className="cursor-pointer bg-orange-600 text-white py-3! px-8! rounded-full font-semibold">
-                Get Started
-              </button>
+            <Separator className="w-full 2xl:w-[50%]! mt-8 mb-4 bg-white/20" />
+
+            <div className="flex flex-col lg:flex-row justify-center lg:justify-start items-center gap-4">
+              {/* avatar group */}
+              <AvatarGroup className="*:data-[slot=avatar]:ring-0!">
+                {Avatars.map((avatar) => (
+                  <Avatar key={avatar.id} className="after:border-black">
+                    <AvatarFallback className={`${avatar.color} text-white`}>
+                      {avatar.name}
+                    </AvatarFallback>
+                  </Avatar>
+                ))}
+              </AvatarGroup>
+
+              <p className="text-[#E7E5E4E5]/95 font-inter text-center">
+                <span className="text-white font-semibold">
+                  2,400+ diaspora families
+                </span>{" "}
+                trust Athelon Pariwaar across Australia, UK, USA, Qatar & beyond
+              </p>
             </div>
-
-            {/* mobile menu icon */}
-            <button className="lg:hidden p-2 cursor-pointer">
-              <Menu />
-            </button>
-          </nav>
-
-          {/* bookmark */}
-          <div className="bg-[#0C0A09B2]/70 backdrop-blur-xl text-white flex items-center justify-center border border-white/24 rounded-full p-4">
-            <Bookmark />
-          </div>
-        </header>
-
-        {/* =========== HERO =========== */}
-        <section className="min-h-[calc(100vh-8rem)] flex flex-col justify-center py-12">
-          <div className="space-y-5 flex flex-col justify-center items-center lg:justify-start lg:items-start text-center lg:text-start mx-auto lg:mx-0 w-full lg:max-w-[50%]">
-            <h2 className="font-inter text-[#6EE7B7] font-semibold flex items-center gap-4 text-xs md:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#6EE7B7]"></span>
-              CARING FOR AGING PARENTS - FROM ANYWHERE IN THE WORLD
-            </h2>
-
-            <h1 className="font-playfair text-white font-medium text-5xl md:text-6xl 2xl:text-7xl">
-              Your parents deserve{" "}
-              <span className="text-[#FBBF24] italic">warmth</span>,<br /> even
-              when you are <br /> far away.
-            </h1>
-
-            <p className="text-lg text-[#E7E5E4F2]/95 font-inter xl:max-w-lg 2xl:max-w-2xl">
-              Pariwaar+ connects families abroad with dedicated care companions,
-              vitals monitoring, and real-time updates - so{" "}
-              <span className="text-[#FBBF24]">आमाबुबा</span> are never truly
-              alone.
-            </p>
-
-            {/* buttons */}
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 w-full lg:w-auto mt-8">
-              <button className="w-full lg:w-auto bg-[#1C1917] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-3 px-8 border border-white/20">
-                Get Started Free{" "}
-                <ArrowRight className="text-[#FBBF24]" size={20} />
-              </button>
-              <button className="w-full lg:w-auto bg-white/10 text-white rounded-full font-semibold py-3 px-8 border border-white/30 backdrop-blur-xl">
-                See How It Works
-              </button>
-            </div>
-          </div>
-
-          <Separator className="w-full 2xl:w-[50%]! mt-8 mb-4 bg-white/20" />
-
-          <div className="flex flex-col lg:flex-row justify-center lg:justify-start items-center gap-4">
-            {/* avatar group */}
-            <AvatarGroup className="*:data-[slot=avatar]:ring-0!">
-              {Avatars.map((avatar) => (
-                <Avatar key={avatar.id} className="after:border-black">
-                  <AvatarFallback className={`${avatar.color} text-white`}>
-                    {avatar.name}
-                  </AvatarFallback>
-                </Avatar>
-              ))}
-            </AvatarGroup>
-
-            <p className="text-[#E7E5E4E5]/95 font-inter text-center">
-              <span className="text-white font-semibold">
-                2,400+ diaspora families
-              </span>{" "}
-              trust Athelon Pariwaar across Australia, UK, USA, Qatar & beyond
-            </p>
-          </div>
+          </section>
         </section>
-      </section>
+      </div>
 
       {/* =========== MARQUEE =========== */}
-      <section className="mt-1.5">
+      <section>
         <div className="overflow-hidden px-6 py-3 bg-[#F8EEDF]">
           <div className="marquee-track">
             {[...Array(2)].map((_, i) => (
@@ -578,7 +576,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="border border-[#EAE0D5] bg-[#FFF1E9CC]/80 p-6 rounded-lg flex flex-col md:flex-row items-center justify-between mt-12">
+          <div className="border border-[#EAE0D5] bg-[#FFF1E9CC]/80 p-6 rounded-lg flex flex-col gap-4 md:flex-row items-center justify-between mt-12">
             <div className="flex items-center gap-2">
               <Image src="/fcheck.png" alt="fcheck" width={32} height={32} />
               <p>
@@ -797,7 +795,7 @@ export default function HomePage() {
           alt="footer home"
           width={350}
           height={350}
-          className="absolute top-0 right-0"
+          className="absolute w-auto top-0 right-0"
         />
         <ContainerWrapper className="text-center space-y-5">
           <h2 className="text-[#FAF5EF] text-4xl md:text-5xl lg:text-6xl md:max-w-2xl md:mx-auto lg:max-w-full font-medium font-playfair">
