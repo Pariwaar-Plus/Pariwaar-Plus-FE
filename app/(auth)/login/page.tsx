@@ -127,7 +127,7 @@ export default function LoginPage() {
               🙏 With love from home
             </h2>
 
-            <h1 className="font-playfair text-4xl lg:text-5xl font-semibold mb-4">
+            <h1 className="text-[#19382F] font-poppins text-4xl lg:text-5xl 2xl:text-6xl font-semibold mb-4">
               Welcome back
             </h1>
             <p className="mb-2 text-lg">
@@ -230,7 +230,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   form="login-form"
-                  className="w-full mt-6 bg-(--green-deep) text-white border-none rounded-[10px] py-3.5 px-4 text-[0.98rem] font-semibold font-['DM_Sans',sans-serif] cursor-pointer tracking-[0.01em] shadow-[0_4px_20px_rgba(26,60,52,0.25)] flex items-center justify-center gap-2.5 transition-[background,transform,box-shadow] duration-[200ms,150ms,200ms]"
+                  className="w-full mt-6 bg-[#19382F] text-white border border-[#F59E0B66]/40 rounded-[10px] py-3.5 px-4 text-[0.98rem] font-semibold font-['DM_Sans',sans-serif] cursor-pointer tracking-[0.01em] shadow-[0_4px_20px_rgba(26,60,52,0.25)] flex items-center justify-center gap-2.5 transition-[background,transform,box-shadow] duration-[200ms,150ms,200ms]"
                   disabled={isLoading}
                 >
                   {isLoading ? (

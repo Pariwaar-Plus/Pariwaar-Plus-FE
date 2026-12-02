@@ -4,7 +4,13 @@ import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 import { QueryProvider } from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
-import { DM_Sans, Geist, Playfair_Display, Inter } from "next/font/google";
+import {
+  DM_Sans,
+  Geist,
+  Playfair_Display,
+  Inter,
+  Poppins,
+} from "next/font/google";
 
 // ─────────────────────────────────────────────────────
 // Fonts
@@ -28,6 +34,12 @@ const playfair = Playfair_Display({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
 });
 
 // ─────────────────────────────────────────────────────
@@ -55,7 +67,7 @@ export default function RootLayout({
       className={cn("font-sans", geist.variable)}
     >
       <body
-        className={`${dmSans.variable} ${playfair.variable} ${geist.variable} ${inter.variable}`}
+        className={`${dmSans.variable} ${playfair.variable} ${geist.variable} ${inter.variable} ${poppins.variable}`}
       >
         <QueryProvider>
           <ThemeProvider

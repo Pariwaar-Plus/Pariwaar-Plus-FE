@@ -17,7 +17,7 @@ import {
 import { type CarouselApi } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import { Separator } from "@/components/ui/separator";
-import { ArrowRight, Bookmark, Menu, Star } from "lucide-react";
+import { ArrowRight, ArrowUp, Bookmark, Plus, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -26,6 +26,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { MobileNavbar } from "@/components/shared/mobile-navbar/MobileNavbar";
+import { Button } from "@/components/ui/button";
 
 const HowItWorksList = [
   {
@@ -227,6 +229,18 @@ const Faqs = [
 export default function HomePage() {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
+  const [showGoUp, setShowGoUp] = useState(false);
+
+  useEffect(() => {
+    const updateGoUpVisibility = () => {
+      setShowGoUp(window.scrollY > 300);
+    };
+
+    updateGoUpVisibility();
+    window.addEventListener("scroll", updateGoUpVisibility, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateGoUpVisibility);
+  }, []);
 
   useEffect(() => {
     if (!api) return;
@@ -247,7 +261,7 @@ export default function HomePage() {
     <>
       {/* =========== HERO BG IMAGE =========== */}
       <div
-        className="relative bg-cover bg-center bg-no-repeat"
+        className="relative bg-cover bg-left lg:bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/hero.png')" }}
       >
         <section className="max-w-[1700px] mx-auto pt-24 pb-6 px-4 md:px-8 lg:px-12">
@@ -265,7 +279,7 @@ export default function HomePage() {
               {/* center nav */}
               <div className="hidden lg:flex items-center gap-8">
                 {[
-                  { href: "#how", label: "How It Works" },
+                  { href: "#how-it-work", label: "How It Works" },
                   { href: "#features", label: "What Families Track" },
                 ].map((item) => (
                   <Link
@@ -280,7 +294,7 @@ export default function HomePage() {
                 <Separator orientation="vertical" className="h-5" />
 
                 {[
-                  { href: "#testimonials", label: "FAQS" },
+                  { href: "#faqs", label: "FAQS" },
                   { href: "#support", label: "Support" },
                   { href: "#about", label: "About Us" },
                   { href: "#teams", label: "For Teams" },
@@ -297,23 +311,19 @@ export default function HomePage() {
 
               {/* right nav */}
               <div className="hidden lg:flex items-center gap-4">
-                <button className="font-semibold cursor-pointer">
-                  <Link
-                    href={"/login"}
-                    className="relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
-                  >
-                    Login
-                  </Link>
-                </button>
-                <button className="cursor-pointer bg-orange-600 text-white py-3! px-8! rounded-full font-semibold">
+                <Link
+                  href={"/login"}
+                  className="font-semibold relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
+                >
+                  Login
+                </Link>
+                <Button className="cursor-pointer bg-orange-600 text-white text-base py-6! px-8! rounded-full font-semibold">
                   Get Started
-                </button>
+                </Button>
               </div>
 
               {/* mobile menu icon */}
-              <button className="lg:hidden p-2 cursor-pointer">
-                <Menu />
-              </button>
+              <MobileNavbar />
             </nav>
 
             {/* bookmark */}
@@ -330,7 +340,7 @@ export default function HomePage() {
                 CARING FOR AGING PARENTS - FROM ANYWHERE IN THE WORLD
               </h2>
 
-              <h1 className="font-playfair text-white font-medium text-5xl md:text-6xl 2xl:text-7xl">
+              <h1 className="font-poppins text-white font-medium text-5xl md:text-6xl 2xl:text-7xl">
                 Your parents deserve{" "}
                 <span className="text-[#FBBF24] italic">warmth</span>,<br />{" "}
                 even when you are <br /> far away.
@@ -345,13 +355,23 @@ export default function HomePage() {
 
               {/* buttons */}
               <div className="flex flex-col md:flex-row items-center justify-center gap-4 w-full lg:w-auto mt-8">
-                <button className="w-full lg:w-auto bg-[#1C1917] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-3 px-8 border border-white/20">
-                  Get Started Free{" "}
-                  <ArrowRight className="text-[#FBBF24]" size={20} />
-                </button>
-                <button className="w-full lg:w-auto bg-white/10 text-white rounded-full font-semibold py-3 px-8 border border-white/30 backdrop-blur-xl">
-                  See How It Works
-                </button>
+                <Link href={"/login"}>
+                  <Button
+                    size={"lg"}
+                    className="w-full text-base lg:w-auto bg-[#1C1917] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-6! px-8 border border-white/20 cursor-pointer"
+                  >
+                    Get Started Free{" "}
+                    <ArrowRight className="text-[#FBBF24]" size={20} />
+                  </Button>
+                </Link>
+                <Link href={"#how-it-work"}>
+                  <Button
+                    size={"lg"}
+                    className="w-full text-base lg:w-auto bg-white/10 text-white rounded-full font-semibold py-6! px-8 border border-white/30 backdrop-blur-xl cursor-pointer"
+                  >
+                    See How It Works
+                  </Button>
+                </Link>
               </div>
             </div>
 
@@ -421,19 +441,19 @@ export default function HomePage() {
             unoptimized
             className="w-72 lg:w-99.75 lg:h-116.75 h-auto"
           />
-          <div className="mb-12 max-w-2xl text-white md:text-center lg:text-start">
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-playfair font-bold text-[#FDE7D3]">
+          <div className="mb-12 max-w-3xl text-white md:text-center lg:text-start">
+            <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-poppins font-semibold text-[#FDE7D3]">
               Give us a call, and we will handle everything.
             </h2>
 
-            <div className="flex items-center md:justify-center lg:justify-start gap-2 mt-4">
+            <div className="flex items-center md:justify-center lg:justify-start gap-2 my-2">
               <div className="h-2 w-2 rounded-full bg-[#A45106]"></div>
               <p className="text-[#A45106] text-sm md:text-lg">
                 OUR CARE LINE IS OPEN 24/7
               </p>
             </div>
 
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-playfair font-bold text-[#FDE7D3]">
+            <h1 className="text-5xl md:text-6xl 2xl:text-7xl font-poppins font-semibold text-[#FDE7D3]">
               98XXXXXXXX
             </h1>
 
@@ -456,7 +476,7 @@ export default function HomePage() {
       </section>
 
       {/* =========== HOW IT WORKS =========== */}
-      <section className="bg-[#F8EEDF]">
+      <section id="how-it-work" className="bg-[#F8EEDF]">
         <ContainerWrapper className="flex flex-col lg:flex-row gap-6">
           {/* left side */}
           <div className="w-full xl:w-[50%]">
@@ -467,7 +487,7 @@ export default function HomePage() {
               </h4>
             </div>
 
-            <h1 className="mt-1 mb-4 text-[#2B1203] text-4xl lg:text-6xl 2xl:text-7xl font-playfair font-bold max-w-xl ">
+            <h1 className="mt-4 mb-6 text-[#2B1203] text-4xl md:text-5xl 2xl:text-7xl font-poppins font-semibold max-w-2xl">
               A little <span className="italic text-[#E07B22]">care</span> goes
               a long way.
             </h1>
@@ -502,7 +522,7 @@ export default function HomePage() {
 
           {/* right side */}
           <div className="w-full xl:w-[50%] border border-white/70 rounded-4xl bg-[#FFF8F1]/72 backdrop-blur-xl shadow-[0px_28px_60px_-10px_#3D1A0424] p-6 md:p-8 space-y-6">
-            <h1 className="font-playfair text-center font-bold text-lg lg:text-3xl text-[#2B1203]">
+            <h1 className="font-poppins text-center font-semibold text-lg lg:text-3xl text-[#2B1203]">
               What is included in every plan
             </h1>
 
@@ -542,7 +562,7 @@ export default function HomePage() {
         <ContainerWrapper className="py-20!">
           <h4 className="text-xs md:text-sm text-[#D9692B]">FEATURES</h4>
 
-          <h2 className="text-4xl md:text-6xl font-playfair font-semibold max-w-4xl mb-3">
+          <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-poppins font-semibold max-w-4xl mb-3 mt-2">
             Everything your parents need,{" "}
             <span className="text-[#D9692B] italic">coordinated</span> for you
           </h2>
@@ -604,7 +624,7 @@ export default function HomePage() {
               FAMILY STORIES
               <span className="flex-1 h-px bg-[#E07A38]" />
             </h4>
-            <h2 className="text-4xl md:text-6xl font-medium font-playfair text-[#1C3128]">
+            <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-medium font-poppins text-[#1C3128]">
               Miles apart. Closer than ever.
             </h2>
             <p className="text-[#57534E] md:text-lg max-w-lg mx-auto">
@@ -691,18 +711,18 @@ export default function HomePage() {
       </section>
 
       {/* =========== FAQs =========== */}
-      <section className="bg-[#F8EEDF]">
+      <section id="faqs" className="bg-[#F8EEDF]">
         <ContainerWrapper className="flex flex-col space-y-20 lg:flex-row items-center justify-between">
           {/* left side */}
           <div className="w-full lg:w-[50%] space-y-4">
             <div className="flex items-center gap-2">
               <h4 className="text-xs md:text-sm text-[#D4733A] font-medium">
-                HOW IT WORKS
+                FAQs
               </h4>
               <div className="w-12 h-px bg-[#E07B22]"></div>
             </div>
 
-            <h2 className="text-4xl md:text-6xl font-playfair font-medium lg:max-w-lg text-[#153A2F]">
+            <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-poppins font-medium lg:max-w-xl text-[#153A2F]">
               Questions we hear most
             </h2>
 
@@ -745,7 +765,7 @@ export default function HomePage() {
                 >
                   <AccordionTrigger
                     className="
-    md:text-lg font-medium text-[#153A2F] font-playfair
+    md:text-lg font-medium text-[#153A2F] font-poppins
     hover:no-underline cursor-pointer
     data-[state=open]:px-5
     data-[state=open]:pt-5
@@ -788,6 +808,7 @@ export default function HomePage() {
           alt="footer love"
           width={250}
           height={250}
+          style={{ width: "auto", height: "auto" }}
           className="absolute top-0 left-0"
         />
         <Image
@@ -795,10 +816,11 @@ export default function HomePage() {
           alt="footer home"
           width={350}
           height={350}
-          className="absolute w-auto top-0 right-0"
+          style={{ width: "auto", height: "auto" }}
+          className="absolute  top-0 right-0"
         />
         <ContainerWrapper className="text-center space-y-5">
-          <h2 className="text-[#FAF5EF] text-4xl md:text-5xl lg:text-6xl md:max-w-2xl md:mx-auto lg:max-w-full font-medium font-playfair">
+          <h2 className="text-[#FAF5EF] text-4xl md:text-5xl 2xl:text-6xl md:max-w-2xl md:mx-auto lg:max-w-full font-medium font-poppins">
             Start caring from wherever you are.
           </h2>
           <p className="text-[#D2C5BC] text-base lg:text-lg">
@@ -822,8 +844,8 @@ export default function HomePage() {
         <ContainerWrapper>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 py-12">
             <div className="space-y-4 col-span-2">
-              <h3 className="font-playfair text-[#FAF4EE] text-2xl font-semibold">
-                Pariwarr <span className="text-[#DE7552]">+</span>
+              <h3 className="font-poppins text-[#FAF4EE] text-2xl font-semibold flex items-center">
+                Pariwarr <Plus className="text-[#DE7552]" size={20} />
               </h3>
               <p className="text-[#A8988E]">
                 Nepal&apos;s trusted health monitoring and care coordination
@@ -915,6 +937,18 @@ export default function HomePage() {
           </p>
         </ContainerWrapper>
       </footer>
+
+      {showGoUp && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Go to top"
+          title="Go to top"
+          className="cursor-pointer fixed bottom-6 left-1/2 z-50 flex size-12 -translate-x-1/2 items-center justify-center rounded-full bg-[#D9692B] text-white shadow-lg transition-colors hover:bg-[#B84F1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9692B]"
+        >
+          <ArrowUp size={20} aria-hidden="true" />
+        </button>
+      )}
     </>
   );
 }
