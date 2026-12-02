@@ -477,60 +477,62 @@ export default function HomePage() {
 
       {/* =========== HOW IT WORKS =========== */}
       <section id="how-it-work" className="bg-[#F8EEDF]">
-        <ContainerWrapper className="flex flex-col lg:flex-row gap-6">
-          {/* left side */}
-          <div className="w-full xl:w-[50%]">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-0.5 bg-[#E07B22]"></div>
-              <h4 className="text-[#2B1203] text-sm font-medium">
-                HOW IT WORKS
-              </h4>
-            </div>
+        <ContainerWrapper className="space-y-12">
+          <div className="text-center space-y-4">
+            <h4 className="flex items-center max-w-72 mx-auto gap-3 text-[#E07A38] text-sm font-medium">
+              <span className="flex-1 h-px bg-[#E07A38]" />
+              HOW IT WORKS
+              <span className="flex-1 h-px bg-[#E07A38]" />
+            </h4>
 
-            <h1 className="mt-4 mb-6 text-[#2B1203] text-4xl md:text-5xl 2xl:text-7xl font-poppins font-semibold max-w-2xl">
-              A little <span className="italic text-[#E07B22]">care</span> goes
-              a long way.
+            <h1 className="mx-auto mt-4 mb-6 text-center text-[#2B1203] text-4xl md:text-5xl xl:text-6xl font-poppins font-semibold max-w-4xl">
+              A little <span className="text-[#E07B22]">care</span> goes a long
+              way.
             </h1>
 
-            <p className="max-w-2xl">
+            <p className="mx-auto max-w-2xl text-center">
               From Kathmandu to your city abroad — Pariwaar+ bridges the
               distance with trust, technology, and a human touch.
             </p>
-
-            <div className="relative my-6 space-y-6">
-              <div
-                aria-hidden="true"
-                className="absolute bottom-4 left-5 top-5 w-px bg-[#E07B2273]"
-              />
-              {HowItWorksList.map((item) => (
-                <div key={item.id} className="flex items-start gap-4">
-                  <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E07B2273] bg-[#FFF4E8]">
-                    <span className="text-[#2B1203] font-bold">{item.id}</span>
-                  </div>
-                  <div>
-                    <h2 className="md:text-lg leading-5 font-semibold text-[#2B1203]">
-                      {item.title}
-                    </h2>
-                    <p className="text-[#3D1A04D9]/85 text-sm xl:max-w-lg 2xl:max-w-2xl">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
-          {/* right side */}
-          <div className="w-full xl:w-[50%] border border-white/70 rounded-4xl bg-[#FFF8F1]/72 backdrop-blur-xl shadow-[0px_28px_60px_-10px_#3D1A0424] p-6 md:p-8 space-y-6">
+          {/* how it workssteps */}
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-6 relative
+    before:absolute before:top-0 before:bottom-0 before:left-1/2
+    before:-translate-x-1/2 before:border-l-2 before:border-dashed before:border-[#E07B22]
+    lg:before:top-1/2 lg:before:bottom-auto lg:before:left-[12.5%]
+    lg:before:right-[12.5%] lg:before:translate-x-0
+    lg:before:border-l-0 lg:before:border-t-2"
+          >
+            {HowItWorksList.map((item) => (
+              <div
+                key={item.id}
+                className="p-6 rounded-2xl relative bg-[#FFFCF7] shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10"
+              >
+                <div className="absolute top-0 left-1/2 h-5 w-5 bg-[#E07B22] flex items-center justify-center rounded-full p-6 -translate-x-1/2 -translate-y-1/2 font-bold text-white z-10">
+                  <span>{item.id}</span>
+                </div>
+
+                <h2 className="font-medium font-poppins mt-4 mb-2 text-[#2B1203]">
+                  {item.title}
+                </h2>
+                <p className="text-sm">{item.description}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* how it works - what's included*/}
+          <div className="border border-white/70 rounded-4xl bg-[#FFF8F1]/72 backdrop-blur-xl shadow-[0px_28px_60px_-10px_#3D1A0424] p-6 md:p-8 space-y-6">
             <h1 className="font-poppins text-center font-semibold text-lg lg:text-3xl text-[#2B1203]">
               What is included in every plan
             </h1>
 
-            <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {WhatIsIncludedList.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-[#FFF7EE] shadow shadow-[#3D1A04]/6 border border-[#E07B222E] p-4 rounded-2xl flex items-center gap-4"
+                  className=" p-4 rounded-2xl flex items-center gap-4 bg-[#FFFCF7] shadow shadow-[#3D1A04]/6 border border-[#F0DFCB]"
                 >
                   <Image
                     src={item.img}
