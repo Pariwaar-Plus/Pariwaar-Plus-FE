@@ -6,15 +6,15 @@ import Link from "next/link";
 export function StaticSidebar() {
   return (
     <div
-      className="w-full lg:w-[50%] self-stretch min-h-screen flex flex-col justify-center gap-24 py-8 px-8 lg:px-24 bg-no-repeat bg-cover bg-center"
+      className="w-full lg:w-[50%] self-stretch min-h-screen flex flex-col justify-center gap-24 py-8 px-8 lg:px-12 2xl:px-24 bg-no-repeat bg-cover bg-center"
       style={{
         backgroundImage:
           "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/loginbg.png')",
       }}
     >
       <Link href="/" className="flex items-center gap-1">
-        <Image src={"/logo.png"} alt="Logo" width={36} height={36} />
-        <span className="flex gap-1 items-baseline text-2xl text-white font-bold">
+        <Image src={"/logo.png"} alt="Logo" width={40} height={40} />
+        <span className="flex gap-1 items-baseline text-2xl lg:text-3xl text-white font-bold">
           Pariwaar <Plus size={18} className="text-[#FDE68A]" />
         </span>
       </Link>

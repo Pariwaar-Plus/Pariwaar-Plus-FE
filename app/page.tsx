@@ -742,6 +742,7 @@ export default function HomePage() {
               width={308}
               height={141}
               className="mt-9"
+              style={{ width: "auto", height: "auto" }}
             />
           </div>
 
