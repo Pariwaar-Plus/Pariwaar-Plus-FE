@@ -21,7 +21,7 @@ import {
 import Image from "next/image";
 
 const inputClass =
-  "pl-10 w-full h-full bg-white border-[1.5px] rounded-[10px] py-4 pr-4 pl-4 text-[0.95rem] font-['DM_Sans',sans-serif] text-(--text-dark) outline-none appearance-none transition-[border-color,box-shadow] duration-200 placeholder-[#BDB8B0] focus:border-(--green-light) focus:shadow-[0_0_0_3px_rgba(74,155,140,0.12)] disabled:opacity-[0.55] disabled:cursor-not-allowed border-[#DFD3C3]";
+  "pl-10 w-full h-full bg-white border-[1.5px] rounded-[10px] p-4 text-[0.95rem] font-['DM_Sans',sans-serif] text-(--text-dark) outline-none appearance-none transition-[border-color,box-shadow] duration-200 placeholder-[#BDB8B0] focus:border-(--green-light) focus:shadow-[0_0_0_3px_rgba(74,155,140,0.12)] disabled:opacity-[0.55] disabled:cursor-not-allowed border-[#DFD3C3]";
 
 const LoginSchema = z.object({
   email: z.email("Invalid email address"),
@@ -127,10 +127,10 @@ export default function LoginPage() {
               🙏 With love from home
             </h2>
 
-            <h1 className="text-[#19382F] font-poppins text-4xl lg:text-5xl 2xl:text-6xl font-semibold mb-4">
+            <h1 className="text-[#19382F] font-poppins text-4xl lg:text-5xl font-semibold mb-2">
               Welcome back
             </h1>
-            <p className="mb-2 text-lg">
+            <p className="mb-2">
               Sign in to check on your family&apos;s wellbeing.
             </p>
             <div className="flex items-center gap-2 mb-4">
@@ -147,7 +147,7 @@ export default function LoginPage() {
                   control={form.control}
                   name="email"
                   render={({ field }) => (
-                    <FormItem className="flex flex-col gap-[0.45rem] mb-[1.1rem]">
+                    <FormItem className="flex flex-col mb-[1.1rem]">
                       <FormLabel className="text-sm font-semibold text-(--text-mid) tracking-wide">
                         Email Address
                       </FormLabel>
@@ -176,7 +176,7 @@ export default function LoginPage() {
                   control={form.control}
                   name="password"
                   render={({ field }) => (
-                    <FormItem className="flex flex-col gap-2 mb-4">
+                    <FormItem className="flex flex-col mb-4">
                       <div className="flex items-center justify-between">
                         <FormLabel className="text-sm font-semibold text-(--text-mid) tracking-wide">
                           Password
