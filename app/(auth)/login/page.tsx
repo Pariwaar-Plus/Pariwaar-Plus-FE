@@ -127,10 +127,10 @@ export default function LoginPage() {
               🙏 With love from home
             </h2>
 
-            <h1 className="text-[#19382F] font-poppins text-4xl lg:text-5xl font-semibold mb-2">
+            <h1 className="text-[#19382F] font-poppins text-4xl lg:text-5xl 2xl:text-6xl font-semibold mb-4">
               Welcome back
             </h1>
-            <p className="mb-2">
+            <p className="mb-2 text-lg">
               Sign in to check on your family&apos;s wellbeing.
             </p>
             <div className="flex items-center gap-2 mb-4">
