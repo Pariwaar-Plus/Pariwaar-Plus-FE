@@ -38,6 +38,11 @@ import {
 } from "@/components/ui/accordion";
 import { MobileNavbar } from "@/components/shared/mobile-navbar/MobileNavbar";
 import { Button } from "@/components/ui/button";
+import {
+  ScrollReveal,
+  ScrollStagger,
+  ScrollItem,
+} from "@/components/shared/scrolled-reveal/ScrollReveal";
 
 const HowItWorksList = [
   {
@@ -347,69 +352,72 @@ export default function HomePage() {
 
           {/* =========== HERO =========== */}
           <section className="min-h-[calc(100vh-8rem)] flex flex-col justify-center py-12">
-            <div className="space-y-5 flex flex-col justify-center items-center lg:justify-start lg:items-start text-center lg:text-start mx-auto lg:mx-0 w-full lg:max-w-[50%]">
-              <h2 className="font-inter text-[#6EE7B7] font-semibold flex items-center gap-4 text-xs md:text-sm">
-                <span className="h-2 w-2 rounded-full hidden md:block bg-[#6EE7B7]"></span>
-                CARING FOR AGING PARENTS - FROM ANYWHERE IN THE WORLD
-              </h2>
+            <ScrollReveal>
+              <div className="space-y-5 flex flex-col justify-center items-center lg:justify-start lg:items-start text-center lg:text-start mx-auto lg:mx-0 w-full lg:max-w-[50%]">
+                <h2 className="font-inter text-[#6EE7B7] font-semibold flex items-center gap-4 text-xs md:text-sm">
+                  <span className="h-2 w-2 rounded-full hidden md:block bg-[#6EE7B7]"></span>
+                  CARING FOR AGING PARENTS - FROM ANYWHERE IN THE WORLD
+                </h2>
 
-              <h1 className="font-poppins text-white font-medium text-5xl md:text-6xl 2xl:text-7xl">
-                Your parents deserve{" "}
-                <span className="text-[#FBBF24] italic">warmth</span>,<br />{" "}
-                even when you are <br /> far away.
-              </h1>
+                <h1 className="font-poppins text-white font-medium text-5xl md:text-6xl 2xl:text-7xl">
+                  Your parents deserve{" "}
+                  <span className="text-[#FBBF24] italic">warmth</span>,<br />{" "}
+                  even when you are <br /> far away.
+                </h1>
 
-              <p className="text-lg text-[#E7E5E4F2]/95 font-inter xl:max-w-lg 2xl:max-w-2xl">
-                Pariwaar+ connects families abroad with dedicated care
-                companions, vitals monitoring, and real-time updates - so{" "}
-                <span className="text-[#FBBF24]">आमाबुबा</span> are never truly
-                alone.
-              </p>
+                <p className="text-lg text-[#E7E5E4F2]/95 font-inter xl:max-w-lg 2xl:max-w-2xl">
+                  Pariwaar+ connects families abroad with dedicated care
+                  companions, vitals monitoring, and real-time updates - so{" "}
+                  <span className="text-[#FBBF24]">आमाबुबा</span> are never
+                  truly alone.
+                </p>
 
-              {/* buttons */}
-              <div className="flex flex-col md:flex-row items-center justify-center gap-4 w-full lg:w-auto mt-8">
-                <Link href="/login" className="w-full md:w-auto">
-                  <Button
-                    size="lg"
-                    className="w-full text-base bg-[#1C1917] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-6! px-8 border border-white/20 cursor-pointer"
-                  >
-                    Get Started Free
-                    <ArrowRight className="text-[#FBBF24]" size={20} />
-                  </Button>
-                </Link>
+                {/* buttons */}
+                <div className="flex flex-col md:flex-row items-center justify-center gap-4 w-full lg:w-auto mt-8">
+                  <Link href="/login" className="w-full md:w-auto">
+                    <Button
+                      size="lg"
+                      className="w-full text-base bg-[#1C1917] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-6! px-8 border border-white/20 cursor-pointer"
+                    >
+                      Get Started Free
+                      <ArrowRight className="text-[#FBBF24]" size={20} />
+                    </Button>
+                  </Link>
 
-                <Link href="#how-it-work" className="w-full md:w-auto">
-                  <Button
-                    size="lg"
-                    className="w-full text-base bg-white/10 text-white rounded-full font-semibold py-6! px-8 border border-white/30 backdrop-blur-xl cursor-pointer"
-                  >
-                    See How It Works
-                  </Button>
-                </Link>
+                  <Link href="#how-it-work" className="w-full md:w-auto">
+                    <Button
+                      size="lg"
+                      className="w-full text-base bg-white/10 text-white rounded-full font-semibold py-6! px-8 border border-white/30 backdrop-blur-xl cursor-pointer"
+                    >
+                      See How It Works
+                    </Button>
+                  </Link>
+                </div>
               </div>
-            </div>
 
-            <Separator className="w-full 2xl:w-[50%]! mt-8 mb-4 bg-white/20" />
+              <Separator className="w-full 2xl:w-[50%]! mt-8 mb-4 bg-white/20" />
 
-            <div className="flex flex-col lg:flex-row justify-center lg:justify-start items-center gap-4">
-              {/* avatar group */}
-              <AvatarGroup className="*:data-[slot=avatar]:ring-0!">
-                {Avatars.map((avatar) => (
-                  <Avatar key={avatar.id} className="after:border-black">
-                    <AvatarFallback className={`${avatar.color} text-white`}>
-                      {avatar.name}
-                    </AvatarFallback>
-                  </Avatar>
-                ))}
-              </AvatarGroup>
+              <div className="flex flex-col lg:flex-row justify-center lg:justify-start items-center gap-4">
+                {/* avatar group */}
+                <AvatarGroup className="*:data-[slot=avatar]:ring-0!">
+                  {Avatars.map((avatar) => (
+                    <Avatar key={avatar.id} className="after:border-black">
+                      <AvatarFallback className={`${avatar.color} text-white`}>
+                        {avatar.name}
+                      </AvatarFallback>
+                    </Avatar>
+                  ))}
+                </AvatarGroup>
 
-              <p className="text-[#E7E5E4E5]/95 font-inter text-center">
-                <span className="text-white font-semibold">
-                  2,400+ diaspora families
-                </span>{" "}
-                trust Athelon Pariwaar across Australia, UK, USA, Qatar & beyond
-              </p>
-            </div>
+                <p className="text-[#E7E5E4E5]/95 font-inter text-center">
+                  <span className="text-white font-semibold">
+                    2,400+ diaspora families
+                  </span>{" "}
+                  trust Athelon Pariwaar across Australia, UK, USA, Qatar &
+                  beyond
+                </p>
+              </div>
+            </ScrollReveal>
           </section>
         </section>
       </div>
@@ -511,7 +519,7 @@ export default function HomePage() {
           </div>
 
           {/* how it works steps */}
-          <div
+          <ScrollStagger
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-6 relative
     before:absolute before:top-0 before:bottom-0 before:left-1/2
     before:-translate-x-1/2 before:border-l-2 before:border-dashed before:border-[#E07B22]
@@ -520,59 +528,59 @@ export default function HomePage() {
     lg:before:border-l-0 lg:before:border-t-2"
           >
             {HowItWorksList.map((item) => (
-              <div
-                key={item.id}
-                className="p-6 rounded-2xl relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center"
-              >
-                <div className="absolute top-0 left-1/2 h-5 w-5 bg-[#9A4100] flex items-center justify-center rounded-full p-6 -translate-x-1/2 -translate-y-1/2 font-bold text-white z-10">
-                  <span>{item.id}</span>
-                </div>
+              <ScrollItem key={item.id}>
+                <div className="p-6 rounded-2xl relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center">
+                  <div className="absolute top-0 left-1/2 h-5 w-5 bg-[#E07B22] flex items-center justify-center rounded-full p-6 -translate-x-1/2 -translate-y-1/2 font-bold text-white z-10">
+                    <span>{item.id}</span>
+                  </div>
 
-                <h2 className="font-medium font-poppins mt-4 mb-2 text-[#2B1203]">
-                  {item.title}
-                </h2>
-                <p className="text-sm">{item.description}</p>
-              </div>
+                  <h2 className="font-medium font-poppins mt-4 mb-2 text-[#2B1203]">
+                    {item.title}
+                  </h2>
+                  <p className="text-sm">{item.description}</p>
+                </div>
+              </ScrollItem>
             ))}
-          </div>
+          </ScrollStagger>
 
           {/* how it works - what's included*/}
           <div className="border border-[#F0DFCB] shadow shadow-[#3D1A04]/6 rounded-4xl  p-6 md:p-8 space-y-6">
-            <h1 className="font-poppins text-center font-semibold text-lg lg:text-3xl text-[#2B1203]">
-              What is included in every plan
-            </h1>
+            <ScrollReveal>
+              <h1 className="font-poppins text-center font-semibold text-lg lg:text-3xl text-[#2B1203]">
+                What is included in every plan
+              </h1>
+            </ScrollReveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-4 items-center">
               {/* Left side */}
-              <div className="flex flex-col gap-4">
+              <ScrollStagger className="flex flex-col gap-4">
                 {WhatIsIncludedListLeft.map((item) => (
-                  <div
-                    key={item.id}
-                    className="rounded-2xl flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden"
-                  >
-                    <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3 bg-[#9A4100] flex items-center justify-center">
-                      <item.img className="text-white" />
-                    </div>
+                  <ScrollItem key={item.id}>
+                    <div className="rounded-2xl flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden">
+                      <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3  flex items-center justify-center">
+                        <item.img size={32} className="text-[#E07B22]" />
+                      </div>
 
-                    {/* Separator */}
-                    <Separator
-                      orientation="vertical"
-                      className="hidden md:block bg-[#E07B2238]/90 my-2"
-                    />
-                    <Separator className="md:hidden bg-[#E07B2238]/90" />
+                      {/* Separator */}
+                      <Separator
+                        orientation="vertical"
+                        className="hidden md:block bg-[#E07B2238]/90 my-2"
+                      />
+                      <Separator className="md:hidden bg-[#E07B2238]/90" />
 
-                    {/* Content */}
-                    <div className="p-3 flex-1 text-center md:text-start py-6 md:p-3">
-                      <h2 className="md:text-lg font-semibold text-[#2B1203]">
-                        {item.title}
-                      </h2>
-                      <p className="text-[#3D1A04D9]/85 text-sm">
-                        {item.description}
-                      </p>
+                      {/* Content */}
+                      <div className="p-3 flex-1 text-center md:text-start py-6 md:p-3">
+                        <h2 className="md:text-lg font-semibold text-[#2B1203]">
+                          {item.title}
+                        </h2>
+                        <p className="text-[#3D1A04D9]/85 text-sm">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </ScrollItem>
                 ))}
-              </div>
+              </ScrollStagger>
 
               {/* Center image */}
               <div className="flex justify-center items-center">
@@ -581,40 +589,39 @@ export default function HomePage() {
                   alt="Included Image"
                   width={220}
                   height={200}
-                  className="w-full min-w-60 h-auto object-contain rounded-2xl border border-[#9A4100]"
+                  className="w-full min-w-60 h-auto object-contain rounded-2xl border border-[#E07B22]"
                 />
               </div>
 
               {/* Right side */}
-              <div className="flex flex-col gap-4">
+              <ScrollStagger className="flex flex-col gap-4">
                 {WhatIsIncludedListRight.map((item) => (
-                  <div
-                    key={item.id}
-                    className="rounded-2xl flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden"
-                  >
-                    <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3 bg-[#9A4100] flex items-center justify-center">
-                      <item.img className="text-white" />
-                    </div>
+                  <ScrollItem key={item.id}>
+                    <div className="rounded-2xl flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden">
+                      <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3  flex items-center justify-center">
+                        <item.img size={32} className="text-[#E07B22]" />
+                      </div>
 
-                    {/* Separator */}
-                    <Separator
-                      orientation="vertical"
-                      className="hidden md:block bg-[#E07B2238]/90 my-2"
-                    />
-                    <Separator className="md:hidden bg-[#E07B2238]/90" />
+                      {/* Separator */}
+                      <Separator
+                        orientation="vertical"
+                        className="hidden md:block bg-[#E07B2238]/90 my-2"
+                      />
+                      <Separator className="md:hidden bg-[#E07B2238]/90" />
 
-                    {/* Content */}
-                    <div className="p-3 flex-1 text-center md:text-start py-6 md:p-3">
-                      <h2 className="md:text-lg font-semibold text-[#2B1203]">
-                        {item.title}
-                      </h2>
-                      <p className="text-[#3D1A04D9]/85 text-sm">
-                        {item.description}
-                      </p>
+                      {/* Content */}
+                      <div className="p-3 flex-1 text-center md:text-start py-6 md:p-3">
+                        <h2 className="md:text-lg font-semibold text-[#2B1203]">
+                          {item.title}
+                        </h2>
+                        <p className="text-[#3D1A04D9]/85 text-sm">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </ScrollItem>
                 ))}
-              </div>
+              </ScrollStagger>
             </div>
           </div>
         </ContainerWrapper>
@@ -647,30 +654,29 @@ export default function HomePage() {
                 — language, distance, trust, and urgency.
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+              <ScrollStagger className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
                 {Features.map((feature) => (
-                  <div
-                    key={feature.id}
-                    className="space-y-3 border-t border-[#F0DFCB] hover:border-[#F5AD5C] hover:bg-[#F0DFCB]/20 px-6 py-4 shadow-[0_10px_28px_0_#8C451A14] transition-all duration-500 group flex flex-col lg:flex-row lg:gap-4"
-                  >
-                    <div className="w-fit p-3 mb-6 rounded-2xl bg-[#FDE7D3] group-hover:bg-[#FACC94] border border-[#F6D3B6] group-hover:border-[#F5AD5C] transition-all duration-500 ">
-                      <Image
-                        src={feature.img}
-                        alt={feature.title}
-                        height={24}
-                        width={24}
-                      />
-                    </div>
+                  <ScrollItem key={feature.id}>
+                    <div className="space-y-3 border-t border-[#F0DFCB] hover:border-[#F5AD5C] hover:bg-[#F0DFCB]/20 px-6 py-4 shadow-[0_10px_28px_0_#8C451A14] transition-all duration-500 group flex flex-col lg:flex-row lg:gap-4">
+                      <div className="w-fit p-3 mb-6 rounded-2xl bg-[#FDE7D3] group-hover:bg-[#FACC94] border border-[#F6D3B6] group-hover:border-[#F5AD5C] transition-all duration-500 ">
+                        <Image
+                          src={feature.img}
+                          alt={feature.title}
+                          height={24}
+                          width={24}
+                        />
+                      </div>
 
-                    <div className="transition-transform duration-500 ">
-                      <h3 className="font-semibold">{feature.title}</h3>
-                      <p className="text-sm text-[#6B5548]">
-                        {feature.description}
-                      </p>
+                      <div className="transition-transform duration-500 ">
+                        <h3 className="font-semibold">{feature.title}</h3>
+                        <p className="text-sm text-[#6B5548]">
+                          {feature.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </ScrollItem>
                 ))}
-              </div>
+              </ScrollStagger>
             </div>
           </div>
 
@@ -700,6 +706,7 @@ export default function HomePage() {
       </section>
 
       <Separator className="bg-black! max-w-[1700px] mx-auto" />
+
       {/* =========== TESTIMONIALS =========== */}
       <section>
         <ContainerWrapper className="space-y-10 py-20!">
@@ -718,79 +725,83 @@ export default function HomePage() {
             </p>
           </div>
 
-          <Carousel
-            setApi={setApi}
-            opts={{
-              loop: true,
-              align: "start",
-            }}
-            plugins={[
-              Autoplay({
-                delay: 5000,
-                stopOnInteraction: false,
-                stopOnMouseEnter: false,
-              }),
-            ]}
-          >
-            <CarouselContent>
-              {CarouselItems.map((item) => (
-                <CarouselItem
-                  key={item.id}
-                  className="md:basis-1/2 lg:basis-1/3 lg:p-5"
-                >
-                  <div className="h-full bg-white/90 shadow-lg shadow-[#C69672]/12 p-7 rounded-4xl flex flex-col justify-between gap-6 border border-[#F3E7DC] hover:-translate-y-1.5 transition-transform duration-300">
-                    <div className="space-y-6">
-                      <div className="flex items-center gap-1 text-[#E07A38]">
-                        {Array.from({ length: 5 }).map((_, index) => (
-                          <Star key={index} size={18} fill="currentColor" />
-                        ))}
-                      </div>
-
-                      <p>{item.review}</p>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      <Avatar size="lg">
-                        <AvatarImage src={item.img} alt={item.name} />
-                      </Avatar>
-
-                      <div className="leading-5">
-                        <h2 className="font-semibold">{item.name}</h2>
-                        <p className="text-sm text-[#8C827A]">
-                          {item.location}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            {/* Circular navigation dots */}
-            <div className="flex justify-center gap-1 mt-4">
-              {Array.from({
-                length: Math.min(3, Math.ceil(CarouselItems.length / 3)),
-              }).map((_, index) => {
-                const isActive = Math.floor(current / 3) === index;
-
-                return (
-                  <div
-                    key={index}
-                    className={`cursor-pointer rounded-full w-5 h-5 flex items-center justify-center ${
-                      isActive ? "border border-[#F6D3B6] bg-white" : ""
-                    }`}
+          <ScrollStagger>
+            <Carousel
+              setApi={setApi}
+              opts={{
+                loop: true,
+                align: "start",
+              }}
+              plugins={[
+                Autoplay({
+                  delay: 5000,
+                  stopOnInteraction: false,
+                  stopOnMouseEnter: false,
+                }),
+              ]}
+            >
+              <CarouselContent>
+                {CarouselItems.map((item) => (
+                  <CarouselItem
+                    key={item.id}
+                    className="md:basis-1/2 lg:basis-1/3 lg:p-5"
                   >
-                    <button
-                      onClick={() => api?.scrollTo(index * 3)}
-                      className={`cursor-pointer w-3 h-3 rounded-full transition-all ${
-                        isActive ? "bg-[#E07A38]" : "bg-[#E7D8CB]"
+                    <ScrollItem>
+                      <div className="h-full bg-white/90 shadow-lg shadow-[#C69672]/12 p-7 rounded-4xl flex flex-col justify-between gap-6 border border-[#F3E7DC] hover:-translate-y-1.5 transition-transform duration-300">
+                        <div className="space-y-6">
+                          <div className="flex items-center gap-1 text-[#E07A38]">
+                            {Array.from({ length: 5 }).map((_, index) => (
+                              <Star key={index} size={18} fill="currentColor" />
+                            ))}
+                          </div>
+
+                          <p>{item.review}</p>
+                        </div>
+
+                        <div className="flex items-center gap-4">
+                          <Avatar size="lg">
+                            <AvatarImage src={item.img} alt={item.name} />
+                          </Avatar>
+
+                          <div className="leading-5">
+                            <h2 className="font-semibold">{item.name}</h2>
+                            <p className="text-sm text-[#8C827A]">
+                              {item.location}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </ScrollItem>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              {/* Circular navigation dots */}
+              <div className="flex justify-center gap-1 mt-4">
+                {Array.from({
+                  length: Math.min(3, Math.ceil(CarouselItems.length / 3)),
+                }).map((_, index) => {
+                  const isActive = Math.floor(current / 3) === index;
+
+                  return (
+                    <div
+                      key={index}
+                      className={`cursor-pointer rounded-full w-5 h-5 flex items-center justify-center ${
+                        isActive ? "border border-[#F6D3B6] bg-white" : ""
                       }`}
-                      aria-label={`Go to page ${index + 1}`}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </Carousel>
+                    >
+                      <button
+                        onClick={() => api?.scrollTo(index * 3)}
+                        className={`cursor-pointer w-3 h-3 rounded-full transition-all ${
+                          isActive ? "bg-[#E07A38]" : "bg-[#E7D8CB]"
+                        }`}
+                        aria-label={`Go to page ${index + 1}`}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </Carousel>
+          </ScrollStagger>
         </ContainerWrapper>
         <Separator className="bg-black! max-w-[1700px] mx-auto" />
       </section>
@@ -832,13 +843,14 @@ export default function HomePage() {
           </div>
 
           {/* right side */}
-          <div className="w-full lg:w-[50%] border border-[#EACFB8] p-6 rounded-2xl shadow-[0_4px_24px_0_#D4733A0F]">
-            <Accordion type="single" collapsible>
-              {Faqs.map((faq) => (
-                <AccordionItem
-                  key={faq.id}
-                  value={`item-${faq.id}`}
-                  className="
+          <ScrollReveal className="w-full lg:w-[50%] ">
+            <div className="border border-[#EACFB8] p-6 rounded-2xl shadow-[0_4px_24px_0_#D4733A0F]">
+              <Accordion type="single" collapsible>
+                {Faqs.map((faq) => (
+                  <AccordionItem
+                    key={faq.id}
+                    value={`item-${faq.id}`}
+                    className="
     border-0 border-b border-[#EACFB8]
     py-2
     data-[state=open]:border
@@ -848,9 +860,9 @@ export default function HomePage() {
     data-[state=open]:shadow-[0_4px_16px_0_#D4733A1A]
     [&:has(+[data-state=open])]:border-b-0
   "
-                >
-                  <AccordionTrigger
-                    className="
+                  >
+                    <AccordionTrigger
+                      className="
     md:text-lg font-medium text-[#153A2F] font-poppins
     hover:no-underline cursor-pointer
     data-[state=open]:px-5
@@ -865,25 +877,31 @@ export default function HomePage() {
     **:data-[slot=accordion-trigger-icon]:text-[#D4733A]
     **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:bg-[#D4733A]
     **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:text-white
+    hover:text-[#9A4100]
+    data-[state=open]:text-[#9A4100]
   "
-                  >
-                    {faq.question}
-                  </AccordionTrigger>
+                    >
+                      {faq.question}
+                    </AccordionTrigger>
 
-                  <AccordionContent className="text-[#475450] px-5 pb-5">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+                    <AccordionContent className="text-[#475450] px-5 pb-5">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
 
-            <p className="flex items-center gap-1 pt-8 pb-4">
-              Didn&apos;t find answer?{" "}
-              <Link href="#" className="flex items-center gap-2 text-[#D4733A]">
-                Talk to our team <ArrowRight size={14} />
-              </Link>
-            </p>
-          </div>
+              <p className="flex items-center gap-1 pt-8 pb-4">
+                Didn&apos;t find answer?{" "}
+                <Link
+                  href="#"
+                  className="flex items-center gap-2 text-[#D4733A]"
+                >
+                  Talk to our team <ArrowRight size={14} />
+                </Link>
+              </p>
+            </div>
+          </ScrollReveal>
         </ContainerWrapper>
       </section>
 
