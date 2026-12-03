@@ -748,7 +748,7 @@ export default function HomePage() {
                     key={item.id}
                     className="md:basis-1/2 lg:basis-1/3 lg:p-5"
                   >
-                    <ScrollItem>
+                    <ScrollItem className="h-full">
                       <div className="h-full bg-white/90 shadow-lg shadow-[#C69672]/12 p-7 rounded-4xl flex flex-col justify-between gap-6 border border-[#F3E7DC] hover:-translate-y-1.5 transition-transform duration-300">
                         <div className="space-y-6">
                           <div className="flex items-center gap-1 text-[#E07A38]">
