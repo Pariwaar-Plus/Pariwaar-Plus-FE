@@ -463,37 +463,39 @@ export default function HomePage() {
             unoptimized
             className="w-72 lg:w-99.75 lg:h-116.75 h-auto"
           />
-          <div className="mb-12 max-w-3xl text-white md:text-center lg:text-start">
-            <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-poppins font-semibold text-[#FDE7D3]">
-              Give us a call, and we will handle everything.
-            </h2>
+          <ScrollReveal>
+            <div className="mb-12 max-w-3xl text-white md:text-center lg:text-start">
+              <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-poppins font-semibold text-[#FDE7D3]">
+                Give us a call, and we will handle everything.
+              </h2>
 
-            <div className="flex items-center md:justify-center lg:justify-start gap-2 my-2">
-              <div className="h-2 w-2 rounded-full bg-[#A45106]"></div>
-              <p className="text-[#A45106] text-sm md:text-lg">
-                OUR CARE LINE IS OPEN 24/7
+              <div className="flex items-center md:justify-center lg:justify-start gap-2 my-2">
+                <div className="h-2 w-2 rounded-full bg-[#A45106]"></div>
+                <p className="text-[#A45106] text-sm md:text-lg">
+                  OUR CARE LINE IS OPEN 24/7
+                </p>
+              </div>
+
+              <h1 className="text-5xl md:text-6xl 2xl:text-7xl font-poppins font-semibold text-[#FDE7D3]">
+                98XXXXXXXX
+              </h1>
+
+              <p className="my-4 md:text-lg">
+                One number for doctors, medicines, emergencies and daily visits
+                — guaranteeing the health and longevity of your family.
               </p>
+
+              <div className="flex md:justify-center lg:justify-start items-center gap-3">
+                <button className="bg-[#1F0D04] text-white font-semibold py-3 px-8 rounded-full mt-4">
+                  Call Now
+                </button>
+
+                <button className="bg-[#FCEDDC] text-black font-semibold py-3 px-8 rounded-full mt-4">
+                  How we help
+                </button>
+              </div>
             </div>
-
-            <h1 className="text-5xl md:text-6xl 2xl:text-7xl font-poppins font-semibold text-[#FDE7D3]">
-              98XXXXXXXX
-            </h1>
-
-            <p className="my-4 md:text-lg">
-              One number for doctors, medicines, emergencies and daily visits —
-              guaranteeing the health and longevity of your family.
-            </p>
-
-            <div className="flex md:justify-center lg:justify-start items-center gap-3">
-              <button className="bg-[#1F0D04] text-white font-semibold py-3 px-8 rounded-full mt-4">
-                Call Now
-              </button>
-
-              <button className="bg-[#FCEDDC] text-black font-semibold py-3 px-8 rounded-full mt-4">
-                How we help
-              </button>
-            </div>
-          </div>
+          </ScrollReveal>
         </ContainerWrapper>
       </section>
 
