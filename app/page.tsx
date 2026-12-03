@@ -531,7 +531,7 @@ export default function HomePage() {
           >
             {HowItWorksList.map((item) => (
               <ScrollItem key={item.id}>
-                <div className="p-6 rounded-2xl relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center">
+                <div className="p-6 h-full rounded-2xl relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center">
                   <div className="absolute top-0 left-1/2 h-5 w-5 bg-[#E07B22] flex items-center justify-center rounded-full p-6 -translate-x-1/2 -translate-y-1/2 font-bold text-white z-10">
                     <span>{item.id}</span>
                   </div>
@@ -660,7 +660,7 @@ export default function HomePage() {
                 {Features.map((feature) => (
                   <ScrollItem key={feature.id}>
                     <div className="space-y-3 border-t border-[#F0DFCB] hover:border-[#F5AD5C] hover:bg-[#F0DFCB]/20 px-6 py-4 shadow-[0_10px_28px_0_#8C451A14] transition-all duration-500 group flex flex-col lg:flex-row lg:gap-4">
-                      <div className="w-fit p-3 mb-6 rounded-2xl bg-[#FDE7D3] group-hover:bg-[#FACC94] border border-[#F6D3B6] group-hover:border-[#F5AD5C] transition-all duration-500 ">
+                      <div className="w-fit p-3 mb-6 rounded-full  group-hover:bg-[#FACC94] border border-[#F6D3B6] group-hover:border-[#F5AD5C] transition-all duration-500 ">
                         <Image
                           src={feature.img}
                           alt={feature.title}
