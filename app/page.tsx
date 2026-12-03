@@ -335,7 +335,7 @@ export default function HomePage() {
                 >
                   Login
                 </Link>
-                <Button className="cursor-pointer bg-orange-600 text-white text-base py-6! px-8! rounded-full font-semibold">
+                <Button className="cursor-pointer bg-orange-600 hover:bg-orange-700 text-white text-base py-6! px-8! rounded-full font-semibold">
                   Get Started
                 </Button>
               </div>
@@ -377,7 +377,7 @@ export default function HomePage() {
                   <Link href="/login" className="w-full md:w-auto">
                     <Button
                       size="lg"
-                      className="w-full text-base bg-[#1C1917] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-6! px-8 border border-white/20 cursor-pointer"
+                      className="w-full text-base bg-[#1C1917] hover:bg-[#3D1A04] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-6! px-8 border border-white/20 cursor-pointer"
                     >
                       Get Started Free
                       <ArrowRight className="text-[#FBBF24]" size={20} />
@@ -387,7 +387,7 @@ export default function HomePage() {
                   <Link href="#how-it-work" className="w-full md:w-auto">
                     <Button
                       size="lg"
-                      className="w-full text-base bg-white/10 text-white rounded-full font-semibold py-6! px-8 border border-white/30 backdrop-blur-xl cursor-pointer"
+                      className="w-full text-base bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold py-6! px-8 border border-white/30 backdrop-blur-xl cursor-pointer"
                     >
                       See How It Works
                     </Button>
@@ -486,11 +486,11 @@ export default function HomePage() {
               </p>
 
               <div className="flex md:justify-center lg:justify-start items-center gap-3">
-                <button className="bg-[#1F0D04] text-white font-semibold py-3 px-8 rounded-full mt-4">
+                <button className="cursor-pointer bg-[#1F0D04] hover:bg-[#3D1A04] text-white font-semibold py-3 px-8 rounded-full mt-4">
                   Call Now
                 </button>
 
-                <button className="bg-[#FCEDDC] text-black font-semibold py-3 px-8 rounded-full mt-4">
+                <button className="cursor-pointer bg-[#FCEDDC] hover:bg-[#F0DFCB] text-black font-semibold py-3 px-8 rounded-full mt-4">
                   How we help
                 </button>
               </div>
