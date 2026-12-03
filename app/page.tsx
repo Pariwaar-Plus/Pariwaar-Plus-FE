@@ -17,7 +17,17 @@ import {
 import { type CarouselApi } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import { Separator } from "@/components/ui/separator";
-import { ArrowRight, ArrowUp, Bookmark, Plus, Star } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUp,
+  Bookmark,
+  HouseHeart,
+  MessageSquareHeart,
+  Plus,
+  Siren,
+  Smartphone,
+  Star,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -56,30 +66,33 @@ const HowItWorksList = [
   },
 ];
 
-const WhatIsIncludedList = [
+const WhatIsIncludedListLeft = [
   {
     id: 1,
-    img: "/home.png",
+    img: HouseHeart,
     title: "Home Companion Visits",
     description: "Trained local companions visit daily or weekly",
   },
   {
     id: 2,
-    img: "/mobile.png",
+    img: Smartphone,
     title: "Real-Time App Updates",
     description:
       "Vitals, mood, meals, and activity — all reported live to your dashboard.",
   },
+];
+
+const WhatIsIncludedListRight = [
   {
     id: 3,
-    img: "/drive.png",
+    img: Siren,
     title: "Emergency Response",
     description:
       "24/7 local response team dispatched within minutes of any alert.",
   },
   {
     id: 4,
-    img: "/msg.png",
+    img: MessageSquareHeart,
     title: "Nepali-First Communication",
     description:
       "All companions speak Nepali. App available in Nepali and English.",
@@ -336,7 +349,7 @@ export default function HomePage() {
           <section className="min-h-[calc(100vh-8rem)] flex flex-col justify-center py-12">
             <div className="space-y-5 flex flex-col justify-center items-center lg:justify-start lg:items-start text-center lg:text-start mx-auto lg:mx-0 w-full lg:max-w-[50%]">
               <h2 className="font-inter text-[#6EE7B7] font-semibold flex items-center gap-4 text-xs md:text-sm">
-                <span className="h-2 w-2 rounded-full bg-[#6EE7B7]"></span>
+                <span className="h-2 w-2 rounded-full hidden md:block bg-[#6EE7B7]"></span>
                 CARING FOR AGING PARENTS - FROM ANYWHERE IN THE WORLD
               </h2>
 
@@ -355,19 +368,20 @@ export default function HomePage() {
 
               {/* buttons */}
               <div className="flex flex-col md:flex-row items-center justify-center gap-4 w-full lg:w-auto mt-8">
-                <Link href={"/login"}>
+                <Link href="/login" className="w-full md:w-auto">
                   <Button
-                    size={"lg"}
-                    className="w-full text-base lg:w-auto bg-[#1C1917] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-6! px-8 border border-white/20 cursor-pointer"
+                    size="lg"
+                    className="w-full text-base bg-[#1C1917] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-6! px-8 border border-white/20 cursor-pointer"
                   >
-                    Get Started Free{" "}
+                    Get Started Free
                     <ArrowRight className="text-[#FBBF24]" size={20} />
                   </Button>
                 </Link>
-                <Link href={"#how-it-work"}>
+
+                <Link href="#how-it-work" className="w-full md:w-auto">
                   <Button
-                    size={"lg"}
-                    className="w-full text-base lg:w-auto bg-white/10 text-white rounded-full font-semibold py-6! px-8 border border-white/30 backdrop-blur-xl cursor-pointer"
+                    size="lg"
+                    className="w-full text-base bg-white/10 text-white rounded-full font-semibold py-6! px-8 border border-white/30 backdrop-blur-xl cursor-pointer"
                   >
                     See How It Works
                   </Button>
@@ -402,7 +416,7 @@ export default function HomePage() {
 
       {/* =========== MARQUEE =========== */}
       <section>
-        <div className="overflow-hidden px-6 py-3 bg-[#F8EEDF]">
+        <div className="overflow-hidden px-6 py-3">
           <div className="marquee-track">
             {[...Array(2)].map((_, i) => (
               <div key={i} className="flex gap-6">
@@ -476,7 +490,7 @@ export default function HomePage() {
       </section>
 
       {/* =========== HOW IT WORKS =========== */}
-      <section id="how-it-work" className="bg-[#F8EEDF]">
+      <section id="how-it-work">
         <ContainerWrapper className="space-y-12">
           <div className="text-center space-y-4">
             <h4 className="flex items-center max-w-72 mx-auto gap-3 text-[#E07A38] text-sm font-medium">
@@ -496,7 +510,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* how it workssteps */}
+          {/* how it works steps */}
           <div
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-6 relative
     before:absolute before:top-0 before:bottom-0 before:left-1/2
@@ -508,9 +522,9 @@ export default function HomePage() {
             {HowItWorksList.map((item) => (
               <div
                 key={item.id}
-                className="p-6 rounded-2xl relative bg-[#FFFCF7] shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10"
+                className="p-6 rounded-2xl relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center"
               >
-                <div className="absolute top-0 left-1/2 h-5 w-5 bg-[#E07B22] flex items-center justify-center rounded-full p-6 -translate-x-1/2 -translate-y-1/2 font-bold text-white z-10">
+                <div className="absolute top-0 left-1/2 h-5 w-5 bg-[#9A4100] flex items-center justify-center rounded-full p-6 -translate-x-1/2 -translate-y-1/2 font-bold text-white z-10">
                   <span>{item.id}</span>
                 </div>
 
@@ -523,84 +537,152 @@ export default function HomePage() {
           </div>
 
           {/* how it works - what's included*/}
-          <div className="border border-white/70 rounded-4xl bg-[#FFF8F1]/72 backdrop-blur-xl shadow-[0px_28px_60px_-10px_#3D1A0424] p-6 md:p-8 space-y-6">
+          <div className="border border-[#F0DFCB] shadow shadow-[#3D1A04]/6 rounded-4xl  p-6 md:p-8 space-y-6">
             <h1 className="font-poppins text-center font-semibold text-lg lg:text-3xl text-[#2B1203]">
               What is included in every plan
             </h1>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {WhatIsIncludedList.map((item) => (
-                <div
-                  key={item.id}
-                  className=" p-4 rounded-2xl flex items-center gap-4 bg-[#FFFCF7] shadow shadow-[#3D1A04]/6 border border-[#F0DFCB]"
-                >
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    width={52}
-                    height={52}
-                  />
-                  <Separator
-                    orientation="vertical"
-                    className="bg-[#E07B2238]/22"
-                  />
-                  <div>
-                    <h2 className="md:text-lg font-semibold text-[#2B1203]">
-                      {item.title}
-                    </h2>
-                    <p className="text-[#3D1A04D9]/85 text-sm">
-                      {item.description}
-                    </p>
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-4 items-center">
+              {/* Left side */}
+              <div className="flex flex-col gap-4">
+                {WhatIsIncludedListLeft.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-2xl flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden"
+                  >
+                    <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3 bg-[#9A4100] flex items-center justify-center">
+                      <item.img className="text-white" />
+                    </div>
+
+                    {/* Separator */}
+                    <Separator
+                      orientation="vertical"
+                      className="hidden md:block bg-[#E07B2238]/90 my-2"
+                    />
+                    <Separator className="md:hidden bg-[#E07B2238]/90" />
+
+                    {/* Content */}
+                    <div className="p-3 flex-1 text-center md:text-start py-6 md:p-3">
+                      <h2 className="md:text-lg font-semibold text-[#2B1203]">
+                        {item.title}
+                      </h2>
+                      <p className="text-[#3D1A04D9]/85 text-sm">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+
+              {/* Center image */}
+              <div className="flex justify-center items-center">
+                <Image
+                  src="/includedcenterimage.avif"
+                  alt="Included Image"
+                  width={220}
+                  height={200}
+                  className="w-full min-w-60 h-auto object-contain rounded-2xl border border-[#9A4100]"
+                />
+              </div>
+
+              {/* Right side */}
+              <div className="flex flex-col gap-4">
+                {WhatIsIncludedListRight.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-2xl flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden"
+                  >
+                    <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3 bg-[#9A4100] flex items-center justify-center">
+                      <item.img className="text-white" />
+                    </div>
+
+                    {/* Separator */}
+                    <Separator
+                      orientation="vertical"
+                      className="hidden md:block bg-[#E07B2238]/90 my-2"
+                    />
+                    <Separator className="md:hidden bg-[#E07B2238]/90" />
+
+                    {/* Content */}
+                    <div className="p-3 flex-1 text-center md:text-start py-6 md:p-3">
+                      <h2 className="md:text-lg font-semibold text-[#2B1203]">
+                        {item.title}
+                      </h2>
+                      <p className="text-[#3D1A04D9]/85 text-sm">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </ContainerWrapper>
       </section>
 
       {/* =========== FEATURES =========== */}
-      <section className="bg-[#FBF3E8]">
-        <ContainerWrapper className="py-20!">
-          <h4 className="text-xs md:text-sm text-[#D9692B]">FEATURES</h4>
+      <section>
+        <ContainerWrapper className="py-20! ">
+          <div className="flex flex-col lg:flex-row md:items-center lg:items-start gap-6">
+            {/* left side */}
+            <div>
+              <Image
+                src="/featurehero.png"
+                alt="featureimage"
+                width={500}
+                height={400}
+              />
+            </div>
+            {/* right side */}
+            <div>
+              <h4 className="text-xs md:text-sm text-[#D9692B]">FEATURES</h4>
 
-          <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-poppins font-semibold max-w-4xl mb-3 mt-2">
-            Everything your parents need,{" "}
-            <span className="text-[#D9692B] italic">coordinated</span> for you
-          </h2>
-          <p className="text-[#6B5548] md:text-lg max-w-2xl">
-            Pariwaar+ is built around the real challenges NRN families face —
-            language, distance, trust, and urgency.
-          </p>
+              <h2 className="text-4xl 2xl:text-5xl font-poppins font-semibold max-w-4xl mb-3 mt-2">
+                Everything your parents need,{" "}
+                <span className="text-[#D9692B] italic">coordinated</span> for
+                you
+              </h2>
+              <p className="text-[#6B5548] max-w-2xl">
+                Pariwaar+ is built around the real challenges NRN families face
+                — language, distance, trust, and urgency.
+              </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3   gap-4 mt-8">
-            {Features.map((feature) => (
-              <div
-                key={feature.id}
-                className="space-y-3 rounded-xl border border-[#F0DFCB] hover:border-[#F5AD5C] px-6 py-8 bg-[#FFFCF7] hover:bg-[#FFF6E5] shadow-[0_10px_28px_0_#8C451A14] transition-all duration-500 group"
-              >
-                <div className="w-fit p-3 mb-6 rounded-2xl bg-[#FDE7D3] group-hover:bg-[#FACC94] border border-[#F6D3B6] group-hover:border-[#F5AD5C] transition-all duration-500 group-hover:-translate-y-1">
-                  <Image
-                    src={feature.img}
-                    alt={feature.title}
-                    height={24}
-                    width={24}
-                  />
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+                {Features.map((feature) => (
+                  <div
+                    key={feature.id}
+                    className="space-y-3 border-t border-[#F0DFCB] hover:border-[#F5AD5C] hover:bg-[#F0DFCB]/20 px-6 py-4 shadow-[0_10px_28px_0_#8C451A14] transition-all duration-500 group flex flex-col lg:flex-row lg:gap-4"
+                  >
+                    <div className="w-fit p-3 mb-6 rounded-2xl bg-[#FDE7D3] group-hover:bg-[#FACC94] border border-[#F6D3B6] group-hover:border-[#F5AD5C] transition-all duration-500 ">
+                      <Image
+                        src={feature.img}
+                        alt={feature.title}
+                        height={24}
+                        width={24}
+                      />
+                    </div>
 
-                <div className="transition-transform duration-500 group-hover:-translate-y-1">
-                  <h3 className="font-semibold">{feature.title}</h3>
-                  <p className="text-sm text-[#6B5548]">
-                    {feature.description}
-                  </p>
-                </div>
+                    <div className="transition-transform duration-500 ">
+                      <h3 className="font-semibold">{feature.title}</h3>
+                      <p className="text-sm text-[#6B5548]">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
 
-          <div className="border border-[#EAE0D5] bg-[#FFF1E9CC]/80 p-6 rounded-lg flex flex-col gap-4 md:flex-row items-center justify-between mt-12">
-            <div className="flex items-center gap-2">
-              <Image src="/fcheck.png" alt="fcheck" width={32} height={32} />
+          {/* schedule a free consultation section */}
+          <div className="border border-[#EAE0D5] bg-[#9A4100] p-6 rounded-lg flex flex-col gap-6 md:gap-4 md:flex-row items-center justify-between mt-12 text-white">
+            <div className="flex flex-col md:flex-row text-center md:text-start items-center gap-4 md:gap-2">
+              <Image
+                src="/featurecheck.png"
+                alt="fcheck"
+                width={32}
+                height={32}
+              />
               <p>
                 Vetted nurses, trusted hospital liaisons, and bilingual care
                 partners on ground across Nepal.
@@ -609,7 +691,7 @@ export default function HomePage() {
 
             <Link
               href={"#"}
-              className="text-[#D97724] flex items-center font-semibold underline"
+              className=" flex items-center font-semibold underline"
             >
               Schedule a Free Consultation <ArrowRight size={16} />
             </Link>
@@ -617,8 +699,9 @@ export default function HomePage() {
         </ContainerWrapper>
       </section>
 
+      <Separator className="bg-black! max-w-[1700px] mx-auto" />
       {/* =========== TESTIMONIALS =========== */}
-      <section className="bg-[#F8EEDF]">
+      <section>
         <ContainerWrapper className="space-y-10 py-20!">
           <div className="text-center space-y-4">
             <h4 className="flex items-center max-w-72 mx-auto gap-3 text-[#E07A38] text-sm font-medium">
@@ -653,9 +736,9 @@ export default function HomePage() {
               {CarouselItems.map((item) => (
                 <CarouselItem
                   key={item.id}
-                  className="md:basis-1/2 lg:basis-1/3 p-2 md:p-4"
+                  className="md:basis-1/2 lg:basis-1/3 lg:p-5"
                 >
-                  <div className="h-full bg-white/90 shadow-md shadow-[#B8896614]/8 p-8 rounded-4xl flex flex-col justify-between gap-6">
+                  <div className="h-full bg-white/90 shadow-lg shadow-[#C69672]/12 p-7 rounded-4xl flex flex-col justify-between gap-6 border border-[#F3E7DC] hover:-translate-y-1.5 transition-transform duration-300">
                     <div className="space-y-6">
                       <div className="flex items-center gap-1 text-[#E07A38]">
                         {Array.from({ length: 5 }).map((_, index) => (
@@ -713,7 +796,7 @@ export default function HomePage() {
       </section>
 
       {/* =========== FAQs =========== */}
-      <section id="faqs" className="bg-[#F8EEDF]">
+      <section id="faqs">
         <ContainerWrapper className="flex flex-col space-y-20 lg:flex-row items-center justify-between">
           {/* left side */}
           <div className="w-full lg:w-[50%] space-y-4">
@@ -749,7 +832,7 @@ export default function HomePage() {
           </div>
 
           {/* right side */}
-          <div className="w-full lg:w-[50%] bg-[#FAF4EDE5] border border-[#EACFB8] p-6 rounded-2xl shadow-[0_4px_24px_0_#D4733A0F]">
+          <div className="w-full lg:w-[50%] border border-[#EACFB8] p-6 rounded-2xl shadow-[0_4px_24px_0_#D4733A0F]">
             <Accordion type="single" collapsible>
               {Faqs.map((faq) => (
                 <AccordionItem
