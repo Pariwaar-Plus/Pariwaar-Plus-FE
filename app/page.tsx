@@ -935,10 +935,10 @@ export default function HomePage() {
           </p>
 
           <div className="flex flex-col space-y-4 md:flex-row md:space-y-0 md:gap-4 w-full md:w-auto items-center justify-center">
-            <button className="w-full md:w-auto bg-[#FBF7F2] shadow-[2px_1px_2px_0_#0000000D] py-2 px-6 rounded-4xl">
+            <button className="w-full md:w-auto cursor-pointer bg-[#FBF7F2] hover:bg-[#E5D9C9] transition duration-300 shadow-[2px_1px_2px_0_#0000000D] py-2 px-6 rounded-4xl">
               Create Your Account
             </button>
-            <button className="w-full md:w-auto border border-[#FAF5EF] text-[#FAF5EF] py-2 px-6 rounded-4xl ">
+            <button className="w-full md:w-auto border border-[#FAF5EF] text-[#FAF5EF] hover:bg-[#E5D9C9] hover:text-[#271912] transition duration-300 cursor-pointer py-2 px-6 rounded-4xl ">
               Learn More First
             </button>
           </div>
@@ -958,18 +958,20 @@ export default function HomePage() {
                 platform for parents of Non-Resident Nepalis worldwide.
               </p>
               <div className="flex items-center gap-2">
-                <div className="bg-[#2B1B13] p-3 rounded-xl">
-                  <Image src="/fb.png" alt="fb" width={16} height={16} />
-                </div>
-                <div className="bg-[#2B1B13] p-3 rounded-xl">
-                  <Image src="/x.png" alt="fb" width={16} height={16} />
-                </div>
-                <div className="bg-[#2B1B13] p-3 rounded-xl">
-                  <Image src="/insta.png" alt="fb" width={16} height={16} />
-                </div>
-                <div className="bg-[#2B1B13] p-3 rounded-xl">
-                  <Image src="/yt.png" alt="fb" width={16} height={16} />
-                </div>
+                {SocialFooter.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="bg-[#2B1B13] hover:bg-[#3A2A22] transition duration-150 p-3 rounded-xl"
+                  >
+                    <Image
+                      src={item.img}
+                      alt={item.title}
+                      width={16}
+                      height={16}
+                    />
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -979,18 +981,15 @@ export default function HomePage() {
               </h4>
 
               <div className="flex flex-col gap-1">
-                <Link href={"#"} className="text-[#A8988E]">
-                  Features
-                </Link>
-                <Link href={"#"} className="text-[#A8988E]">
-                  How it Works
-                </Link>
-                <Link href={"#"} className="text-[#A8988E]">
-                  Family Stories
-                </Link>
-                <Link href={"#"} className="text-[#A8988E]">
-                  Mobile App
-                </Link>
+                {ProductFooter.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="text-[#A8988E] hover:text-white transition duration-150"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -1000,18 +999,15 @@ export default function HomePage() {
               </h4>
 
               <div className="flex flex-col gap-1">
-                <Link href={"#"} className="text-[#A8988E]">
-                  About Us
-                </Link>
-                <Link href={"#"} className="text-[#A8988E]">
-                  Our Companions
-                </Link>
-                <Link href={"#"} className="text-[#A8988E]">
-                  Careers
-                </Link>
-                <Link href={"#"} className="text-[#A8988E]">
-                  Press
-                </Link>
+                {CompanyFooter.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="text-[#A8988E] hover:text-white transition duration-150"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -1021,18 +1017,15 @@ export default function HomePage() {
               </h4>
 
               <div className="flex flex-col gap-1">
-                <Link href={"#"} className="text-[#A8988E]">
-                  Help Centre
-                </Link>
-                <Link href={"#"} className="text-[#A8988E]">
-                  FAQ
-                </Link>
-                <Link href={"#"} className="text-[#A8988E]">
-                  Contact Us
-                </Link>
-                <Link href={"#"} className="text-[#A8988E]">
-                  Privacy Policy
-                </Link>
+                {SupportFooter.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="text-[#A8988E] hover:text-white transition duration-150"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
@@ -1058,3 +1051,99 @@ export default function HomePage() {
     </>
   );
 }
+
+const ProductFooter = [
+  {
+    id: 1,
+    title: "Features",
+    href: "#",
+  },
+  {
+    id: 2,
+    title: "How it Works",
+    href: "#",
+  },
+  {
+    id: 3,
+    title: "Family Stories",
+    href: "#",
+  },
+  {
+    id: 4,
+    title: "Mobile App",
+    href: "#",
+  },
+];
+
+const CompanyFooter = [
+  {
+    id: 1,
+    title: "About Us",
+    href: "#",
+  },
+  {
+    id: 2,
+    title: "Our Companions",
+    href: "#",
+  },
+  {
+    id: 3,
+    title: "Careers",
+    href: "#",
+  },
+  {
+    id: 4,
+    title: "Press",
+    href: "#",
+  },
+];
+
+const SupportFooter = [
+  {
+    id: 1,
+    title: "Help Centre",
+    href: "#",
+  },
+  {
+    id: 2,
+    title: "FAQ",
+    href: "#",
+  },
+  {
+    id: 3,
+    title: "Contact Us",
+    href: "#",
+  },
+  {
+    id: 4,
+    title: "Privacy Policy",
+    href: "#",
+  },
+];
+
+const SocialFooter = [
+  {
+    id: 1,
+    title: "Facebook",
+    img: "/fb.png",
+    href: "#",
+  },
+  {
+    id: 2,
+    title: "Twitter",
+    img: "/x.png",
+    href: "#",
+  },
+  {
+    id: 3,
+    title: "Instagram",
+    img: "/insta.png",
+    href: "#",
+  },
+  {
+    id: 4,
+    title: "YouTube",
+    img: "/yt.png",
+    href: "#",
+  },
+];

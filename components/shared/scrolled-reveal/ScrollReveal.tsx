@@ -12,7 +12,7 @@ const revealVariants: Variants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 1,
+      duration: 2,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -32,7 +32,11 @@ export function ScrollReveal({
       variants={revealVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{
+        once: true,
+        amount: 0.5,
+        margin: "0px 0px 0px 0px",
+      }}
       transition={{ delay }}
       className={className}
     >
@@ -62,7 +66,11 @@ export function ScrollStagger({
       variants={staggerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{
+        once: true,
+        amount: 0.5,
+        margin: "0px 0px 0px 0px",
+      }}
       className={className}
     >
       {children}
