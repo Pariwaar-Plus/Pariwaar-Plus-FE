@@ -7,7 +7,7 @@ export const ContainerWrapper = ({
 }) => {
   return (
     <div
-      className={`${className} max-w-[1700px] mx-auto py-8 px-4 md:px-8 md:py-14 lg:px-12`}
+      className={`${className} max-w-[1700px] mx-auto py-8 px-4 md:px-8 md:py-16 lg:px-12`}
     >
       {children}
     </div>

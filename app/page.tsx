@@ -531,7 +531,7 @@ export default function HomePage() {
           >
             {HowItWorksList.map((item) => (
               <ScrollItem key={item.id}>
-                <div className="p-6 h-full rounded-2xl relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center">
+                <div className="p-6 h-full rounded-lg relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center">
                   <div className="absolute top-0 left-1/2 h-5 w-5 bg-[#E07B22] flex items-center justify-center rounded-full p-6 -translate-x-1/2 -translate-y-1/2 font-bold text-white z-10">
                     <span>{item.id}</span>
                   </div>
@@ -546,7 +546,7 @@ export default function HomePage() {
           </ScrollStagger>
 
           {/* how it works - what's included*/}
-          <div className="border border-[#F0DFCB] shadow shadow-[#3D1A04]/6 rounded-4xl  p-6 md:p-8 space-y-6">
+          <div className="border border-[#F0DFCB] shadow shadow-[#3D1A04]/6 rounded-lg  p-6 md:p-8 space-y-6">
             <ScrollReveal>
               <h1 className="font-poppins text-center font-semibold text-lg lg:text-3xl text-[#2B1203]">
                 What is included in every plan
@@ -558,7 +558,7 @@ export default function HomePage() {
               <ScrollStagger className="flex flex-col gap-4">
                 {WhatIsIncludedListLeft.map((item) => (
                   <ScrollItem key={item.id}>
-                    <div className="rounded-2xl flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden">
+                    <div className="rounded-lg flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden">
                       <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3  flex items-center justify-center">
                         <item.img size={32} className="text-[#E07B22]" />
                       </div>
@@ -591,7 +591,7 @@ export default function HomePage() {
                   alt="Included Image"
                   width={220}
                   height={200}
-                  className="w-full min-w-60 h-auto object-contain rounded-2xl border border-[#E07B22]"
+                  className="w-full min-w-60 h-auto object-contain rounded-lg border border-[#E07B22]"
                 />
               </div>
 
@@ -599,7 +599,7 @@ export default function HomePage() {
               <ScrollStagger className="flex flex-col gap-4">
                 {WhatIsIncludedListRight.map((item) => (
                   <ScrollItem key={item.id}>
-                    <div className="rounded-2xl flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden">
+                    <div className="rounded-lg flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden">
                       <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3  flex items-center justify-center">
                         <item.img size={32} className="text-[#E07B22]" />
                       </div>
@@ -857,7 +857,7 @@ export default function HomePage() {
     py-2
     data-[state=open]:border
     data-[state=open]:rounded-2xl
-    data-[state=open]:bg-[#F8ECE1]
+    data-[state=open]:bg-[#FCF8F5]
     data-[state=open]:border-[#E9CCA499]/60
     data-[state=open]:shadow-[0_4px_16px_0_#D4733A1A]
     [&:has(+[data-state=open])]:border-b-0
@@ -947,7 +947,7 @@ export default function HomePage() {
 
       {/* =========== FOOTER =========== */}
       <footer className="bg-[#1C100A]">
-        <ContainerWrapper>
+        <ContainerWrapper className="md:py-12!">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 py-12">
             <div className="space-y-4 col-span-2">
               <h3 className="font-poppins text-[#FAF4EE] text-2xl font-semibold flex items-center">
