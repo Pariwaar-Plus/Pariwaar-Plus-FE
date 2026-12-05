@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 const revealVariants: Variants = {
   hidden: {
     opacity: 0,
-    y: 30,
+    y: 60,
   },
   visible: {
     opacity: 1,
@@ -68,7 +68,7 @@ export function ScrollStagger({
       whileInView="visible"
       viewport={{
         once: true,
-        amount: 0.5,
+        amount: 0.4,
         margin: "0px 0px 0px 0px",
       }}
       className={className}

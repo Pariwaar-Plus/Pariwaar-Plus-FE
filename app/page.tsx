@@ -20,7 +20,6 @@ import { Separator } from "@/components/ui/separator";
 import {
   ArrowRight,
   ArrowUp,
-  Bookmark,
   HouseHeart,
   MessageSquareHeart,
   Plus,
@@ -289,7 +288,7 @@ export default function HomePage() {
               {/* logo */}
               <Link href="/" className="flex items-center gap-2">
                 <Image src={"/logo.png"} alt="Logo" width={36} height={36} />
-                <span className="text-xl">
+                <span className="text-xl font-bold">
                   Pariwaar<span className="text-yellow-500">+</span>
                 </span>
               </Link>
@@ -345,9 +344,9 @@ export default function HomePage() {
             </nav>
 
             {/* bookmark */}
-            <div className="bg-[#0C0A09B2]/70 backdrop-blur-xl text-white flex items-center justify-center border border-white/24 rounded-full p-4">
+            {/* <div className="bg-[#0C0A09B2]/70 backdrop-blur-xl text-white flex items-center justify-center border border-white/24 rounded-full p-4">
               <Bookmark />
-            </div>
+            </div> */}
           </header>
 
           {/* =========== HERO =========== */}
@@ -531,7 +530,7 @@ export default function HomePage() {
           >
             {HowItWorksList.map((item) => (
               <ScrollItem key={item.id}>
-                <div className="p-6 h-full rounded-lg relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center">
+                <div className="p-6 h-full rounded-lg relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center hover:shadow-lg hover:shadow-[#cd580e]/20 transition-all duration-300">
                   <div className="absolute top-0 left-1/2 h-5 w-5 bg-[#E07B22] flex items-center justify-center rounded-full p-6 -translate-x-1/2 -translate-y-1/2 font-bold text-white z-10">
                     <span>{item.id}</span>
                   </div>
@@ -749,7 +748,7 @@ export default function HomePage() {
                     className="md:basis-1/2 lg:basis-1/3 lg:p-5"
                   >
                     <ScrollItem className="h-full">
-                      <div className="h-full bg-white/90 shadow-lg shadow-[#C69672]/12 p-7 rounded-4xl flex flex-col justify-between gap-6 border border-[#F3E7DC] hover:-translate-y-1.5 transition-transform duration-300">
+                      <div className="h-full bg-white/90 shadow-lg shadow-[#C69672]/12 p-7 rounded-4xl flex flex-col justify-between gap-6 border border-[#F3E7DC] hover:-translate-y-1.5   hover:shadow-lg hover:shadow-[#C69672]/30 transition-all duration-300">
                         <div className="space-y-6">
                           <div className="flex items-center gap-1 text-[#E07A38]">
                             {Array.from({ length: 5 }).map((_, index) => (
