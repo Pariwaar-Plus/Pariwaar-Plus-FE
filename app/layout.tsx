@@ -64,7 +64,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("font-sans", geist.variable)}
+      className={cn("font-sans scroll-smooth", geist.variable)}
     >
       <body
         className={`${dmSans.variable} ${playfair.variable} ${geist.variable} ${inter.variable} ${poppins.variable}`}

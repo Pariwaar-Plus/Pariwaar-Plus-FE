@@ -21,7 +21,7 @@ import {
 import Image from "next/image";
 
 const inputClass =
-  "pl-10 w-full h-full bg-white border-[1.5px] rounded-[10px] p-4 text-[0.95rem] font-['DM_Sans',sans-serif] text-(--text-dark) outline-none appearance-none transition-[border-color,box-shadow] duration-200 placeholder-[#BDB8B0] focus:border-(--green-light) focus:shadow-[0_0_0_3px_rgba(74,155,140,0.12)] disabled:opacity-[0.55] disabled:cursor-not-allowed border-[#DFD3C3]";
+  "pl-10 w-full h-full bg-white border-[1.5px] rounded-[10px] p-4 text-[0.95rem] font-['DM_Sans',sans-serif] text-(--text-dark) outline-none appearance-none transition-[border-color,box-shadow] duration-200 placeholder-[#BDB8B0] focus:border-[#D6C7B3] disabled:opacity-[0.55] disabled:cursor-not-allowed border-[#DFD3C3]";
 
 const LoginSchema = z.object({
   email: z.email("Invalid email address"),
@@ -230,7 +230,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   form="login-form"
-                  className="w-full mt-6 bg-[#19382F] text-white border border-[#F59E0B66]/40 rounded-[10px] py-3.5 px-4 text-[0.98rem] font-semibold font-['DM_Sans',sans-serif] cursor-pointer tracking-[0.01em] shadow-[0_4px_20px_rgba(26,60,52,0.25)] flex items-center justify-center gap-2.5 transition-[background,transform,box-shadow] duration-[200ms,150ms,200ms]"
+                  className="w-full mt-6 bg-[#19382F] hover:bg-[#3D1A04] text-white border border-[#F59E0B66]/40 rounded-[10px] py-3.5 px-4 text-[0.98rem] font-semibold font-['DM_Sans',sans-serif] cursor-pointer tracking-[0.01em] shadow-[0_4px_20px_rgba(26,60,52,0.25)] flex items-center justify-center gap-2.5 transition-[background,transform,box-shadow] duration-[200ms,150ms,200ms]"
                   disabled={isLoading}
                 >
                   {isLoading ? (

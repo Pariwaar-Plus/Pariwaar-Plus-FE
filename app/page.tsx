@@ -276,7 +276,7 @@ export default function HomePage() {
 
   return (
     <>
-      {/* =========== HERO BG IMAGE =========== */}
+      {/* ============== NAVBAR AND HERO ================ */}
       <div
         className="relative bg-cover bg-left lg:bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/hero.png')" }}
@@ -311,9 +311,9 @@ export default function HomePage() {
                 <Separator orientation="vertical" className="h-5" />
 
                 {[
+                  { href: "#stories", label: "Stories" },
                   { href: "#faqs", label: "FAQS" },
                   { href: "#support", label: "Support" },
-                  { href: "#about", label: "About Us" },
                   { href: "#teams", label: "For Teams" },
                 ].map((item) => (
                   <Link
@@ -334,7 +334,7 @@ export default function HomePage() {
                 >
                   Login
                 </Link>
-                <Button className="cursor-pointer bg-orange-600 hover:bg-orange-700 text-white text-base py-6! px-8! rounded-full font-semibold">
+                <Button className="cursor-pointer bg-orange-600 hover:bg-orange-500 text-white text-base py-6! px-8! rounded-full font-semibold">
                   Get Started
                 </Button>
               </div>
@@ -353,16 +353,19 @@ export default function HomePage() {
           <section className="min-h-[calc(100vh-8rem)] flex flex-col justify-center py-12">
             <ScrollReveal>
               <div className="space-y-5 flex flex-col justify-center items-center lg:justify-start lg:items-start text-center lg:text-start mx-auto lg:mx-0 w-full lg:max-w-[50%]">
-                <h2 className="font-inter text-[#6EE7B7] font-semibold flex items-center gap-4 text-xs md:text-sm">
-                  <span className="h-2 w-2 rounded-full hidden md:block bg-[#6EE7B7]"></span>
-                  CARING FOR AGING PARENTS - FROM ANYWHERE IN THE WORLD
-                </h2>
-
                 <h1 className="font-poppins text-white font-medium text-5xl md:text-6xl 2xl:text-7xl">
                   Your parents deserve{" "}
                   <span className="text-[#FBBF24] italic">warmth</span>,<br />{" "}
                   even when you are <br /> far away.
                 </h1>
+
+                <div className="flex items-center gap-4">
+                  <span className="w-1 h-10 rounded-full bg-[#FBBF24]" />
+
+                  <p className="font-inter text-[#FBBF24] text-xl md:text-2xl font-medium tracking-wide">
+                    टाढा हुनुहुन्छ, तर माया र हेरचाह सधैं नजिक छ।
+                  </p>
+                </div>
 
                 <p className="text-lg text-[#E7E5E4F2]/95 font-inter xl:max-w-lg 2xl:max-w-2xl">
                   Pariwaar+ connects families abroad with dedicated care
@@ -452,7 +455,7 @@ export default function HomePage() {
       </section>
 
       {/* =========== CALL NOW =========== */}
-      <section className="bg-[#2B1A12]">
+      <section className="bg-[#2B1A12] scroll-mt-20">
         <ContainerWrapper className="md:py-0! md:pt-14! flex flex-col items-center  lg:flex-row  gap-12 justify-center">
           <Image
             src="/phone.png"
@@ -499,7 +502,7 @@ export default function HomePage() {
       </section>
 
       {/* =========== HOW IT WORKS =========== */}
-      <section id="how-it-work">
+      <section id="how-it-work" className="scroll-mt-20">
         <ContainerWrapper className="space-y-12">
           <div className="text-center space-y-4">
             <h4 className="flex items-center max-w-72 mx-auto gap-3 text-[#E07A38] text-sm font-medium">
@@ -629,7 +632,7 @@ export default function HomePage() {
       </section>
 
       {/* =========== FEATURES =========== */}
-      <section>
+      <section id="features" className="scroll-mt-20">
         <ContainerWrapper className="py-20! ">
           <div className="flex flex-col lg:flex-row md:items-center lg:items-start gap-6">
             {/* left side */}
@@ -709,7 +712,7 @@ export default function HomePage() {
       <Separator className="bg-black! max-w-[1700px] mx-auto" />
 
       {/* =========== TESTIMONIALS =========== */}
-      <section>
+      <section id="stories" className="scroll-mt-20">
         <ContainerWrapper className="space-y-10 py-20!">
           <div className="text-center space-y-4">
             <h4 className="flex items-center max-w-72 mx-auto gap-3 text-[#E07A38] text-sm font-medium">
@@ -808,7 +811,7 @@ export default function HomePage() {
       </section>
 
       {/* =========== FAQs =========== */}
-      <section id="faqs">
+      <section id="faqs" className="scroll-mt-20">
         <ContainerWrapper className="flex flex-col space-y-20 lg:flex-row items-center justify-between">
           {/* left side */}
           <div className="w-full lg:w-[50%] space-y-4">
@@ -1036,6 +1039,7 @@ export default function HomePage() {
         </ContainerWrapper>
       </footer>
 
+      {/* Go to top button */}
       {showGoUp && (
         <button
           type="button"
