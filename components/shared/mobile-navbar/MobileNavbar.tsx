@@ -34,12 +34,10 @@ export const MobileNavbar = () => {
               { href: "#how-it-work", label: "How It Works" },
               {
                 href: "#features",
-                label: "What Families Track",
+                label: "Features",
               },
               { href: "#stories", label: "Stories" },
               { href: "#faqs", label: "FAQS" },
-              { href: "#support", label: "Support" },
-              { href: "#teams", label: "For Teams" },
             ].map((item) => (
               <SheetClose key={item.href} asChild>
                 <Link

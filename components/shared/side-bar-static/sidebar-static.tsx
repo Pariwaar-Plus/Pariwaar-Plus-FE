@@ -41,15 +41,15 @@ export function StaticSidebar() {
           <div className="flex items-center gap-3 border border-[#FFFFFF]/15 p-3 rounded-xl bg-[#FFFFFF1A] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] backdrop-blur-xl">
             <Image src="/loginhospital.png" alt="Logo" width={40} height={40} />
             <p className="text-white">
-              <span className="font-semibold">2,400+ NRN Families</span> Across
-              18 countries worldwide
+              <span className="font-semibold">14 Cities in Nepal</span> With
+              trained care companions
             </p>
           </div>
           <div className="flex items-center gap-3 border border-[#FFFFFF]/15 p-3 rounded-xl bg-[#FFFFFF1A] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] backdrop-blur-xl">
             <Image src="/loginthunder.png" alt="Logo" width={40} height={40} />
             <p className="text-white">
-              <span className="font-semibold">2,400+ NRN Families</span> Across
-              18 countries worldwide
+              <span className="font-semibold">24/7 Emergency Response</span>{" "}
+              Average 8-minute dispatch time
             </p>
           </div>
         </div>

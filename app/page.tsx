@@ -297,7 +297,7 @@ export default function HomePage() {
               <div className="hidden lg:flex items-center gap-8">
                 {[
                   { href: "#how-it-work", label: "How It Works" },
-                  { href: "#features", label: "What Families Track" },
+                  { href: "#features", label: "Features" },
                 ].map((item) => (
                   <Link
                     key={item.href}
@@ -313,8 +313,6 @@ export default function HomePage() {
                 {[
                   { href: "#stories", label: "Stories" },
                   { href: "#faqs", label: "FAQS" },
-                  { href: "#support", label: "Support" },
-                  { href: "#teams", label: "For Teams" },
                 ].map((item) => (
                   <Link
                     key={item.href}
@@ -328,25 +326,16 @@ export default function HomePage() {
 
               {/* right nav */}
               <div className="hidden lg:flex items-center gap-4">
-                <Link
-                  href={"/login"}
-                  className="font-semibold relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
-                >
-                  Login
+                <Link href="/login">
+                  <Button className="cursor-pointer bg-orange-600 hover:bg-orange-500 text-white text-base py-6! px-8! rounded-full font-semibold">
+                    Login
+                  </Button>
                 </Link>
-                <Button className="cursor-pointer bg-orange-600 hover:bg-orange-500 text-white text-base py-6! px-8! rounded-full font-semibold">
-                  Get Started
-                </Button>
               </div>
 
               {/* mobile menu icon */}
               <MobileNavbar />
             </nav>
-
-            {/* bookmark */}
-            {/* <div className="bg-[#0C0A09B2]/70 backdrop-blur-xl text-white flex items-center justify-center border border-white/24 rounded-full p-4">
-              <Bookmark />
-            </div> */}
           </header>
 
           {/* =========== HERO =========== */}
