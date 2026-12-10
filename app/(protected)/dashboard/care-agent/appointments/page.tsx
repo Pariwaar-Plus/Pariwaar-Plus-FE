@@ -1,70 +1,70 @@
 "use client";
 
-import { useState } from "react";
-import FullCalendar, {
-  CalendarOptions,
-  useCalendarController,
-} from "@fullcalendar/react";
+import FullCalendar, { useCalendarController } from "@fullcalendar/react";
 import themePlugin from "@fullcalendar/react/themes/monarch";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import listPlugin from "@fullcalendar/react/list";
-import interactionPlugin from "@fullcalendar/react/interaction";
 
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/monarch/theme.css";
 import "@fullcalendar/react/themes/monarch/palettes/green.css";
 
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { getMyAssignments } from "@/features/care-assignment/api/care-assignment.api";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-  DialogFooter,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-type DateClickArg = Parameters<NonNullable<CalendarOptions["dateClick"]>>[0];
-type EventDropArg = Parameters<NonNullable<CalendarOptions["eventDrop"]>>[0];
 
 const CareAgentAppointments = () => {
   const controller = useCalendarController();
   const buttons = controller.getButtonState();
 
-  const [open, setOpen] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<string | null>(null); // "YYYY-MM-DD"
-  const [title, setTitle] = useState("");
-  const [events, setEvents] = useState([
-    { id: "1", title: "Appointment 1", start: "2026-12-01T09:30:00" },
-    { id: "2", title: "Appointment 2", start: "2026-12-07" },
-  ]);
+  const [selectedEvent, setSelectedEvent] = useState<{
+    title: string;
+    start: string;
+    description: string;
+  } | null>(null);
 
-  const handleDateClick = (info: DateClickArg) => {
-    setSelectedDate(info.dateStr.slice(0, 10)); // date part only
-    setOpen(true);
-  };
+  const {
+    data: assignments = [],
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["my-assignments"],
+    queryFn: getMyAssignments,
+  });
 
-  const handleEventDrop = (info: EventDropArg) => {
-    setEvents((prev) =>
-      prev.map((e) =>
-        e.id === info.event.id ? { ...e, start: info.event.startStr } : e,
-      ),
-    );
-  };
+  const events = assignments.flatMap((assignment) => {
+    const visitDate = assignment.schedule?.nextVisit;
+    if (assignment.schedule?.frequency !== "ON_DEMAND" || !visitDate) return [];
 
-  const handleSave = () => {
-    if (!selectedDate || !title.trim()) return;
-    setEvents((prev) => [
-      ...prev,
-      { id: crypto.randomUUID(), title: title.trim(), start: selectedDate },
-    ]);
-    setTitle("");
-    setOpen(false);
-  };
+    const details = [
+      assignment.careReceiver?.name &&
+        `Care receiver: ${assignment.careReceiver.name}`,
+      assignment.careReceiver?.city &&
+        `Location: ${assignment.careReceiver.city}`,
+      assignment.notes && `Notes: ${assignment.notes}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    return [
+      {
+        id: assignment.id,
+        title: "Home Visit",
+        start: new Date(visitDate).toISOString().slice(0, 10),
+        extendedProps: { description: details },
+      },
+    ];
+  });
 
   const views = [
     { name: "dayGridMonth", label: "Month" },
@@ -124,54 +124,55 @@ const CareAgentAppointments = () => {
         </div>
       </div>
 
-      <FullCalendar
-        controller={controller}
-        headerToolbar={false}
-        initialView="dayGridMonth"
-        height={800}
-        plugins={[themePlugin, dayGridPlugin, interactionPlugin, listPlugin]}
-        dateClick={handleDateClick}
-        editable={true}
-        eventResizableFromStart={true}
-        eventDrop={handleEventDrop}
-        events={events}
-      />
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>New appointment</DialogTitle>
-            <DialogDescription>
-              {selectedDate &&
-                new Date(selectedDate + "T00:00:00").toLocaleDateString(
-                  undefined,
-                  {
-                    weekday: "long",
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  },
-                )}
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="grid gap-2">
-            <Label htmlFor="title">Title</Label>
-            <Input
-              id="title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
-          </div>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={handleSave}>Save</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {isLoading ? (
+        <p className="py-8 text-center text-sm text-muted-foreground">
+          Loading home visits...
+        </p>
+      ) : isError ? (
+        <p className="py-8 text-center text-sm text-destructive">
+          Could not load home visits.
+        </p>
+      ) : (
+        <>
+          <FullCalendar
+            controller={controller}
+            initialView="dayGridMonth"
+            height={750}
+            plugins={[themePlugin, dayGridPlugin, listPlugin]}
+            events={events}
+            eventClass={() => "cursor-pointer"}
+            eventClick={(info) => {
+              setSelectedEvent({
+                title: info.event.title,
+                start: info.event.startStr,
+                description: String(info.event.extendedProps.description ?? ""),
+              });
+            }}
+          />
+          <Dialog
+            open={selectedEvent !== null}
+            onOpenChange={(open) => {
+              if (!open) setSelectedEvent(null);
+            }}
+          >
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>{selectedEvent?.title}</DialogTitle>
+                <DialogDescription>
+                  {selectedEvent?.start &&
+                    new Date(`${selectedEvent.start}`).toLocaleDateString(
+                      undefined,
+                      { dateStyle: "long" },
+                    )}
+                </DialogDescription>
+              </DialogHeader>
+              <p className="whitespace-pre-line text-sm text-foreground">
+                {selectedEvent?.description || "No additional visit details."}
+              </p>
+            </DialogContent>
+          </Dialog>
+        </>
+      )}
     </>
   );
 };
