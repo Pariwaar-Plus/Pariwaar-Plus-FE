@@ -5,31 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import {
-  Calendar,
-  ChevronLeft,
-  ChevronRight,
-  FileText,
-  Loader2,
-  Repeat,
-  Save,
-  X,
-} from "lucide-react";
+import { Repeat, Calendar, FileText, Loader2, Save, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import {
-  addMonths,
-  eachDayOfInterval,
-  endOfMonth,
-  endOfWeek,
-  format,
-  isSameDay,
-  isSameMonth,
-  isValid,
-  parseISO,
-  startOfMonth,
-  startOfWeek,
-  subMonths,
-} from "date-fns";
 
 import {
   Sheet,
@@ -54,11 +31,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
 import { CareAssignment } from "../types/care-assignment.type";
 import {
@@ -102,119 +74,6 @@ const inputClass = cn(
 );
 
 const labelClass = "text-xs font-medium text-slate-600 dark:text-slate-400";
-
-const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-
-function AssignmentDatePicker({
-  value,
-  onChange,
-}: {
-  value: string | undefined;
-  onChange: (value: string) => void;
-}) {
-  const [open, setOpen] = React.useState(false);
-  const selectedDate = value ? parseISO(value) : null;
-  const [visibleMonth, setVisibleMonth] = React.useState(() =>
-    startOfMonth(selectedDate && isValid(selectedDate) ? selectedDate : new Date()),
-  );
-
-  const calendarDays = eachDayOfInterval({
-    start: startOfWeek(startOfMonth(visibleMonth)),
-    end: endOfWeek(endOfMonth(visibleMonth)),
-  });
-
-  return (
-    <Popover
-      open={open}
-      onOpenChange={(nextOpen) => {
-        setOpen(nextOpen);
-        if (nextOpen && selectedDate && isValid(selectedDate)) {
-          setVisibleMonth(startOfMonth(selectedDate));
-        }
-      }}
-    >
-      <PopoverTrigger asChild>
-        <button
-          type="button"
-          className={cn(inputClass, "w-full pl-9 text-left font-normal")}
-          aria-label={
-            selectedDate && isValid(selectedDate)
-              ? `Selected date ${format(selectedDate, "MMMM d, yyyy")}`
-              : "Choose date"
-          }
-        >
-          {selectedDate && isValid(selectedDate)
-            ? format(selectedDate, "MMM d, yyyy")
-            : "Choose date"}
-        </button>
-      </PopoverTrigger>
-      <PopoverContent
-        align="end"
-        side="bottom"
-        sideOffset={4}
-        collisionPadding={12}
-        className="w-72 max-w-[calc(100vw-1.5rem)] p-3"
-      >
-        <div className="flex items-center justify-between">
-          <button
-            type="button"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
-            aria-label="Previous month"
-            onClick={() => setVisibleMonth((month) => subMonths(month, 1))}
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
-            {format(visibleMonth, "MMMM yyyy")}
-          </p>
-          <button
-            type="button"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
-            aria-label="Next month"
-            onClick={() => setVisibleMonth((month) => addMonths(month, 1))}
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="grid grid-cols-7 justify-items-center text-xs text-slate-500">
-          {WEEKDAYS.map((day) => (
-            <span key={day} className="py-2">
-              {day}
-            </span>
-          ))}
-          {calendarDays.map((day) => {
-            const isSelected =
-              selectedDate !== null &&
-              isValid(selectedDate) &&
-              isSameDay(day, selectedDate);
-
-            return (
-              <button
-                key={day.toISOString()}
-                type="button"
-                aria-label={format(day, "MMMM d, yyyy")}
-                aria-pressed={isSelected}
-                onClick={() => {
-                  onChange(format(day, "yyyy-MM-dd"));
-                  setOpen(false);
-                }}
-                className={cn(
-                  "h-8 w-8 rounded-md text-xs hover:bg-slate-100 dark:hover:bg-slate-800",
-                  !isSameMonth(day, visibleMonth) &&
-                    "text-slate-300 dark:text-slate-600",
-                  isSelected &&
-                    "bg-emerald-600 text-white hover:bg-emerald-700 dark:hover:bg-emerald-500",
-                )}
-              >
-                {format(day, "d")}
-              </button>
-            );
-          })}
-        </div>
-      </PopoverContent>
-    </Popover>
-  );
-}
 
 interface EditAssignmentSheetProps {
   assignment: CareAssignment | null;
@@ -282,7 +141,7 @@ export function EditAssignmentSheet({
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent className="sm:max-w-115 p-0 flex flex-col gap-0 overflow-hidden">
+      <SheetContent className="sm:max-w-md! p-0 flex flex-col gap-0 overflow-hidden">
         {/* ── Header ── */}
         <SheetHeader className="px-6 pt-6 pb-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
           <div className="flex items-start gap-4">
@@ -347,9 +206,10 @@ export function EditAssignmentSheet({
                       <FormLabel className={labelClass}>Start Date</FormLabel>
                       <FormControl>
                         <FieldWithIcon icon={Calendar}>
-                          <AssignmentDatePicker
-                            value={field.value}
-                            onChange={field.onChange}
+                          <Input
+                            {...field}
+                            type="date"
+                            className={inputClass}
                           />
                         </FieldWithIcon>
                       </FormControl>
@@ -370,9 +230,10 @@ export function EditAssignmentSheet({
                       </FormLabel>
                       <FormControl>
                         <FieldWithIcon icon={Calendar}>
-                          <AssignmentDatePicker
-                            value={field.value}
-                            onChange={field.onChange}
+                          <Input
+                            {...field}
+                            type="date"
+                            className={inputClass}
                           />
                         </FieldWithIcon>
                       </FormControl>
