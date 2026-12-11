@@ -14,6 +14,13 @@ import { useState } from "react";
 import { getMyAssignments } from "@/features/care-assignment/api/care-assignment.api";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  CalendarDays,
+  Clock3,
+  MapPin,
+  NotebookPen,
+  UserRound,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Dialog,
@@ -23,6 +30,17 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+const formatAppointmentDate = (value: string) =>
+  new Date(
+    value.length === 10 ? `${value}T00:00:00` : value,
+  ).toLocaleDateString(undefined, { dateStyle: "long" });
+
+const formatAppointmentTime = (value: string) =>
+  new Date(value).toLocaleTimeString(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+
 const CareAgentAppointments = () => {
   const controller = useCalendarController();
   const buttons = controller.getButtonState();
@@ -30,7 +48,10 @@ const CareAgentAppointments = () => {
   const [selectedEvent, setSelectedEvent] = useState<{
     title: string;
     start: string;
-    description: string;
+    end?: string;
+    careReceiverName: string;
+    location: string;
+    notes: string;
   } | null>(null);
 
   const {
@@ -46,22 +67,22 @@ const CareAgentAppointments = () => {
     const visitDate = assignment.schedule?.nextVisit;
     if (assignment.schedule?.frequency !== "ON_DEMAND" || !visitDate) return [];
 
-    const details = [
-      assignment.careReceiver?.name &&
-        `Care receiver: ${assignment.careReceiver.name}`,
-      assignment.careReceiver?.city &&
-        `Location: ${assignment.careReceiver.city}`,
-      assignment.notes && `Notes: ${assignment.notes}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-
     return [
       {
         id: assignment.id,
-        title: "Home Visit",
-        start: new Date(visitDate).toISOString().slice(0, 10),
-        extendedProps: { description: details },
+        title:
+          assignment.careReceiver?.name.split(" ")[0] + " - " + "Home visit",
+        start: assignment.schedule.startTime
+          ? `${new Date(visitDate).toISOString().slice(0, 10)}T${assignment.schedule.startTime}:00`
+          : new Date(visitDate).toISOString().slice(0, 10),
+        ...(assignment.schedule.endTime && {
+          end: `${new Date(visitDate).toISOString().slice(0, 10)}T${assignment.schedule.endTime}:00`,
+        }),
+        extendedProps: {
+          careReceiverName: assignment.careReceiver?.name || "Care receiver",
+          location: assignment.careReceiver?.city || "",
+          notes: assignment.notes || "",
+        },
       },
     ];
   });
@@ -141,11 +162,26 @@ const CareAgentAppointments = () => {
             plugins={[themePlugin, dayGridPlugin, listPlugin]}
             events={events}
             eventClass={() => "cursor-pointer"}
+            eventContent={({ event, timeText }) => (
+              <div className="flex min-w-0 items-center gap-1 overflow-hidden px-0.5">
+                {timeText && (
+                  <span className="shrink-0 font-semibold">{timeText}</span>
+                )}
+                <span className="min-w-0 truncate font-medium">
+                  {event.title}
+                </span>
+              </div>
+            )}
             eventClick={(info) => {
               setSelectedEvent({
                 title: info.event.title,
                 start: info.event.startStr,
-                description: String(info.event.extendedProps.description ?? ""),
+                end: info.event.endStr || undefined,
+                careReceiverName: String(
+                  info.event.extendedProps.careReceiverName ?? "Care receiver",
+                ),
+                location: String(info.event.extendedProps.location ?? ""),
+                notes: String(info.event.extendedProps.notes ?? ""),
               });
             }}
           />
@@ -155,20 +191,89 @@ const CareAgentAppointments = () => {
               if (!open) setSelectedEvent(null);
             }}
           >
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>{selectedEvent?.title}</DialogTitle>
-                <DialogDescription>
-                  {selectedEvent?.start &&
-                    new Date(`${selectedEvent.start}`).toLocaleDateString(
-                      undefined,
-                      { dateStyle: "long" },
-                    )}
-                </DialogDescription>
-              </DialogHeader>
-              <p className="whitespace-pre-line text-sm text-foreground">
-                {selectedEvent?.description || "No additional visit details."}
-              </p>
+            <DialogContent className="overflow-hidden p-0 sm:max-w-md">
+              <div className="border-b bg-emerald-50/70 px-6 py-5 dark:bg-emerald-950/25">
+                <DialogHeader className="gap-3 pr-7">
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-white text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
+                      <CalendarDays className="size-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <DialogTitle className="text-lg font-semibold">
+                        Home visit
+                      </DialogTitle>
+                      <DialogDescription className="mt-1 truncate">
+                        {selectedEvent?.careReceiverName}
+                      </DialogDescription>
+                    </div>
+                  </div>
+                </DialogHeader>
+              </div>
+
+              <div className="space-y-5 px-6 py-5">
+                <div className="flex gap-3">
+                  <Clock3 className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-300" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-muted-foreground">
+                      Appointment time
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-foreground">
+                      {selectedEvent?.start &&
+                        formatAppointmentDate(selectedEvent.start)}
+                    </p>
+                    {selectedEvent?.start?.length !== 10 &&
+                      selectedEvent?.start && (
+                        <p className="mt-0.5 text-sm text-muted-foreground">
+                          {formatAppointmentTime(selectedEvent.start)}
+                          {selectedEvent.end &&
+                            ` - ${formatAppointmentTime(selectedEvent.end)}`}
+                        </p>
+                      )}
+                  </div>
+                </div>
+
+                <div className="border-t" />
+
+                <div className="flex gap-3">
+                  <UserRound className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-muted-foreground">
+                      Care receiver
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-foreground">
+                      {selectedEvent?.careReceiverName}
+                    </p>
+                  </div>
+                </div>
+
+                {selectedEvent?.location && (
+                  <div className="flex gap-3">
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-muted-foreground">
+                        Location
+                      </p>
+                      <p className="mt-1 wrap-break-word text-sm text-foreground">
+                        {selectedEvent.location}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {selectedEvent?.notes && (
+                  <div className="flex gap-3">
+                    <NotebookPen className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-muted-foreground">
+                        Notes
+                      </p>
+                      <p className="mt-1 whitespace-pre-line wrap-break-word text-sm text-foreground">
+                        {selectedEvent.notes}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
             </DialogContent>
           </Dialog>
         </>

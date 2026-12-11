@@ -91,6 +91,8 @@ export function ManageCareAgentsModal({
       frequency: "" as VisitFrequency,
       startDate: "",
       endDate: "",
+      startTime: "",
+      endTime: "",
       notes: "",
       careReceiverId,
     },
@@ -115,6 +117,8 @@ export function ManageCareAgentsModal({
       queryClient.invalidateQueries({
         queryKey: ["care-assignments-for-care-receiver", careReceiverId],
       });
+      queryClient.invalidateQueries({ queryKey: ["care-assignments"] });
+      queryClient.invalidateQueries({ queryKey: ["my-assignments"] });
       queryClient.invalidateQueries({
         queryKey: ["care-receivers"],
       });
@@ -122,8 +126,8 @@ export function ManageCareAgentsModal({
       reset();
       // onOpenChange(false);
     },
-    onError: () => {
-      toast.error("Failed to create assignment");
+    onError: (error: Error) => {
+      toast.error(error.message || "Failed to create assignment");
     },
   });
 
@@ -335,6 +339,41 @@ export function ManageCareAgentsModal({
                     {errors.endDate.message}
                   </p>
                 )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label
+                    htmlFor="start-time"
+                    className="mb-1 block text-sm font-medium"
+                  >
+                    Start Time
+                  </label>
+                  <Input
+                    id="start-time"
+                    type="time"
+                    {...register("startTime")}
+                  />
+                  {errors.startTime && (
+                    <p className="text-sm text-red-500">
+                      {errors.startTime.message}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <label
+                    htmlFor="end-time"
+                    className="mb-1 block text-sm font-medium"
+                  >
+                    End Time
+                  </label>
+                  <Input id="end-time" type="time" {...register("endTime")} />
+                  {errors.endTime && (
+                    <p className="text-sm text-red-500">
+                      {errors.endTime.message}
+                    </p>
+                  )}
+                </div>
               </div>
 
               {/* Notes */}

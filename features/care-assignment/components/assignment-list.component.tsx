@@ -12,6 +12,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Ban,
   Calendar,
+  Clock,
   ClipboardList,
   Eye,
   MoreHorizontal,
@@ -99,6 +100,24 @@ function parseAssignmentDate(value: string | Date | null | undefined) {
         ? parseISO(value)
         : null;
   return date && isValid(date) ? date : null;
+}
+
+function formatAssignmentTime(value: string | null | undefined) {
+  if (!value) return null;
+
+  const [hours, minutes] = value.split(":").map(Number);
+  if (
+    !Number.isInteger(hours) ||
+    !Number.isInteger(minutes) ||
+    hours < 0 ||
+    hours > 23 ||
+    minutes < 0 ||
+    minutes > 59
+  ) {
+    return null;
+  }
+
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
 }
 
 function FrequencyBadge({ frequency }: { frequency: VisitFrequency }) {
@@ -287,6 +306,8 @@ export function AssignmentList() {
                 .toUpperCase();
               const startDate = parseAssignmentDate(a.schedule.startDate);
               const endDate = parseAssignmentDate(a.schedule.endDate);
+              const startTime = formatAssignmentTime(a.schedule.startTime);
+              const endTime = formatAssignmentTime(a.schedule.endTime);
               const nextVisit = parseAssignmentDate(a.schedule.nextVisit);
               const nextVisitLabel = nextVisit
                 ? nextVisit.toLocaleDateString("en-US", {
@@ -333,10 +354,19 @@ export function AssignmentList() {
                     </div>
 
                     {/* Period */}
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="min-w-0 space-y-1">
                       <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
                         {startDate ? format(startDate, "d MMM yyyy") : "-"}
                         {endDate ? ` - ${format(endDate, "d MMM yyyy")}` : "-"}
+                      </p>
+                      <p className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 truncate">
+                        <Clock
+                          className="h-3 w-3 shrink-0"
+                          aria-hidden="true"
+                        />
+                        {startTime && endTime
+                          ? `${startTime} - ${endTime}`
+                          : "Time not set"}
                       </p>
                     </div>
 
