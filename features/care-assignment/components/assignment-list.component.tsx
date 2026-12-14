@@ -227,6 +227,7 @@ export function AssignmentList() {
 
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["care-assignments"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard-summary"] });
     },
 
     onSuccess: () => {

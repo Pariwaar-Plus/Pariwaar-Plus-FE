@@ -36,6 +36,10 @@ export const careAssignmentSchema = z
   .refine((data) => data.endTime > data.startTime, {
     message: "End time must be after start time",
     path: ["endTime"],
+  })
+  .refine((data) => !data.endDate || data.endDate >= data.startDate, {
+    message: "End date must be on or after start date",
+    path: ["endDate"],
   });
 
 export const updateCareAssignmentSchema = z
@@ -49,6 +53,14 @@ export const updateCareAssignmentSchema = z
       data.endTime === undefined ||
       data.endTime > data.startTime,
     { message: "End time must be after start time", path: ["endTime"] },
+  )
+  .refine(
+    (data) =>
+      !data.startDate || !data.endDate || data.endDate >= data.startDate,
+    {
+      message: "End date must be on or after start date",
+      path: ["endDate"],
+    },
   );
 
 export type CareAssignmentFormValues = z.infer<typeof careAssignmentSchema>;

@@ -196,6 +196,7 @@ export function ClientList() {
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["clients"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard-summary"] });
     },
     onSuccess: () => {
       toast.success("Client deleted successfully");

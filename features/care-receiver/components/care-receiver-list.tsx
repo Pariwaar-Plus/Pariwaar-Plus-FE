@@ -112,6 +112,7 @@ export function CareReceiverList() {
 
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["care-receivers"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard-summary"] });
     },
 
     onSuccess: () => {
@@ -398,7 +399,8 @@ export function CareReceiverList() {
         <ManageCareAgentsModal
           isOpen={isAssignAgentOpen}
           onClose={handleCloseAssignCareAgent}
-          careReceiverId={selectedReceiver?.id}
+          careReceiverId={selectedReceiver.id}
+          careReceiverName={selectedReceiver.name}
         />
       )}
 

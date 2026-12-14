@@ -127,6 +127,7 @@ export function AddSaharaModal({ open, onOpenChange }: AddSaharaModalProps) {
     mutationFn: createCareAgent,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["care-agents"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard-summary"] });
       toast.success(`Staff registered! ID: ${data.employeeId}`);
       form.reset();
       onOpenChange(false);

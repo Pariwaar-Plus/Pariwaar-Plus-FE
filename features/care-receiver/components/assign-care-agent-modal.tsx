@@ -54,6 +54,7 @@ interface AssignCareAgentModalProps {
   isOpen: boolean;
   onClose: () => void;
   careReceiverId: string;
+  careReceiverName: string;
 }
 
 type VisitFrequency = "DAILY" | "WEEKLY" | "BIWEEKLY" | "MONTHLY" | "ON_DEMAND";
@@ -70,6 +71,7 @@ export function ManageCareAgentsModal({
   isOpen,
   onClose,
   careReceiverId,
+  careReceiverName,
 }: AssignCareAgentModalProps) {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
@@ -102,8 +104,10 @@ export function ManageCareAgentsModal({
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors },
   } = form;
+  const startDate = watch("startDate");
 
   // ----------------------
   // Mutations
@@ -122,6 +126,7 @@ export function ManageCareAgentsModal({
       queryClient.invalidateQueries({
         queryKey: ["care-receivers"],
       });
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard-summary"] });
 
       reset();
       // onOpenChange(false);
@@ -143,6 +148,7 @@ export function ManageCareAgentsModal({
       queryClient.invalidateQueries({
         queryKey: ["care-receivers"],
       });
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard-summary"] });
     },
 
     onError: () => {
@@ -185,6 +191,12 @@ export function ManageCareAgentsModal({
       <DialogContent className="max-w-3xl">
         <DialogHeader>
           <DialogTitle>Manage Care Agents</DialogTitle>
+          <p className="text-sm text-muted-foreground">
+            Care receiver:{" "}
+            <span className="font-medium text-foreground">
+              {careReceiverName}
+            </span>
+          </p>
         </DialogHeader>
 
         <div className="space-y-6">
@@ -333,7 +345,12 @@ export function ManageCareAgentsModal({
                 >
                   End Date
                 </label>
-                <Input id="end-date" type="date" {...register("endDate")} />
+                <Input
+                  id="end-date"
+                  type="date"
+                  min={startDate || undefined}
+                  {...register("endDate")}
+                />
                 {errors.endDate && (
                   <p className="text-sm text-red-500">
                     {errors.endDate.message}

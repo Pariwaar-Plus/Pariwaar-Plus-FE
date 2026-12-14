@@ -93,6 +93,7 @@ export function AddCareReceiverModal({
       queryClient.invalidateQueries({
         queryKey: ["care-receivers"],
       });
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard-summary"] });
 
       toast.success("Care receiver added successfully");
 

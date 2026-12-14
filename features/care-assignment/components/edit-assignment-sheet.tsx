@@ -99,6 +99,7 @@ export function EditAssignmentSheet({
       notes: "",
     },
   });
+  const startDate = form.watch("startDate");
 
   React.useEffect(() => {
     if (!assignment) return;
@@ -233,6 +234,7 @@ export function EditAssignmentSheet({
                           <Input
                             {...field}
                             type="date"
+                            min={startDate || undefined}
                             className={inputClass}
                           />
                         </FieldWithIcon>
