@@ -5,9 +5,17 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  User, Mail, Phone, Lock, MapPin,
-  Globe, Clock, CreditCard, UserPlus,
-  Loader2, X,
+  User,
+  Mail,
+  Phone,
+  Lock,
+  MapPin,
+  Globe,
+  Clock,
+  CreditCard,
+  UserPlus,
+  Loader2,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -85,18 +93,18 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
   const form = useForm<ClientFormValues>({
     resolver: zodResolver(clientSchema),
     defaultValues: {
-      name:           "",
-      email:          "",
-      password:       "",
-      phone:          "",
-      countryCode:    "+1",
+      name: "",
+      email: "",
+      password: "",
+      phone: "",
+      countryCode: "+1",
       secondaryPhone: "",
-      country:        "",
-      timezone:       "",
-      address:        "",
-      city:           "",
-      billingType:    "MONTHLY",
-      paymentStatus:  "PENDING",
+      country: "",
+      timezone: "",
+      address: "",
+      city: "",
+      billingType: "MONTHLY",
+      paymentStatus: "PENDING",
     },
   });
 
@@ -104,6 +112,7 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
     mutationFn: createClient,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["clients"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard-summary"] });
       toast.success(`Client registered successfully`);
       form.reset();
       onOpenChange(false);
@@ -127,12 +136,14 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
   return (
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-130 p-0 gap-0 overflow-hidden">
-
         {/* ── Header ── */}
         <DialogHeader className="px-6 pt-6 pb-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-700 flex items-center justify-center shrink-0">
-              <UserPlus size={18} className="text-emerald-600 dark:text-emerald-400" />
+              <UserPlus
+                size={18}
+                className="text-emerald-600 dark:text-emerald-400"
+              />
             </div>
             <div>
               <DialogTitle className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-tight">
@@ -153,7 +164,6 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
               onSubmit={form.handleSubmit(onSubmit)}
               className="space-y-4"
             >
-
               {/* ── Account Info ── */}
               <SectionLabel>Account Information</SectionLabel>
 
@@ -165,7 +175,11 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                     <FormLabel className={labelClass}>Full Name</FormLabel>
                     <FormControl>
                       <FieldWithIcon icon={User}>
-                        <Input {...field} className={inputClass} placeholder="Full name" />
+                        <Input
+                          {...field}
+                          className={inputClass}
+                          placeholder="Full name"
+                        />
                       </FieldWithIcon>
                     </FormControl>
                     <FormMessage className="text-xs" />
@@ -182,7 +196,12 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                       <FormLabel className={labelClass}>Email</FormLabel>
                       <FormControl>
                         <FieldWithIcon icon={Mail}>
-                          <Input {...field} type="email" className={inputClass} placeholder="email@example.com" />
+                          <Input
+                            {...field}
+                            type="email"
+                            className={inputClass}
+                            placeholder="email@example.com"
+                          />
                         </FieldWithIcon>
                       </FormControl>
                       <FormMessage className="text-xs" />
@@ -197,7 +216,12 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                       <FormLabel className={labelClass}>Password</FormLabel>
                       <FormControl>
                         <FieldWithIcon icon={Lock}>
-                          <Input {...field} type="password" className={inputClass} placeholder="Min. 6 characters" />
+                          <Input
+                            {...field}
+                            type="password"
+                            className={inputClass}
+                            placeholder="Min. 6 characters"
+                          />
                         </FieldWithIcon>
                       </FormControl>
                       <FormMessage className="text-xs" />
@@ -217,7 +241,11 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                     <FormItem>
                       <FormLabel className={labelClass}>Code</FormLabel>
                       <FormControl>
-                        <Input {...field} className={inputClass} placeholder="+1" />
+                        <Input
+                          {...field}
+                          className={inputClass}
+                          placeholder="+1"
+                        />
                       </FormControl>
                       <FormMessage className="text-xs" />
                     </FormItem>
@@ -229,10 +257,16 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className={labelClass}>Primary Phone</FormLabel>
+                        <FormLabel className={labelClass}>
+                          Primary Phone
+                        </FormLabel>
                         <FormControl>
                           <FieldWithIcon icon={Phone}>
-                            <Input {...field} className={inputClass} placeholder="987 654 3210" />
+                            <Input
+                              {...field}
+                              className={inputClass}
+                              placeholder="987 654 3210"
+                            />
                           </FieldWithIcon>
                         </FormControl>
                         <FormMessage className="text-xs" />
@@ -249,11 +283,17 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                   <FormItem>
                     <FormLabel className={labelClass}>
                       Secondary Phone{" "}
-                      <span className="text-slate-300 dark:text-slate-600 font-normal">(optional)</span>
+                      <span className="text-slate-300 dark:text-slate-600 font-normal">
+                        (optional)
+                      </span>
                     </FormLabel>
                     <FormControl>
                       <FieldWithIcon icon={Phone}>
-                        <Input {...field} className={inputClass} placeholder="Secondary number" />
+                        <Input
+                          {...field}
+                          className={inputClass}
+                          placeholder="Secondary number"
+                        />
                       </FieldWithIcon>
                     </FormControl>
                     <FormMessage className="text-xs" />
@@ -273,7 +313,11 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                       <FormLabel className={labelClass}>Country</FormLabel>
                       <FormControl>
                         <FieldWithIcon icon={Globe}>
-                          <Input {...field} className={inputClass} placeholder="e.g. United States" />
+                          <Input
+                            {...field}
+                            className={inputClass}
+                            placeholder="e.g. United States"
+                          />
                         </FieldWithIcon>
                       </FormControl>
                       <FormMessage className="text-xs" />
@@ -288,7 +332,11 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                       <FormLabel className={labelClass}>Timezone</FormLabel>
                       <FormControl>
                         <FieldWithIcon icon={Clock}>
-                          <Input {...field} className={inputClass} placeholder="e.g. America/New_York" />
+                          <Input
+                            {...field}
+                            className={inputClass}
+                            placeholder="e.g. America/New_York"
+                          />
                         </FieldWithIcon>
                       </FormControl>
                       <FormMessage className="text-xs" />
@@ -305,11 +353,17 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                     <FormItem>
                       <FormLabel className={labelClass}>
                         City{" "}
-                        <span className="text-slate-300 dark:text-slate-600 font-normal">(optional)</span>
+                        <span className="text-slate-300 dark:text-slate-600 font-normal">
+                          (optional)
+                        </span>
                       </FormLabel>
                       <FormControl>
                         <FieldWithIcon icon={MapPin}>
-                          <Input {...field} className={inputClass} placeholder="e.g. New York" />
+                          <Input
+                            {...field}
+                            className={inputClass}
+                            placeholder="e.g. New York"
+                          />
                         </FieldWithIcon>
                       </FormControl>
                       <FormMessage className="text-xs" />
@@ -323,10 +377,16 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                     <FormItem>
                       <FormLabel className={labelClass}>
                         Address{" "}
-                        <span className="text-slate-300 dark:text-slate-600 font-normal">(optional)</span>
+                        <span className="text-slate-300 dark:text-slate-600 font-normal">
+                          (optional)
+                        </span>
                       </FormLabel>
                       <FormControl>
-                        <Input {...field} className={inputClass} placeholder="Street address" />
+                        <Input
+                          {...field}
+                          className={inputClass}
+                          placeholder="Street address"
+                        />
                       </FormControl>
                       <FormMessage className="text-xs" />
                     </FormItem>
@@ -344,7 +404,10 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className={labelClass}>Billing Type</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
                         <FormControl>
                           <SelectTrigger className={inputClass}>
                             <SelectValue placeholder="Select type" />
@@ -365,8 +428,13 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                   name="paymentStatus"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className={labelClass}>Payment Status</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormLabel className={labelClass}>
+                        Payment Status
+                      </FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
                         <FormControl>
                           <SelectTrigger className={inputClass}>
                             <SelectValue placeholder="Select status" />
@@ -384,7 +452,6 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
                   )}
                 />
               </div>
-
             </form>
           </Form>
         </div>
@@ -409,7 +476,7 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
               "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white",
               "shadow-sm hover:shadow-md hover:shadow-emerald-500/20",
               "hover:-translate-y-px active:translate-y-0 transition-all duration-150",
-              "disabled:opacity-55 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none"
+              "disabled:opacity-55 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none",
             )}
           >
             {mutation.isPending ? (
@@ -425,7 +492,6 @@ export function AddClientModal({ open, onOpenChange }: AddClientModalProps) {
             )}
           </button>
         </div>
-
       </DialogContent>
     </Dialog>
   );

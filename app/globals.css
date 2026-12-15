@@ -9,6 +9,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-inter: var(--font-inter);
+  --font-playfair: var(--font-playfair);
+  --font-poppins: var(--font-poppins);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -90,7 +93,7 @@
   --sidebar-ring: oklch(0.708 0 0);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
-    --green-deep: #1a3c34;
+  --green-deep: #1a3c34;
   --green-mid: #2d6a5f;
   --green-light: #4a9b8c;
   --green-pale: #d4ede8;
@@ -176,6 +179,10 @@ body {
   font-family: var(--font-playfair);
 }
 
+.inter {
+  font-family: var(--font-inter);
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -190,4 +197,52 @@ body {
 
 .animate-fade-up {
   animation: fadeUp 0.6s ease both;
+}
+
+/* ===================== MARQUEE ===================== */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  animation: marquee 22s linear infinite;
+}
+
+.marquee-item span {
+  color: var(--saffron-lt);
+  font-size: 0.9rem;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 1.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* full calendar styles */
+.fc-add-btn {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 0;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+.fc-day-hover:hover .fc-add-btn,
+.fc-add-btn:focus-visible {
+  opacity: 1;
 }

@@ -1,886 +1,1141 @@
 // app/page.tsx
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
+import { ContainerWrapper } from "@/components/shared/container-wrapper/ContainerWrapper";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarImage,
+} from "@/components/ui/avatar";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+import { type CarouselApi } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+import { Separator } from "@/components/ui/separator";
+import {
+  ArrowRight,
+  ArrowUp,
+  HouseHeart,
+  MessageSquareHeart,
+  Plus,
+  Siren,
+  Smartphone,
+  Star,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { MobileNavbar } from "@/components/shared/mobile-navbar/MobileNavbar";
+import { Button } from "@/components/ui/button";
+import {
+  ScrollReveal,
+  ScrollStagger,
+  ScrollItem,
+} from "@/components/shared/scrolled-reveal/ScrollReveal";
+
+const HowItWorksList = [
+  {
+    id: 1,
+    title: "Tell us about your family",
+    description:
+      "Share your parents' location, health conditions, and daily needs.",
+  },
+  {
+    id: 2,
+    title: "We find the right companion",
+    description:
+      "A trained, background-verified Nepali-speaking companion near your parents' home.",
+  },
+  {
+    id: 3,
+    title: "Stay close, wherever you are",
+    description:
+      "Get daily updates, vital readings, and instant alerts directly on your phone — wherever you are in the world.",
+  },
+  {
+    id: 4,
+    title: "We'll take care of the rest",
+    description:
+      "From appointments, pharmacy runs, emergency response — our local team is always one call away.",
+  },
+];
+
+const WhatIsIncludedListLeft = [
+  {
+    id: 1,
+    img: HouseHeart,
+    title: "Home Companion Visits",
+    description: "Trained local companions visit daily or weekly",
+  },
+  {
+    id: 2,
+    img: Smartphone,
+    title: "Real-Time App Updates",
+    description:
+      "Vitals, mood, meals, and activity — all reported live to your dashboard.",
+  },
+];
+
+const WhatIsIncludedListRight = [
+  {
+    id: 3,
+    img: Siren,
+    title: "Emergency Response",
+    description:
+      "24/7 local response team dispatched within minutes of any alert.",
+  },
+  {
+    id: 4,
+    img: MessageSquareHeart,
+    title: "Nepali-First Communication",
+    description:
+      "All companions speak Nepali. App available in Nepali and English.",
+  },
+];
+
+const Avatars = [
+  {
+    id: 1,
+    name: "CN",
+    color: "bg-green-700",
+  },
+  {
+    id: 2,
+    name: "LR",
+    color: "bg-orange-700",
+  },
+  {
+    id: 3,
+    name: "ER",
+    color: "bg-red-700",
+  },
+  {
+    id: 4,
+    name: "ER",
+    color: "bg-blue-700",
+  },
+];
+
+const Features = [
+  {
+    id: 1,
+    img: "/heart.png",
+    title: "Health Monitoring",
+    description:
+      "Track blood pressure, heart rate, oxygen, and temperature daily.",
+  },
+  {
+    id: 2,
+    img: "/pill.png",
+    title: "Medication Management",
+    description: "Medication reminders, dose tracking, and easy refills.",
+  },
+  {
+    id: 3,
+    img: "/steth.png",
+    title: "Doctor Coordination",
+    description:
+      "We schedule, accompany, and report back from every hospital visit or check-up.",
+  },
+  {
+    id: 4,
+    img: "/video.png",
+    title: "Family Video Updates",
+    description:
+      "Regular video call check-ins so you can see and hear your parents are well.",
+  },
+  {
+    id: 5,
+    img: "/lock.png",
+    title: "Secure Health Vault",
+    description:
+      "All records, prescriptions, and test results stored securely and accessible anytime.",
+  },
+  {
+    id: 6,
+    img: "/globe.png",
+    title: "NRN-Friendly Dashboard",
+    description: "Available worldwide in English and Nepali, on any device.",
+  },
+];
+
+const CarouselItems = [
+  {
+    id: 1,
+    img: "/avatar2.jpg",
+    name: "Sajan Thapa",
+    location: "Sydney, Australia",
+    review:
+      "“Living so far away always worried me. Knowing someone is checking on mother gives me a peace of mind I can&apos;t put into words.”",
+  },
+  {
+    id: 2,
+    img: "/avatar1.jpg",
+    name: "Reena Shrestha",
+    location: "London, UK",
+    review:
+      "“My parents love their daily visits. The companion speaks Nepali, understands their needs, and makes them feel at home.”",
+  },
+  {
+    id: 3,
+    img: "/avatar2.jpg",
+    name: "Bikash Gurung",
+    location: "New York, USA",
+    review:
+      "“Managing my father&apos;s care from abroad was difficult. Now, I can follow his health updates and medication without constantly worrying.”",
+  },
+  {
+    id: 4,
+    img: "/avatar2.jpg",
+    name: "Bikash Gurung",
+    location: "New York, USA",
+    review:
+      "“Managing my father&apos;s care from abroad was difficult. Now, I can follow his health updates and medication without constantly worrying.”",
+  },
+];
+
+const Faqs = [
+  {
+    id: 1,
+    question: "How are care companions selected and trained?",
+    answer:
+      "Every companion goes through a careful selection process, including background verification, experience assessment, and training to ensure your family receives reliable and compassionate care.",
+  },
+  {
+    id: 2,
+    question: "Is my parents' health data private and secure?",
+    answer:
+      "Absolutely. We use encrypted systems to store and transmit health data, ensuring that only authorized family members and healthcare providers can access it.",
+  },
+  {
+    id: 3,
+    question: "What if my parents speak only Nepali or a local dialect?",
+    answer:
+      "All our care companions are fluent in Nepali, and we also provide support for local dialects to ensure clear communication and comfort for your parents.",
+  },
+  {
+    id: 4,
+    question: "What happens during a medical emergency?",
+    answer:
+      "In case of an emergency, our local response team is dispatched immediately. We also provide real-time alerts to family members abroad, ensuring quick action and support.",
+  },
+  {
+    id: 5,
+    question: "Which cities in Nepal are currently covered?",
+    answer:
+      "We currently operate in major cities across Nepal, including Kathmandu, Pokhara, and Lalitpur. Our network is expanding to cover more regions to ensure comprehensive care.",
+  },
+  {
+    id: 6,
+    question: "Can I cancel or pause my plan anytime?",
+    answer:
+      "Yes, we offer flexible plans that can be paused or canceled according to your needs. Please contact our support team for assistance with plan adjustments.",
+  },
+];
 
 export default function HomePage() {
-  const router = useRouter();
-  const navbarRef = useRef<HTMLElement>(null);
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  const [showGoUp, setShowGoUp] = useState(false);
 
   useEffect(() => {
-    // Nav scroll shadow
-    const handleScroll = () => {
-      if (navbarRef.current) {
-        navbarRef.current.classList.toggle("scrolled", window.scrollY > 30);
-      }
+    const updateGoUpVisibility = () => {
+      setShowGoUp(window.scrollY > 300);
     };
-    window.addEventListener("scroll", handleScroll);
 
-    // Scroll reveal
-    const reveals = document.querySelectorAll(".reveal");
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("visible");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    reveals.forEach((el) => io.observe(el));
+    updateGoUpVisibility();
+    window.addEventListener("scroll", updateGoUpVisibility, { passive: true });
 
-    // FAQ accordion
-    const faqBtns = document.querySelectorAll(".faq-q");
-    faqBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const item = btn.closest(".faq-item");
-        const wasOpen = item?.classList.contains("open");
-        document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
-        if (!wasOpen) item?.classList.add("open");
-      });
-    });
-
-    // Hamburger
-    const hamburger = document.getElementById("hamburger");
-    hamburger?.addEventListener("click", () => {
-      const links = document.querySelector(".nav-links") as HTMLElement | null;
-      if (!links) return;
-      if (links.style.display === "flex") {
-        links.style.display = "";
-      } else {
-        Object.assign(links.style, {
-          display: "flex",
-          flexDirection: "column",
-          position: "absolute",
-          top: "70px",
-          left: "0",
-          right: "0",
-          background: "var(--cream)",
-          padding: "1.5rem 5%",
-          borderBottom: "1px solid var(--border)",
-          zIndex: "99",
-        });
-      }
-    });
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", updateGoUpVisibility);
   }, []);
 
-  const goToLogin = () => router.push("/login");
+  useEffect(() => {
+    if (!api) return;
+
+    const onSelect = () => {
+      setCurrent(api.selectedScrollSnap());
+    };
+
+    api.on("select", onSelect);
+    onSelect();
+
+    return () => {
+      api.off("select", onSelect);
+    };
+  }, [api]);
 
   return (
     <>
-      <style>{`
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      {/* ============== NAVBAR AND HERO ================ */}
+      <div
+        className="relative bg-cover bg-left lg:bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/hero.png')" }}
+      >
+        <section className="max-w-[1700px] mx-auto pt-24 pb-6 px-4 md:px-8 lg:px-12">
+          {/* =========== NAVBAR =========== */}
+          <header className="fixed top-4 left-0 right-0 z-50 mx-auto max-w-[1700px] px-4 md:px-8 lg:px-12 flex items-center gap-2 sm:gap-4">
+            <nav className="relative flex-1 bg-[#0C0A09B2]/70 backdrop-blur-xl text-white flex items-center justify-between border border-white/24 rounded-full py-2 xl:py-3 px-6 xl:px-8">
+              {/* logo */}
+              <Link href="/" className="flex items-center gap-2">
+                <Image src={"/logo.png"} alt="Logo" width={36} height={36} />
+                <span className="text-xl font-bold">
+                  Pariwaar<span className="text-yellow-500">+</span>
+                </span>
+              </Link>
 
-        :root {
-          --cream:      #FAF7F2;
-          --warm-white: #FFFDF9;
-          --green-deep: #1A3C34;
-          --green-mid:  #2D6A5F;
-          --green-light:#4A9B8C;
-          --green-pale: #D4EDE8;
-          --saffron:    #E8861A;
-          --saffron-lt: #F5A84B;
-          --rust:       #C0532A;
-          --text-dark:  #1C1C1C;
-          --text-mid:   #4A4A4A;
-          --text-soft:  #7A7A7A;
-          --border:     #E2DDD6;
-        }
+              {/* center nav */}
+              <div className="hidden lg:flex items-center gap-8">
+                {[
+                  { href: "#how-it-work", label: "How It Works" },
+                  { href: "#features", label: "Features" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
 
-        html { scroll-behavior: smooth; }
+                <Separator orientation="vertical" className="h-5" />
 
-        body {
-          font-family: 'DM Sans', sans-serif;
-          background: var(--cream);
-          color: var(--text-dark);
-          overflow-x: hidden;
-        }
-
-        /* ── NAV ── */
-        nav {
-          position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-          display: flex; align-items: center; justify-content: space-between;
-          padding: 1.2rem 5%;
-          background: rgba(250,247,242,0.88);
-          backdrop-filter: blur(14px);
-          border-bottom: 1px solid var(--border);
-          transition: box-shadow .3s;
-        }
-        nav.scrolled { box-shadow: 0 4px 24px rgba(26,60,52,.08); }
-
-        .nav-logo {
-          display: flex; align-items: center; gap: .65rem;
-          text-decoration: none;
-        }
-        .logo-icon {
-          width: 38px; height: 38px;
-          background: var(--green-deep);
-          border-radius: 10px;
-          display: flex; align-items: center; justify-content: center;
-        }
-        .logo-icon svg { width: 22px; height: 22px; fill: #fff; }
-        .logo-text {
-          font-family: 'Playfair Display', serif;
-          font-size: 1.45rem; font-weight: 700;
-          color: var(--green-deep); letter-spacing: -.02em;
-        }
-        .logo-text span { color: var(--saffron); }
-
-        .nav-links {
-          display: flex; align-items: center; gap: 2.2rem;
-          list-style: none;
-        }
-        .nav-links a {
-          font-size: .92rem; font-weight: 500;
-          color: var(--text-mid); text-decoration: none;
-          transition: color .2s;
-        }
-        .nav-links a:hover { color: var(--green-deep); }
-
-        .nav-cta {
-          background: var(--green-deep) !important;
-          color: #fff !important;
-          padding: .55rem 1.4rem;
-          border-radius: 8px;
-          font-weight: 600 !important;
-          transition: background .2s, transform .15s !important;
-          cursor: pointer; border: none;
-          font-size: .92rem; font-family: inherit;
-        }
-        .nav-cta:hover { background: var(--green-mid) !important; transform: translateY(-1px); }
-
-        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; background: none; border: none; }
-        .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-deep); border-radius: 2px; }
-
-        /* ── HERO ── */
-        .hero {
-          min-height: 100vh;
-          display: grid; grid-template-columns: 1fr 1fr;
-          align-items: center;
-          padding: 7rem 5% 4rem;
-          gap: 4rem;
-          position: relative; overflow: hidden;
-        }
-        .hero-bg {
-          position: absolute; inset: 0; z-index: 0;
-          background:
-            radial-gradient(ellipse 55% 60% at 70% 40%, rgba(74,155,140,.11) 0%, transparent 70%),
-            radial-gradient(ellipse 40% 50% at 20% 80%, rgba(232,134,26,.07) 0%, transparent 60%);
-        }
-        .hero-pattern {
-          position: absolute; top: 0; right: 0;
-          width: 55%; height: 100%; z-index: 0; opacity: .04;
-          background-image: repeating-linear-gradient(45deg, var(--green-deep) 0, var(--green-deep) 1px, transparent 0, transparent 50%);
-          background-size: 18px 18px;
-        }
-        .hero-content { position: relative; z-index: 1; }
-
-        .hero-badge {
-          display: inline-flex; align-items: center; gap: .5rem;
-          background: var(--green-pale); color: var(--green-deep);
-          font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-          padding: .38rem .9rem; border-radius: 999px;
-          margin-bottom: 1.6rem;
-          animation: fadeUp .7s ease both;
-        }
-        .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-light); }
-
-        .hero-title {
-          font-family: 'Playfair Display', serif;
-          font-size: clamp(2.6rem, 4.5vw, 3.8rem);
-          font-weight: 700; line-height: 1.12;
-          color: var(--green-deep); margin-bottom: 1.4rem;
-          animation: fadeUp .7s .1s ease both;
-        }
-        .hero-title em { font-style: italic; color: var(--saffron); }
-
-        .hero-subtitle {
-          font-size: 1.08rem; line-height: 1.75;
-          color: var(--text-mid); max-width: 500px;
-          margin-bottom: 2.4rem; font-weight: 400;
-          animation: fadeUp .7s .2s ease both;
-        }
-
-        .hero-actions {
-          display: flex; gap: 1rem; flex-wrap: wrap;
-          animation: fadeUp .7s .3s ease both;
-        }
-
-        .btn-primary {
-          background: var(--green-deep); color: #fff;
-          padding: .85rem 2rem; border-radius: 10px;
-          font-size: 1rem; font-weight: 600;
-          text-decoration: none; border: none; cursor: pointer;
-          transition: background .2s, transform .15s, box-shadow .2s;
-          box-shadow: 0 4px 18px rgba(26,60,52,.22);
-          font-family: inherit;
-        }
-        .btn-primary:hover {
-          background: var(--green-mid); transform: translateY(-2px);
-          box-shadow: 0 8px 28px rgba(26,60,52,.28);
-        }
-        .btn-secondary {
-          background: transparent; color: var(--green-deep);
-          padding: .85rem 2rem; border-radius: 10px;
-          font-size: 1rem; font-weight: 600;
-          text-decoration: none; border: 2px solid var(--green-deep); cursor: pointer;
-          transition: background .2s, color .2s, transform .15s; font-family: inherit;
-        }
-        .btn-secondary:hover { background: var(--green-deep); color: #fff; transform: translateY(-2px); }
-
-        .hero-trust {
-          display: flex; align-items: center; gap: 1.4rem;
-          margin-top: 2.8rem; animation: fadeUp .7s .4s ease both;
-        }
-        .trust-avatars { display: flex; }
-        .trust-avatars .av {
-          width: 36px; height: 36px; border-radius: 50%;
-          border: 2.5px solid var(--cream);
-          font-size: .75rem; font-weight: 700;
-          display: flex; align-items: center; justify-content: center;
-          margin-left: -9px; color: #fff;
-        }
-        .trust-avatars .av:first-child { margin-left: 0; }
-        .av1 { background: var(--green-mid); }
-        .av2 { background: var(--saffron); }
-        .av3 { background: var(--rust); }
-        .av4 { background: #6B7DB3; }
-        .trust-text { font-size: .88rem; color: var(--text-soft); line-height: 1.45; }
-        .trust-text strong { color: var(--text-dark); }
-
-        /* Hero visual card */
-        .hero-visual {
-          position: relative; z-index: 1;
-          animation: fadeLeft .8s .15s ease both;
-        }
-        .health-card {
-          background: #fff; border-radius: 20px; padding: 1.8rem;
-          box-shadow: 0 20px 60px rgba(26,60,52,.12), 0 2px 8px rgba(0,0,0,.05);
-          max-width: 420px; margin: 0 auto;
-        }
-        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; }
-        .card-label { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-soft); }
-        .card-live { display: flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 600; color: #2EAC6B; }
-        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #2EAC6B; animation: pulse 1.8s infinite; }
-        .patient-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem; }
-        .patient-avatar {
-          width: 54px; height: 54px; border-radius: 50%;
-          background: linear-gradient(135deg, var(--green-pale), var(--green-light));
-          display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
-        }
-        .patient-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--green-deep); }
-        .patient-age { font-size: .83rem; color: var(--text-soft); margin-top: .15rem; }
-        .vitals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-bottom: 1.4rem; }
-        .vital-box { background: var(--cream); border-radius: 12px; padding: .9rem 1rem; transition: transform .2s; }
-        .vital-box:hover { transform: translateY(-2px); }
-        .vital-icon { font-size: 1.2rem; margin-bottom: .3rem; }
-        .vital-value { font-size: 1.4rem; font-weight: 700; color: var(--green-deep); }
-        .vital-label { font-size: .75rem; color: var(--text-soft); margin-top: .1rem; }
-        .vital-status { font-size: .7rem; font-weight: 600; margin-top: .3rem; padding: .18rem .5rem; border-radius: 4px; display: inline-block; }
-        .status-good { background: #D4F0E3; color: #1A7048; }
-        .status-warn { background: #FDE8CC; color: #A0510E; }
-        .medication-row {
-          background: var(--green-pale); border-radius: 12px; padding: .9rem 1rem;
-          display: flex; align-items: center; gap: .8rem;
-        }
-        .med-icon { font-size: 1.3rem; }
-        .med-info { flex: 1; }
-        .med-name { font-size: .9rem; font-weight: 600; color: var(--green-deep); }
-        .med-time { font-size: .78rem; color: var(--text-soft); }
-        .med-check { width: 24px; height: 24px; border-radius: 50%; background: var(--green-mid); display: flex; align-items: center; justify-content: center; }
-        .med-check svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2.5; }
-
-        .floaty {
-          position: absolute; right: -30px; top: 30px;
-          background: #fff; border-radius: 14px; padding: .8rem 1.1rem;
-          box-shadow: 0 8px 30px rgba(0,0,0,.1);
-          display: flex; align-items: center; gap: .7rem;
-          font-size: .82rem; white-space: nowrap;
-          animation: float 3.5s ease-in-out infinite;
-        }
-        .floaty-icon { font-size: 1.2rem; }
-        .floaty-title { font-weight: 600; color: var(--text-dark); }
-        .floaty-sub { color: var(--text-soft); font-size: .75rem; }
-        .floaty2 {
-          position: absolute; left: -20px; bottom: 40px;
-          background: var(--green-deep); color: #fff;
-          border-radius: 14px; padding: .75rem 1.1rem;
-          box-shadow: 0 8px 30px rgba(26,60,52,.25);
-          display: flex; align-items: center; gap: .7rem;
-          font-size: .82rem; white-space: nowrap;
-          animation: float 3.5s 1.2s ease-in-out infinite;
-        }
-        .floaty2-icon { font-size: 1.1rem; }
-        .floaty2-title { font-weight: 600; font-size: .82rem; }
-        .floaty2-sub { font-size: .72rem; opacity: .75; }
-
-        /* ── MARQUEE ── */
-        .marquee-section { background: var(--green-deep); padding: .9rem 0; overflow: hidden; }
-        .marquee-track {
-          display: flex; gap: 3rem;
-          animation: marquee 22s linear infinite; width: max-content;
-        }
-        .marquee-item {
-          display: flex; align-items: center; gap: .6rem;
-          font-size: .82rem; font-weight: 500; color: rgba(255,255,255,.7);
-          letter-spacing: .04em; white-space: nowrap;
-        }
-        .marquee-item span { color: var(--saffron-lt); font-size: .9rem; }
-
-        /* ── SECTION COMMONS ── */
-        section { padding: 6rem 5%; }
-        .section-label {
-          font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-          color: var(--saffron); margin-bottom: .8rem;
-        }
-        .section-title {
-          font-family: 'Playfair Display', serif;
-          font-size: clamp(2rem, 3.5vw, 2.8rem);
-          font-weight: 700; line-height: 1.2;
-          color: var(--green-deep); margin-bottom: 1.2rem;
-        }
-        .section-desc { font-size: 1.05rem; line-height: 1.75; color: var(--text-mid); max-width: 560px; }
-
-        /* ── HOW IT WORKS ── */
-        .how-section { background: var(--warm-white); }
-        .how-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-        .steps { display: flex; flex-direction: column; gap: 0; }
-        .step {
-          display: flex; gap: 1.4rem; padding: 1.6rem 0;
-          border-bottom: 1px solid var(--border); cursor: default; transition: background .2s;
-        }
-        .step:last-child { border-bottom: none; }
-        .step-num {
-          width: 42px; height: 42px; border-radius: 12px;
-          background: var(--green-pale); color: var(--green-deep);
-          font-family: 'Playfair Display', serif;
-          font-size: 1.1rem; font-weight: 700;
-          display: flex; align-items: center; justify-content: center;
-          flex-shrink: 0; transition: background .2s, color .2s;
-        }
-        .step:hover .step-num { background: var(--green-deep); color: #fff; }
-        .step-content h4 { font-size: 1rem; font-weight: 600; color: var(--green-deep); margin-bottom: .4rem; }
-        .step-content p { font-size: .92rem; line-height: 1.65; color: var(--text-mid); }
-
-        .how-visual {
-          background: var(--green-deep); border-radius: 24px; padding: 2.5rem;
-          color: #fff; position: relative; overflow: hidden;
-        }
-        .how-visual::before {
-          content: ''; position: absolute; top: -40px; right: -40px;
-          width: 180px; height: 180px; background: rgba(255,255,255,.04); border-radius: 50%;
-        }
-        .how-visual h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.8rem; }
-        .feature-list { display: flex; flex-direction: column; gap: 1rem; }
-        .feature-item {
-          display: flex; align-items: flex-start; gap: 1rem;
-          background: rgba(255,255,255,.06); border-radius: 12px; padding: 1rem 1.1rem;
-          border: 1px solid rgba(255,255,255,.08);
-        }
-        .feat-icon { font-size: 1.4rem; }
-        .feat-title { font-size: .95rem; font-weight: 600; margin-bottom: .2rem; }
-        .feat-desc { font-size: .82rem; opacity: .65; line-height: 1.5; }
-
-        /* ── FEATURES GRID ── */
-        .features-section { background: var(--cream); }
-        .features-header { max-width: 560px; margin-bottom: 3.5rem; }
-        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .feat-card {
-          background: #fff; border-radius: 18px; padding: 1.8rem;
-          border: 1px solid var(--border);
-          transition: transform .25s, box-shadow .25s;
-        }
-        .feat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(26,60,52,.08); }
-        .feat-card-icon {
-          width: 48px; height: 48px; border-radius: 14px;
-          background: var(--green-pale); display: flex; align-items: center; justify-content: center;
-          font-size: 1.4rem; margin-bottom: 1.2rem;
-        }
-        .feat-card h4 { font-size: 1.02rem; font-weight: 700; color: var(--green-deep); margin-bottom: .5rem; }
-        .feat-card p { font-size: .88rem; line-height: 1.65; color: var(--text-mid); }
-
-        /* ── TESTIMONIALS ── */
-        .testi-section { background: var(--warm-white); }
-        .testi-header { text-align: center; margin-bottom: 3.5rem; }
-        .testi-header .section-desc { margin: 0 auto; }
-        .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .testi-card {
-          background: #fff; border-radius: 18px; padding: 1.8rem;
-          border: 1px solid var(--border);
-          transition: transform .25s;
-        }
-        .testi-card:hover { transform: translateY(-3px); }
-        .testi-stars { color: var(--saffron); font-size: 1rem; margin-bottom: 1rem; letter-spacing: .1em; }
-        .testi-text { font-size: .93rem; line-height: 1.7; color: var(--text-mid); margin-bottom: 1.4rem; font-style: italic; }
-        .testi-author { display: flex; align-items: center; gap: .9rem; }
-        .testi-avatar {
-          width: 42px; height: 42px; border-radius: 50%;
-          display: flex; align-items: center; justify-content: center;
-          font-size: 1rem; color: #fff; font-weight: 700; flex-shrink: 0;
-        }
-        .testi-name { font-size: .92rem; font-weight: 700; color: var(--green-deep); }
-        .testi-loc { font-size: .78rem; color: var(--text-soft); margin-top: .1rem; }
-
-        /* ── FAQ ── */
-        .faq-section { background: var(--warm-white); }
-        .faq-inner { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
-        .faq-list { display: flex; flex-direction: column; gap: 0; }
-        .faq-item { border-bottom: 1px solid var(--border); }
-        .faq-q {
-          width: 100%; background: none; border: none; text-align: left; padding: 1.3rem 0;
-          font-size: .98rem; font-weight: 600; color: var(--green-deep);
-          cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-          font-family: inherit;
-        }
-        .faq-arrow {
-          width: 22px; height: 22px; border-radius: 50%; background: var(--green-pale);
-          flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-          transition: transform .25s, background .2s;
-        }
-        .faq-arrow svg { width: 10px; height: 10px; stroke: var(--green-deep); stroke-width: 2; fill: none; }
-        .faq-item.open .faq-arrow { transform: rotate(180deg); background: var(--green-deep); }
-        .faq-item.open .faq-arrow svg { stroke: #fff; }
-        .faq-a {
-          max-height: 0; overflow: hidden;
-          font-size: .92rem; line-height: 1.7; color: var(--text-mid);
-          transition: max-height .3s ease, padding .3s;
-        }
-        .faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.2rem; }
-
-        /* ── CTA ── */
-        .cta-section {
-          background: var(--green-deep); color: #fff;
-          text-align: center; padding: 6rem 5%;
-          position: relative; overflow: hidden;
-        }
-        .cta-section::before {
-          content: ''; position: absolute; inset: 0;
-          background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(74,155,140,.2), transparent);
-        }
-        .cta-section h2 {
-          font-family: 'Playfair Display', serif;
-          font-size: clamp(2rem, 4vw, 3rem);
-          font-weight: 700; margin-bottom: 1rem; position: relative; z-index: 1;
-        }
-        .cta-section p {
-          font-size: 1.05rem; opacity: .8; margin-bottom: 2.5rem;
-          position: relative; z-index: 1; max-width: 520px; margin-left: auto; margin-right: auto;
-        }
-        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
-        .btn-white {
-          background: #fff; color: var(--green-deep);
-          padding: .9rem 2.2rem; border-radius: 10px;
-          font-weight: 700; text-decoration: none; font-family: inherit;
-          transition: .2s; font-size: 1rem; border: none; cursor: pointer;
-        }
-        .btn-white:hover { background: var(--cream); transform: translateY(-2px); }
-        .btn-ghost {
-          background: transparent; color: #fff;
-          padding: .9rem 2.2rem; border-radius: 10px;
-          font-weight: 600; text-decoration: none;
-          border: 2px solid rgba(255,255,255,.4);
-          transition: .2s; font-size: 1rem; font-family: inherit; cursor: pointer;
-        }
-        .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
-
-        /* ── FOOTER ── */
-        footer { background: #0F2A24; color: rgba(255,255,255,.6); padding: 4rem 5% 2.5rem; }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
-        .footer-brand .logo-text { color: #fff; }
-        .footer-brand p { font-size: .88rem; line-height: 1.7; margin-top: 1rem; margin-bottom: 1.4rem; }
-        .social-links { display: flex; gap: .7rem; }
-        .social-btn {
-          width: 36px; height: 36px; border-radius: 8px;
-          background: rgba(255,255,255,.08);
-          display: flex; align-items: center; justify-content: center;
-          text-decoration: none; font-size: .85rem; transition: background .2s; color: rgba(255,255,255,.7);
-        }
-        .social-btn:hover { background: rgba(255,255,255,.16); }
-        .footer-col h5 { font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; margin-bottom: 1.2rem; }
-        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
-        .footer-col a { font-size: .88rem; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
-        .footer-col a:hover { color: #fff; }
-        .footer-bottom {
-          border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.8rem;
-          display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: .82rem;
-        }
-
-        /* ── ANIMATIONS ── */
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(.8); } }
-        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        /* ── RESPONSIVE ── */
-        @media (max-width: 1024px) {
-          .hero { grid-template-columns: 1fr; text-align: center; padding-top: 8rem; }
-          .hero-subtitle { margin: 0 auto 2.4rem; }
-          .hero-actions { justify-content: center; }
-          .hero-trust { justify-content: center; }
-          .hero-visual { display: none; }
-          .how-inner { grid-template-columns: 1fr; }
-          .features-grid { grid-template-columns: repeat(2,1fr); }
-          .testi-grid { grid-template-columns: repeat(2,1fr); }
-          .faq-inner { grid-template-columns: 1fr; }
-          .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 680px) {
-          .nav-links { display: none; }
-          .hamburger { display: flex; }
-          .features-grid { grid-template-columns: 1fr; }
-          .testi-grid { grid-template-columns: 1fr; }
-          .footer-grid { grid-template-columns: 1fr; }
-        }
-      `}</style>
-
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-      {/* ── NAV ── */}
-      <nav ref={navbarRef} id="navbar">
-        <a href="#" className="nav-logo">
-          <div className="logo-icon">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 21C12 21 3 14.5 3 8.5C3 5.46 5.46 3 8.5 3C10.24 3 11.91 3.81 13 5.08C14.09 3.81 15.76 3 17.5 3C20.54 3 23 5.46 23 8.5C23 14.5 12 21 12 21Z" opacity=".3"/>
-              <path d="M9 11H11V9H13V11H15V13H13V15H11V13H9V11Z"/>
-            </svg>
-          </div>
-          <span className="logo-text">Pariwaar<span>+</span></span>
-        </a>
-        <ul className="nav-links">
-          <li><a href="#how">How It Works</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#testimonials">Stories</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><button className="nav-cta" onClick={goToLogin}>Sign In</button></li>
-        </ul>
-        <button className="hamburger" id="hamburger" aria-label="Menu">
-          <span /><span /><span />
-        </button>
-      </nav>
-
-      {/* ── HERO ── */}
-      <section className="hero">
-        <div className="hero-bg" />
-        <div className="hero-pattern" />
-        <div className="hero-content">
-          <div className="hero-badge">
-            <span className="badge-dot" />
-            Caring for Nepalese parents — from anywhere in the world
-          </div>
-          <h1 className="hero-title">
-            Your parents deserve <em>warmth,</em><br />
-            even when you are far away.
-          </h1>
-          <p className="hero-subtitle">
-            Pariwaar+ connects Nepali families abroad with dedicated care companions, health monitoring, and real-time updates — so आमाबुवा are never truly alone.
-          </p>
-          <div className="hero-actions">
-            <button className="btn-primary" onClick={goToLogin}>Get Started Free</button>
-            <a href="#how" className="btn-secondary">See How It Works</a>
-          </div>
-          <div className="hero-trust">
-            <div className="trust-avatars">
-              <div className="av av1">S</div>
-              <div className="av av2">R</div>
-              <div className="av av3">P</div>
-              <div className="av av4">A</div>
-            </div>
-            <div className="trust-text">
-              <strong>2,400+ NRN families</strong> trust Pariwaar+<br />
-              across Australia, UK, USA, Qatar & beyond
-            </div>
-          </div>
-        </div>
-        <div className="hero-visual">
-          <div className="floaty">
-            <div className="floaty-icon">🩺</div>
-            <div>
-              <div className="floaty-title">Doctor Visit Scheduled</div>
-              <div className="floaty-sub">Tomorrow, 10:30 AM · Kathmandu</div>
-            </div>
-          </div>
-          <div className="health-card">
-            <div className="card-header">
-              <div className="card-label">Parent Health Dashboard</div>
-              <div className="card-live"><div className="live-dot" /> Live</div>
-            </div>
-            <div className="patient-row">
-              <div className="patient-avatar">👴</div>
-              <div>
-                <div className="patient-name">Ram Prasad Sharma</div>
-                <div className="patient-age">72 yrs · Kathmandu</div>
+                {[
+                  { href: "#stories", label: "Stories" },
+                  { href: "#faqs", label: "FAQS" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="relative after:absolute after:left-0 after:-bottom-1 after:w-full after:h-px after:bg-[#FBBF24] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-300"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
               </div>
-            </div>
-            <div className="vitals-grid">
-              <div className="vital-box">
-                <div className="vital-icon">❤️</div>
-                <div className="vital-value">76</div>
-                <div className="vital-label">Heart Rate (bpm)</div>
-                <div className="vital-status status-good">Normal</div>
-              </div>
-              <div className="vital-box">
-                <div className="vital-icon">🩸</div>
-                <div className="vital-value">128/82</div>
-                <div className="vital-label">Blood Pressure</div>
-                <div className="vital-status status-warn">Monitor</div>
-              </div>
-              <div className="vital-box">
-                <div className="vital-icon">🌡️</div>
-                <div className="vital-value">36.7°</div>
-                <div className="vital-label">Temperature</div>
-                <div className="vital-status status-good">Normal</div>
-              </div>
-              <div className="vital-box">
-                <div className="vital-icon">🫁</div>
-                <div className="vital-value">98%</div>
-                <div className="vital-label">Oxygen (SpO₂)</div>
-                <div className="vital-status status-good">Excellent</div>
-              </div>
-            </div>
-            <div className="medication-row">
-              <div className="med-icon">💊</div>
-              <div className="med-info">
-                <div className="med-name">Amlodipine 5mg</div>
-                <div className="med-time">Taken · 8:00 AM</div>
-              </div>
-              <div className="med-check">
-                <svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" /></svg>
-              </div>
-            </div>
-          </div>
-          <div className="floaty2">
-            <div className="floaty2-icon">📞</div>
-            <div>
-              <div className="floaty2-title">Care Companion checked in</div>
-              <div className="floaty2-sub">2 mins ago · All good 🙏</div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ── MARQUEE ── */}
-      <div className="marquee-section">
-        <div className="marquee-track">
-          {[...Array(2)].map((_, i) => (
-            <div key={i} style={{ display: "flex", gap: "3rem" }}>
-              {["Daily Companion Visits", "Medication Reminders", "Doctor Coordination", "24/7 Emergency Response", "Video Call Updates", "Health Vault", "Nepali Language Support", "Real-time Alerts"].map((item, j) => (
-                <div className="marquee-item" key={j}>
-                  <span>✦</span> {item}
+              {/* right nav */}
+              <div className="hidden lg:flex items-center gap-4">
+                <Link href="/login">
+                  <Button className="cursor-pointer bg-orange-600 hover:bg-orange-500 text-white text-base py-6! px-8! rounded-full font-semibold">
+                    Login
+                  </Button>
+                </Link>
+              </div>
+
+              {/* mobile menu icon */}
+              <MobileNavbar />
+            </nav>
+          </header>
+
+          {/* =========== HERO =========== */}
+          <section className="min-h-[calc(100vh-8rem)] flex flex-col justify-center py-12">
+            <ScrollReveal>
+              <div className="space-y-5 flex flex-col justify-center items-center lg:justify-start lg:items-start text-center lg:text-start mx-auto lg:mx-0 w-full lg:max-w-[50%]">
+                <h1 className="font-poppins text-white font-medium text-5xl md:text-6xl 2xl:text-7xl">
+                  Your parents deserve{" "}
+                  <span className="text-[#FBBF24] italic">warmth</span>,<br />{" "}
+                  even when you are <br /> far away.
+                </h1>
+
+                <div className="flex items-center gap-4">
+                  <span className="w-1 h-10 rounded-full bg-[#FBBF24]" />
+
+                  <p className="font-inter text-[#FBBF24] text-xl md:text-2xl font-medium tracking-wide">
+                    टाढा हुनुहुन्छ, तर माया र हेरचाह सधैं नजिक छ।
+                  </p>
                 </div>
-              ))}
-            </div>
-          ))}
-        </div>
+
+                <p className="text-lg text-[#E7E5E4F2]/95 font-inter xl:max-w-lg 2xl:max-w-2xl">
+                  Pariwaar+ connects families abroad with dedicated care
+                  companions, vitals monitoring, and real-time updates - so{" "}
+                  <span className="text-[#FBBF24]">आमाबुबा</span> are never
+                  truly alone.
+                </p>
+
+                {/* buttons */}
+                <div className="flex flex-col md:flex-row items-center justify-center gap-4 w-full lg:w-auto mt-8">
+                  <Link href="/login" className="w-full md:w-auto">
+                    <Button
+                      size="lg"
+                      className="w-full text-base bg-[#1C1917] hover:bg-[#3D1A04] backdrop-blur-sm font-semibold text-white flex items-center justify-center gap-2 rounded-full py-6! px-8 border border-white/20 cursor-pointer"
+                    >
+                      Get Started Free
+                      <ArrowRight className="text-[#FBBF24]" size={20} />
+                    </Button>
+                  </Link>
+
+                  <Link href="#how-it-work" className="w-full md:w-auto">
+                    <Button
+                      size="lg"
+                      className="w-full text-base bg-white/10 hover:bg-white/20 text-white rounded-full font-semibold py-6! px-8 border border-white/30 backdrop-blur-xl cursor-pointer"
+                    >
+                      See How It Works
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+
+              <Separator className="w-full 2xl:w-[50%]! mt-8 mb-4 bg-white/20" />
+
+              <div className="flex flex-col lg:flex-row justify-center lg:justify-start items-center gap-4">
+                {/* avatar group */}
+                <AvatarGroup className="*:data-[slot=avatar]:ring-0!">
+                  {Avatars.map((avatar) => (
+                    <Avatar key={avatar.id} className="after:border-black">
+                      <AvatarFallback className={`${avatar.color} text-white`}>
+                        {avatar.name}
+                      </AvatarFallback>
+                    </Avatar>
+                  ))}
+                </AvatarGroup>
+
+                <p className="text-[#E7E5E4E5]/95 font-inter text-center">
+                  <span className="text-white font-semibold">
+                    2,400+ diaspora families
+                  </span>{" "}
+                  trust Athelon Pariwaar across Australia, UK, USA, Qatar &
+                  beyond
+                </p>
+              </div>
+            </ScrollReveal>
+          </section>
+        </section>
       </div>
 
-      {/* ── HOW IT WORKS ── */}
-      <section className="how-section" id="how">
-        <div className="how-inner">
-          <div>
-            <div className="reveal">
-              <div className="section-label">How It Works</div>
-              <h2 className="section-title">Simple care, set up in minutes</h2>
-              <p className="section-desc">From Kathmandu to your city abroad — Pariwaar+ bridges the distance with trust, technology, and a human touch.</p>
-            </div>
-            <div className="steps">
-              {[
-                { n: "1", title: "Register your family", desc: "Sign up online and tell us about your parents — their location, health conditions, and daily needs." },
-                { n: "2", title: "Meet your care companion", desc: "We match a trained, background-verified Nepali-speaking companion near your parents' home." },
-                { n: "3", title: "Stay connected, always", desc: "Get daily updates, vital readings, and instant alerts directly on your phone — wherever you are in the world." },
-                { n: "4", title: "We handle the rest", desc: "Doctor appointments, pharmacy runs, emergency response — our local team is always one call away." },
-              ].map((s) => (
-                <div className="step reveal" key={s.n}>
-                  <div className="step-num">{s.n}</div>
-                  <div className="step-content">
-                    <h4>{s.title}</h4>
-                    <p>{s.desc}</p>
+      {/* =========== MARQUEE =========== */}
+      <section>
+        <div className="overflow-hidden px-6 py-3">
+          <div className="marquee-track">
+            {[...Array(2)].map((_, i) => (
+              <div key={i} className="flex gap-6">
+                {[
+                  "Daily Companion Visits",
+                  "Medication Reminders",
+                  "Doctor Coordination",
+                  "24/7 Emergency Response",
+                  "Video Call Updates",
+                  "Health Vault",
+                  "Nepali Language Support",
+                  "Real-time Alerts",
+                ].map((item, j) => (
+                  <div
+                    className="flex items-center gap-1.5 text-black text-sm"
+                    key={j}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#A63B1C]"></span>
+                    {item}
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="how-visual reveal">
-            <h3>What is included in every plan</h3>
-            <div className="feature-list">
-              {[
-                { icon: "🏠", title: "Home Companion Visits", desc: "Trained local companions visit daily or weekly based on your plan." },
-                { icon: "📱", title: "Real-Time App Updates", desc: "Vitals, mood, meals, and activity — all reported live to your dashboard." },
-                { icon: "🚑", title: "Emergency Response", desc: "24/7 local response team dispatched within minutes of any alert." },
-                { icon: "🗣️", title: "Nepali-First Communication", desc: "All companions speak Nepali. App available in Nepali and English." },
-              ].map((f) => (
-                <div className="feature-item" key={f.title}>
-                  <div className="feat-icon">{f.icon}</div>
-                  <div>
-                    <div className="feat-title">{f.title}</div>
-                    <div className="feat-desc">{f.desc}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FEATURES ── */}
-      <section className="features-section" id="features">
-        <div className="features-header reveal">
-          <div className="section-label">Features</div>
-          <h2 className="section-title">Everything your parents need, coordinated for you</h2>
-          <p className="section-desc">Pariwaar+ is built around the real challenges NRN families face — language, distance, trust, and urgency.</p>
-        </div>
-        <div className="features-grid">
-          {[
-            { icon: "❤️", title: "Health Monitoring", desc: "Daily vitals tracking including blood pressure, heart rate, oxygen levels, and temperature." },
-            { icon: "💊", title: "Medication Management", desc: "Reminders, dose tracking, and refill coordination so no medication is ever missed." },
-            { icon: "🩺", title: "Doctor Coordination", desc: "We schedule, accompany, and report back from every hospital visit or check-up." },
-            { icon: "📹", title: "Family Video Updates", desc: "Regular video call check-ins so you can see and hear your parents are well." },
-            { icon: "🔒", title: "Secure Health Vault", desc: "All records, prescriptions, and test results stored securely and accessible anytime." },
-            { icon: "🌏", title: "NRN-Friendly Dashboard", desc: "Time-zone aware, available in English & Nepali, accessible from any device worldwide." },
-          ].map((f) => (
-            <div className="feat-card reveal" key={f.title}>
-              <div className="feat-card-icon">{f.icon}</div>
-              <h4>{f.title}</h4>
-              <p>{f.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── TESTIMONIALS ── */}
-      <section className="testi-section" id="testimonials">
-        <div className="testi-header reveal">
-          <div className="section-label">Family Stories</div>
-          <h2 className="section-title">What NRN families are saying</h2>
-          <p className="section-desc">From Sydney to London to Doha — Pariwaar+ has become the peace of mind thousands of families rely on.</p>
-        </div>
-        <div className="testi-grid">
-          {[
-            { stars: "★★★★★", text: "Pariwaar+ gave me something I hadn't felt since leaving Nepal — genuine peace of mind. My mother had a fall last month and the team responded before I even saw the alert.", name: "Sajan Thapa", loc: "Sydney, Australia", color: "#2D6A5F", init: "S" },
-            { stars: "★★★★★", text: "The companion speaks Nepali and treats my parents like family. My father was resistant at first, but now he looks forward to the daily visits. Worth every rupee.", name: "Reena Shrestha", loc: "London, UK", color: "#E8861A", init: "R" },
-            { stars: "★★★★★", text: "Managing my father's diabetes from Qatar was exhausting. Now I get daily sugar readings, medication confirmations, and doctor updates — all in one place. Incredible service.", name: "Prashant Adhikari", loc: "Doha, Qatar", color: "#C0532A", init: "P" },
-          ].map((t) => (
-            <div className="testi-card reveal" key={t.name}>
-              <div className="testi-stars">{t.stars}</div>
-              <p className="testi-text">"{t.text}"</p>
-              <div className="testi-author">
-                <div className="testi-avatar" style={{ background: t.color }}>{t.init}</div>
-                <div>
-                  <div className="testi-name">{t.name}</div>
-                  <div className="testi-loc">{t.loc}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── FAQ ── */}
-      <section className="faq-section" id="faq">
-        <div className="faq-inner">
-          <div className="reveal">
-            <div className="section-label">FAQ</div>
-            <h2 className="section-title">Questions we hear most</h2>
-            <p className="section-desc">Still unsure? Reach our Nepal-based support team anytime at <strong style={{ color: "var(--green-deep)" }}>support@pariwaarplus.com.np</strong></p>
-          </div>
-          <div className="faq-list reveal">
-            {[
-              { q: "How are care companions selected and trained?", a: "All Pariwaar+ companions complete a rigorous background check, first aid certification, and a 40-hour training programme in geriatric care. They are evaluated quarterly and monitored by our in-house nursing team." },
-              { q: "Is my parents' health data private and secure?", a: "Yes. All data is end-to-end encrypted and stored on Nepal-based servers. Only you and approved family members can access their records." },
-              { q: "What if my parents speak only Nepali or a local dialect?", a: "All companions are native Nepali speakers. Our app is available in Nepali, and support is available in Maithili, Newari, and other regional languages." },
-              { q: "What happens during a medical emergency?", a: "Our 24/7 response team is notified immediately. They dispatch a local aide and coordinate ambulance services. You receive real-time updates and can video-call directly from the app." },
-              { q: "Which cities in Nepal are currently covered?", a: "We currently operate in Kathmandu Valley, Pokhara, Biratnagar, Birgunj, Dharan, Bharatpur, Butwal, and Nepalgunj — with expansion to 12 more districts by mid-2026." },
-              { q: "Can I cancel or pause my plan anytime?", a: "Absolutely. Pause or cancel anytime from your account with no penalty. New subscribers get a 30-day money-back guarantee." },
-            ].map((f) => (
-              <div className="faq-item" key={f.q}>
-                <button className="faq-q">
-                  {f.q}
-                  <span className="faq-arrow">
-                    <svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1" /></svg>
-                  </span>
-                </button>
-                <div className="faq-a">{f.a}</div>
+                ))}
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="cta-section">
-        <h2>Start caring from wherever you are.</h2>
-        <p>Join thousands of NRN families who rest easier every night, knowing आमाबुवा are looked after.</p>
-        <div className="cta-buttons">
-          <button className="btn-white" onClick={goToLogin}>Create Your Account</button>
-          <a href="#how" className="btn-ghost">Learn More First</a>
-        </div>
+      {/* =========== CALL NOW =========== */}
+      <section className="bg-[#2B1A12] scroll-mt-20">
+        <ContainerWrapper className="md:py-0! md:pt-14! flex flex-col items-center  lg:flex-row  gap-12 justify-center">
+          <Image
+            src="/phone.png"
+            alt="Phone"
+            width={399}
+            height={467}
+            unoptimized
+            className="w-72 lg:w-99.75 lg:h-116.75 h-auto"
+          />
+          <ScrollReveal>
+            <div className="mb-12 max-w-3xl text-white md:text-center lg:text-start">
+              <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-poppins font-semibold text-[#FDE7D3]">
+                Give us a call, and we will handle everything.
+              </h2>
+
+              <div className="flex items-center md:justify-center lg:justify-start gap-2 my-2">
+                <div className="h-2 w-2 rounded-full bg-[#A45106]"></div>
+                <p className="text-[#A45106] text-sm md:text-lg">
+                  OUR CARE LINE IS OPEN 24/7
+                </p>
+              </div>
+
+              <h1 className="text-5xl md:text-6xl 2xl:text-7xl font-poppins font-semibold text-[#FDE7D3]">
+                98XXXXXXXX
+              </h1>
+
+              <p className="my-4 md:text-lg">
+                One number for doctors, medicines, emergencies and daily visits
+                — guaranteeing the health and longevity of your family.
+              </p>
+
+              <div className="flex md:justify-center lg:justify-start items-center gap-3">
+                <button className="cursor-pointer bg-[#1F0D04] hover:bg-[#3D1A04] text-white font-semibold py-3 px-8 rounded-full mt-4">
+                  Call Now
+                </button>
+
+                <button className="cursor-pointer bg-[#FCEDDC] hover:bg-[#F0DFCB] text-black font-semibold py-3 px-8 rounded-full mt-4">
+                  How we help
+                </button>
+              </div>
+            </div>
+          </ScrollReveal>
+        </ContainerWrapper>
       </section>
 
-      {/* ── FOOTER ── */}
-      <footer>
-        <div className="footer-grid">
-          <div className="footer-brand">
-            <a href="#" className="nav-logo" style={{ textDecoration: "none" }}>
-              <div className="logo-icon">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 21C12 21 3 14.5 3 8.5C3 5.46 5.46 3 8.5 3C10.24 3 11.91 3.81 13 5.08C14.09 3.81 15.76 3 17.5 3C20.54 3 23 5.46 23 8.5C23 14.5 12 21 12 21Z" opacity=".3"/>
-                  <path d="M9 11H11V9H13V11H15V13H13V15H11V13H9V11Z"/>
-                </svg>
+      {/* =========== HOW IT WORKS =========== */}
+      <section id="how-it-work" className="scroll-mt-20">
+        <ContainerWrapper className="space-y-12">
+          <div className="text-center space-y-4">
+            <h4 className="flex items-center max-w-72 mx-auto gap-3 text-[#E07A38] text-sm font-medium">
+              <span className="flex-1 h-px bg-[#E07A38]" />
+              HOW IT WORKS
+              <span className="flex-1 h-px bg-[#E07A38]" />
+            </h4>
+
+            <h1 className="mx-auto mt-4 mb-6 text-center text-[#2B1203] text-4xl md:text-5xl xl:text-6xl font-poppins font-semibold max-w-4xl">
+              A little <span className="text-[#E07B22]">care</span> goes a long
+              way.
+            </h1>
+
+            <p className="mx-auto max-w-2xl text-center">
+              From Kathmandu to your city abroad — Pariwaar+ bridges the
+              distance with trust, technology, and a human touch.
+            </p>
+          </div>
+
+          {/* how it works steps */}
+          <ScrollStagger
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-6 relative
+    before:absolute before:top-0 before:bottom-0 before:left-1/2
+    before:-translate-x-1/2 before:border-l-2 before:border-dashed before:border-[#E07B22]
+    lg:before:top-1/2 lg:before:bottom-auto lg:before:left-[12.5%]
+    lg:before:right-[12.5%] lg:before:translate-x-0
+    lg:before:border-l-0 lg:before:border-t-2"
+          >
+            {HowItWorksList.map((item) => (
+              <ScrollItem key={item.id}>
+                <div className="p-6 h-full rounded-lg relative bg-white shadow shadow-[#3D1A04]/6 border border-[#F0DFCB] z-10 text-center hover:shadow-lg hover:shadow-[#cd580e]/20 transition-all duration-300">
+                  <div className="absolute top-0 left-1/2 h-5 w-5 bg-[#E07B22] flex items-center justify-center rounded-full p-6 -translate-x-1/2 -translate-y-1/2 font-bold text-white z-10">
+                    <span>{item.id}</span>
+                  </div>
+
+                  <h2 className="font-medium font-poppins mt-4 mb-2 text-[#2B1203]">
+                    {item.title}
+                  </h2>
+                  <p className="text-sm">{item.description}</p>
+                </div>
+              </ScrollItem>
+            ))}
+          </ScrollStagger>
+
+          {/* how it works - what's included*/}
+          <div className="border border-[#F0DFCB] shadow shadow-[#3D1A04]/6 rounded-lg  p-6 md:p-8 space-y-6">
+            <ScrollReveal>
+              <h1 className="font-poppins text-center font-semibold text-lg lg:text-3xl text-[#2B1203]">
+                What is included in every plan
+              </h1>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-4 items-center">
+              {/* Left side */}
+              <ScrollStagger className="flex flex-col gap-4">
+                {WhatIsIncludedListLeft.map((item) => (
+                  <ScrollItem key={item.id}>
+                    <div className="rounded-lg flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden">
+                      <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3  flex items-center justify-center">
+                        <item.img size={32} className="text-[#E07B22]" />
+                      </div>
+
+                      {/* Separator */}
+                      <Separator
+                        orientation="vertical"
+                        className="hidden md:block bg-[#E07B2238]/90 my-2"
+                      />
+                      <Separator className="md:hidden bg-[#E07B2238]/90" />
+
+                      {/* Content */}
+                      <div className="p-3 flex-1 text-center md:text-start py-6 md:p-3">
+                        <h2 className="md:text-lg font-semibold text-[#2B1203]">
+                          {item.title}
+                        </h2>
+                        <p className="text-[#3D1A04D9]/85 text-sm">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </ScrollItem>
+                ))}
+              </ScrollStagger>
+
+              {/* Center image */}
+              <div className="flex justify-center items-center">
+                <Image
+                  src="/includedcenterimage.avif"
+                  alt="Included Image"
+                  width={220}
+                  height={200}
+                  className="w-full min-w-60 h-auto object-contain rounded-lg border border-[#E07B22]"
+                />
               </div>
-              <span className="logo-text">Pariwaar<span>+</span></span>
-            </a>
-            <p>Nepal's trusted health monitoring and care coordination platform for parents of Non-Resident Nepalis worldwide.</p>
-            <div className="social-links">
-              <a className="social-btn" href="#" title="Facebook">f</a>
-              <a className="social-btn" href="#" title="Twitter">𝕏</a>
-              <a className="social-btn" href="#" title="Instagram">◎</a>
-              <a className="social-btn" href="#" title="YouTube">▶</a>
+
+              {/* Right side */}
+              <ScrollStagger className="flex flex-col gap-4">
+                {WhatIsIncludedListRight.map((item) => (
+                  <ScrollItem key={item.id}>
+                    <div className="rounded-lg flex flex-col md:flex-row gap-0 shadow-[#3D1A04]/10 border border-[#F0DFCB] overflow-hidden">
+                      <div className="py-2 md:mx-4 md:w-14 md:min-w-14 shrink-0 px-3  flex items-center justify-center">
+                        <item.img size={32} className="text-[#E07B22]" />
+                      </div>
+
+                      {/* Separator */}
+                      <Separator
+                        orientation="vertical"
+                        className="hidden md:block bg-[#E07B2238]/90 my-2"
+                      />
+                      <Separator className="md:hidden bg-[#E07B2238]/90" />
+
+                      {/* Content */}
+                      <div className="p-3 flex-1 text-center md:text-start py-6 md:p-3">
+                        <h2 className="md:text-lg font-semibold text-[#2B1203]">
+                          {item.title}
+                        </h2>
+                        <p className="text-[#3D1A04D9]/85 text-sm">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </ScrollItem>
+                ))}
+              </ScrollStagger>
             </div>
           </div>
-          <div className="footer-col">
-            <h5>Product</h5>
-            <ul>
-              <li><a href="#features">Features</a></li>
-              <li><a href="#how">How It Works</a></li>
-              <li><a href="#testimonials">Family Stories</a></li>
-              <li><a href="#">Mobile App</a></li>
-            </ul>
+        </ContainerWrapper>
+      </section>
+
+      {/* =========== FEATURES =========== */}
+      <section id="features" className="scroll-mt-20">
+        <ContainerWrapper className="py-20! ">
+          <div className="flex flex-col lg:flex-row md:items-center lg:items-start gap-6">
+            {/* left side */}
+            <div>
+              <Image
+                src="/featurehero.png"
+                alt="featureimage"
+                width={500}
+                height={400}
+              />
+            </div>
+            {/* right side */}
+            <div>
+              <h4 className="text-xs md:text-sm text-[#D9692B]">FEATURES</h4>
+
+              <h2 className="text-4xl 2xl:text-5xl font-poppins font-semibold max-w-4xl mb-3 mt-2">
+                Everything your parents need,{" "}
+                <span className="text-[#D9692B] italic">coordinated</span> for
+                you
+              </h2>
+              <p className="text-[#6B5548] max-w-2xl">
+                Pariwaar+ is built around the real challenges NRN families face
+                — language, distance, trust, and urgency.
+              </p>
+
+              <ScrollStagger className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+                {Features.map((feature) => (
+                  <ScrollItem key={feature.id}>
+                    <div className="space-y-3 border-t border-[#F0DFCB] hover:border-[#F5AD5C] hover:bg-[#F0DFCB]/20 px-6 py-4 shadow-[0_10px_28px_0_#8C451A14] transition-all duration-500 group flex flex-col lg:flex-row lg:gap-4">
+                      <div className="w-fit p-3 mb-6 rounded-full  group-hover:bg-[#FACC94] border border-[#F6D3B6] group-hover:border-[#F5AD5C] transition-all duration-500 ">
+                        <Image
+                          src={feature.img}
+                          alt={feature.title}
+                          height={24}
+                          width={24}
+                        />
+                      </div>
+
+                      <div className="transition-transform duration-500 ">
+                        <h3 className="font-semibold">{feature.title}</h3>
+                        <p className="text-sm text-[#6B5548]">
+                          {feature.description}
+                        </p>
+                      </div>
+                    </div>
+                  </ScrollItem>
+                ))}
+              </ScrollStagger>
+            </div>
           </div>
-          <div className="footer-col">
-            <h5>Company</h5>
-            <ul>
-              <li><a href="#">About Us</a></li>
-              <li><a href="#">Our Companions</a></li>
-              <li><a href="#">Careers</a></li>
-              <li><a href="#">Press</a></li>
-            </ul>
+
+          {/* schedule a free consultation section */}
+          <div className="border border-[#EAE0D5] bg-[#9A4100] p-6 rounded-lg flex flex-col gap-6 md:gap-4 md:flex-row items-center justify-between mt-12 text-white">
+            <div className="flex flex-col md:flex-row text-center md:text-start items-center gap-4 md:gap-2">
+              <Image
+                src="/featurecheck.png"
+                alt="fcheck"
+                width={32}
+                height={32}
+              />
+              <p>
+                Vetted nurses, trusted hospital liaisons, and bilingual care
+                partners on ground across Nepal.
+              </p>
+            </div>
+
+            <Link
+              href={"#"}
+              className=" flex items-center font-semibold underline"
+            >
+              Schedule a Free Consultation <ArrowRight size={16} />
+            </Link>
           </div>
-          <div className="footer-col">
-            <h5>Support</h5>
-            <ul>
-              <li><a href="#">Help Centre</a></li>
-              <li><a href="#faq">FAQ</a></li>
-              <li><a href="#">Contact Us</a></li>
-              <li><a href="#">Privacy Policy</a></li>
-            </ul>
+        </ContainerWrapper>
+      </section>
+
+      <Separator className="bg-black! max-w-[1700px] mx-auto" />
+
+      {/* =========== TESTIMONIALS =========== */}
+      <section id="stories" className="scroll-mt-20">
+        <ContainerWrapper className="space-y-10 py-20!">
+          <div className="text-center space-y-4">
+            <h4 className="flex items-center max-w-72 mx-auto gap-3 text-[#E07A38] text-sm font-medium">
+              <span className="flex-1 h-px bg-[#E07A38]" />
+              FAMILY STORIES
+              <span className="flex-1 h-px bg-[#E07A38]" />
+            </h4>
+            <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-medium font-poppins text-[#1C3128]">
+              Miles apart. Closer than ever.
+            </h2>
+            <p className="text-[#57534E] md:text-lg max-w-lg mx-auto">
+              Hear how Pariwaar+ brings comfort, care, and peace of mind to
+              families across the world.
+            </p>
           </div>
-        </div>
-        <div className="footer-bottom">
-          <span>© 2025 Pariwaar Plus Pvt. Ltd. · Registered in Nepal 🇳🇵</span>
-          <span>Made with love for every Nepali family abroad</span>
-        </div>
+
+          <ScrollStagger>
+            <Carousel
+              setApi={setApi}
+              opts={{
+                loop: true,
+                align: "start",
+              }}
+              plugins={[
+                Autoplay({
+                  delay: 5000,
+                  stopOnInteraction: false,
+                  stopOnMouseEnter: false,
+                }),
+              ]}
+            >
+              <CarouselContent>
+                {CarouselItems.map((item) => (
+                  <CarouselItem
+                    key={item.id}
+                    className="md:basis-1/2 lg:basis-1/3 lg:p-5"
+                  >
+                    <ScrollItem className="h-full">
+                      <div className="h-full bg-white/90 shadow-lg shadow-[#C69672]/12 p-7 rounded-4xl flex flex-col justify-between gap-6 border border-[#F3E7DC] hover:-translate-y-1.5   hover:shadow-lg hover:shadow-[#C69672]/30 transition-all duration-300">
+                        <div className="space-y-6">
+                          <div className="flex items-center gap-1 text-[#E07A38]">
+                            {Array.from({ length: 5 }).map((_, index) => (
+                              <Star key={index} size={18} fill="currentColor" />
+                            ))}
+                          </div>
+
+                          <p>{item.review}</p>
+                        </div>
+
+                        <div className="flex items-center gap-4">
+                          <Avatar size="lg">
+                            <AvatarImage src={item.img} alt={item.name} />
+                          </Avatar>
+
+                          <div className="leading-5">
+                            <h2 className="font-semibold">{item.name}</h2>
+                            <p className="text-sm text-[#8C827A]">
+                              {item.location}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </ScrollItem>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              {/* Circular navigation dots */}
+              <div className="flex justify-center gap-1 mt-4">
+                {Array.from({
+                  length: Math.min(3, Math.ceil(CarouselItems.length / 3)),
+                }).map((_, index) => {
+                  const isActive = Math.floor(current / 3) === index;
+
+                  return (
+                    <div
+                      key={index}
+                      className={`cursor-pointer rounded-full w-5 h-5 flex items-center justify-center ${
+                        isActive ? "border border-[#F6D3B6] bg-white" : ""
+                      }`}
+                    >
+                      <button
+                        onClick={() => api?.scrollTo(index * 3)}
+                        className={`cursor-pointer w-3 h-3 rounded-full transition-all ${
+                          isActive ? "bg-[#E07A38]" : "bg-[#E7D8CB]"
+                        }`}
+                        aria-label={`Go to page ${index + 1}`}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </Carousel>
+          </ScrollStagger>
+        </ContainerWrapper>
+        <Separator className="bg-black! max-w-[1700px] mx-auto" />
+      </section>
+
+      {/* =========== FAQs =========== */}
+      <section id="faqs" className="scroll-mt-20">
+        <ContainerWrapper className="flex flex-col space-y-20 lg:flex-row items-center justify-between">
+          {/* left side */}
+          <div className="w-full lg:w-[50%] space-y-4">
+            <div className="flex items-center gap-2">
+              <h4 className="text-xs md:text-sm text-[#D4733A] font-medium">
+                FAQs
+              </h4>
+              <div className="w-12 h-px bg-[#E07B22]"></div>
+            </div>
+
+            <h2 className="text-4xl md:text-5xl 2xl:text-6xl font-poppins font-medium lg:max-w-xl text-[#153A2F]">
+              Questions we hear most
+            </h2>
+
+            <p className="text-[#475450]">
+              Have more questions? Our Nepal-based team is always happy to help.
+            </p>
+
+            <div className="bg-[#E1EDE5] border border-[#CDE1D3] w-fit py-2 px-4 rounded-2xl">
+              <p className="text-sm flex items-center gap-1">
+                support@pariwaarplus.com.np <ArrowRight size={14} />
+              </p>
+            </div>
+
+            <Image
+              src="/faqhome.png"
+              alt="faqhome"
+              width={308}
+              height={141}
+              className="mt-9"
+              style={{ width: "auto", height: "auto" }}
+            />
+          </div>
+
+          {/* right side */}
+          <ScrollReveal className="w-full lg:w-[50%] ">
+            <div className="border border-[#EACFB8] p-6 rounded-2xl shadow-[0_4px_24px_0_#D4733A0F]">
+              <Accordion type="single" collapsible>
+                {Faqs.map((faq) => (
+                  <AccordionItem
+                    key={faq.id}
+                    value={`item-${faq.id}`}
+                    className="
+    border-0 border-b border-[#EACFB8]
+    py-2
+    data-[state=open]:border
+    data-[state=open]:rounded-2xl
+    data-[state=open]:bg-[#FCF8F5]
+    data-[state=open]:border-[#E9CCA499]/60
+    data-[state=open]:shadow-[0_4px_16px_0_#D4733A1A]
+    [&:has(+[data-state=open])]:border-b-0
+  "
+                  >
+                    <AccordionTrigger
+                      className="
+    md:text-lg font-medium text-[#153A2F] font-poppins
+    hover:no-underline cursor-pointer
+    data-[state=open]:px-5
+    data-[state=open]:pt-5
+    data-[state=open]:pb-2
+    **:data-[slot=accordion-trigger-icon]:ml-auto
+    **:data-[slot=accordion-trigger-icon]:rounded-full
+    **:data-[slot=accordion-trigger-icon]:size-8
+    md:**:data-[slot=accordion-trigger-icon]:size-9
+    **:data-[slot=accordion-trigger-icon]:p-2
+    **:data-[slot=accordion-trigger-icon]:bg-[#F8ECE1]
+    **:data-[slot=accordion-trigger-icon]:text-[#D4733A]
+    **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:bg-[#D4733A]
+    **:data-[slot=accordion-trigger-icon]:group-aria-expanded/accordion-trigger:text-white
+    hover:text-[#9A4100]
+    data-[state=open]:text-[#9A4100]
+  "
+                    >
+                      {faq.question}
+                    </AccordionTrigger>
+
+                    <AccordionContent className="text-[#475450] px-5 pb-5">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+
+              <p className="flex items-center gap-1 pt-8 pb-4">
+                Didn&apos;t find answer?{" "}
+                <Link
+                  href="#"
+                  className="flex items-center gap-2 text-[#D4733A]"
+                >
+                  Talk to our team <ArrowRight size={14} />
+                </Link>
+              </p>
+            </div>
+          </ScrollReveal>
+        </ContainerWrapper>
+      </section>
+
+      {/* =========== CALL TO ACTION =========== */}
+      <section className="bg-[#271912] py-12 relative">
+        <Image
+          src="/footerlove.png"
+          alt="footer love"
+          width={250}
+          height={250}
+          style={{ width: "auto", height: "auto" }}
+          className="absolute top-0 left-0"
+        />
+        <Image
+          src="/footerhome.png"
+          alt="footer home"
+          width={350}
+          height={350}
+          style={{ width: "auto", height: "auto" }}
+          className="absolute  top-0 right-0"
+        />
+        <ContainerWrapper className="text-center space-y-5">
+          <h2 className="text-[#FAF5EF] text-4xl md:text-5xl 2xl:text-6xl md:max-w-2xl md:mx-auto lg:max-w-full font-medium font-poppins">
+            Start caring from wherever you are.
+          </h2>
+          <p className="text-[#D2C5BC] text-base lg:text-lg">
+            Join thousands of NRN families who rest easier every night, knowing
+            आमाबुवा are looked after.
+          </p>
+
+          <div className="flex flex-col space-y-4 md:flex-row md:space-y-0 md:gap-4 w-full md:w-auto items-center justify-center">
+            <button className="w-full md:w-auto cursor-pointer bg-[#FBF7F2] hover:bg-[#E5D9C9] transition duration-300 shadow-[2px_1px_2px_0_#0000000D] py-2 px-6 rounded-4xl">
+              Create Your Account
+            </button>
+            <button className="w-full md:w-auto border border-[#FAF5EF] text-[#FAF5EF] hover:bg-[#E5D9C9] hover:text-[#271912] transition duration-300 cursor-pointer py-2 px-6 rounded-4xl ">
+              Learn More First
+            </button>
+          </div>
+        </ContainerWrapper>
+      </section>
+
+      {/* =========== FOOTER =========== */}
+      <footer className="bg-[#1C100A]">
+        <ContainerWrapper className="md:py-12!">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 py-12">
+            <div className="space-y-4 col-span-2">
+              <h3 className="font-poppins text-[#FAF4EE] text-2xl font-semibold flex items-center">
+                Pariwarr <Plus className="text-[#DE7552]" size={20} />
+              </h3>
+              <p className="text-[#A8988E]">
+                Nepal&apos;s trusted health monitoring and care coordination
+                platform for parents of Non-Resident Nepalis worldwide.
+              </p>
+              <div className="flex items-center gap-2">
+                {SocialFooter.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="bg-[#2B1B13] hover:bg-[#3A2A22] transition duration-150 p-3 rounded-xl"
+                  >
+                    <Image
+                      src={item.img}
+                      alt={item.title}
+                      width={16}
+                      height={16}
+                    />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-medium mb-2 text-[#EFE4DC]">
+                PRODUCT
+              </h4>
+
+              <div className="flex flex-col gap-1">
+                {ProductFooter.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="text-[#A8988E] hover:text-white transition duration-150"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-medium mb-2 text-[#EFE4DC]">
+                COMPANY
+              </h4>
+
+              <div className="flex flex-col gap-1">
+                {CompanyFooter.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="text-[#A8988E] hover:text-white transition duration-150"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-medium mb-2 text-[#EFE4DC]">
+                SUPPORT
+              </h4>
+
+              <div className="flex flex-col gap-1">
+                {SupportFooter.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="text-[#A8988E] hover:text-white transition duration-150"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+          <Separator className="my-10 bg-[#2B1B13]" />
+
+          <p className="text-[#7F6F66]">
+            &copy; 2026 Pariwaar+. All rights reserved.
+          </p>
+        </ContainerWrapper>
       </footer>
+
+      {/* Go to top button */}
+      {showGoUp && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Go to top"
+          title="Go to top"
+          className="cursor-pointer fixed bottom-6 left-1/2 z-50 flex size-12 -translate-x-1/2 items-center justify-center rounded-full bg-[#D9692B] text-white shadow-lg transition-colors hover:bg-[#B84F1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9692B]"
+        >
+          <ArrowUp size={20} aria-hidden="true" />
+        </button>
+      )}
     </>
   );
 }
+
+const ProductFooter = [
+  {
+    id: 1,
+    title: "Features",
+    href: "#",
+  },
+  {
+    id: 2,
+    title: "How it Works",
+    href: "#",
+  },
+  {
+    id: 3,
+    title: "Family Stories",
+    href: "#",
+  },
+  {
+    id: 4,
+    title: "Mobile App",
+    href: "#",
+  },
+];
+
+const CompanyFooter = [
+  {
+    id: 1,
+    title: "About Us",
+    href: "#",
+  },
+  {
+    id: 2,
+    title: "Our Companions",
+    href: "#",
+  },
+  {
+    id: 3,
+    title: "Careers",
+    href: "#",
+  },
+  {
+    id: 4,
+    title: "Press",
+    href: "#",
+  },
+];
+
+const SupportFooter = [
+  {
+    id: 1,
+    title: "Help Centre",
+    href: "#",
+  },
+  {
+    id: 2,
+    title: "FAQ",
+    href: "#",
+  },
+  {
+    id: 3,
+    title: "Contact Us",
+    href: "#",
+  },
+  {
+    id: 4,
+    title: "Privacy Policy",
+    href: "#",
+  },
+];
+
+const SocialFooter = [
+  {
+    id: 1,
+    title: "Facebook",
+    img: "/fb.png",
+    href: "#",
+  },
+  {
+    id: 2,
+    title: "Twitter",
+    img: "/x.png",
+    href: "#",
+  },
+  {
+    id: 3,
+    title: "Instagram",
+    img: "/insta.png",
+    href: "#",
+  },
+  {
+    id: 4,
+    title: "YouTube",
+    img: "/yt.png",
+    href: "#",
+  },
+];

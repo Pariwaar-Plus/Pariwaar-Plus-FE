@@ -5,30 +5,39 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import {
-  Repeat, Calendar, FileText,
-  Loader2, Save, X,
-} from "lucide-react";
+import { Repeat, Calendar, FileText, Loader2, Save, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import {
-  Sheet, SheetContent, SheetHeader,
-  SheetTitle, SheetDescription,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
 } from "@/components/ui/sheet";
 import {
-  Form, FormField, FormItem,
-  FormLabel, FormControl, FormMessage,
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormMessage,
 } from "@/components/ui/form";
 import {
-  Select, SelectContent, SelectItem,
-  SelectTrigger, SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { CareAssignment } from "../types/care-assignment.type";
-import { UpdateCareAssignmentFormValues, updateCareAssignmentSchema } from "../schemas/care-assignment.schema";
+import {
+  UpdateCareAssignmentFormValues,
+  updateCareAssignmentSchema,
+} from "../schemas/care-assignment.schema";
 import { updateAssignment } from "../api/care-assignment.api";
-
 
 /* ── Shared styles ── */
 
@@ -61,7 +70,7 @@ const inputClass = cn(
   "text-sm text-slate-800 dark:text-slate-100",
   "placeholder:text-slate-400",
   "focus-visible:ring-2 focus-visible:ring-emerald-400/30 focus-visible:border-emerald-400",
-  "transition-all duration-150"
+  "transition-all duration-150",
 );
 
 const labelClass = "text-xs font-medium text-slate-600 dark:text-slate-400";
@@ -72,7 +81,11 @@ interface EditAssignmentSheetProps {
   onClose: () => void;
 }
 
-export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignmentSheetProps) {
+export function EditAssignmentSheet({
+  assignment,
+  isOpen,
+  onClose,
+}: EditAssignmentSheetProps) {
   const queryClient = useQueryClient();
 
   const form = useForm<UpdateCareAssignmentFormValues>({
@@ -81,24 +94,37 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
       frequency: "WEEKLY",
       startDate: "",
       endDate: "",
+      startTime: "",
+      endTime: "",
       notes: "",
     },
   });
-
+  const startDate = form.watch("startDate");
 
   React.useEffect(() => {
     if (!assignment) return;
     form.reset({
       frequency: assignment.schedule.frequency,
-      startDate: assignment.schedule.startDate ? assignment.schedule.startDate.split("T")[0] : "",
-      endDate: assignment.schedule.endDate ? assignment.schedule.endDate.split("T")[0] : "",
+      startDate: assignment.schedule.startDate
+        ? assignment.schedule.startDate.split("T")[0]
+        : "",
+      endDate: assignment.schedule.endDate
+        ? assignment.schedule.endDate.split("T")[0]
+        : "",
+      startTime: assignment.schedule.startTime ?? "",
+      endTime: assignment.schedule.endTime ?? "",
       notes: assignment.notes ?? "",
     });
   }, [assignment, form]);
 
   const mutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: UpdateCareAssignmentFormValues }) =>
-      updateAssignment(id, data),
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: string;
+      data: UpdateCareAssignmentFormValues;
+    }) => updateAssignment(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["care-assignments"] });
       toast.success("Assignment updated successfully");
@@ -116,8 +142,7 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent className="sm:max-w-115 p-0 flex flex-col gap-0 overflow-hidden">
-
+      <SheetContent className="sm:max-w-md! p-0 flex flex-col gap-0 overflow-hidden">
         {/* ── Header ── */}
         <SheetHeader className="px-6 pt-6 pb-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
           <div className="flex items-start gap-4">
@@ -129,7 +154,8 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
                 Edit Assignment
               </SheetTitle>
               <SheetDescription className="text-xs text-slate-400 mt-0.5 truncate">
-                {assignment?.careAgent?.user.name ?? "Loading…"} → {assignment?.careReceiver?.name ?? ""}
+                {assignment?.careAgent?.user.name ?? "Loading…"} →{" "}
+                {assignment?.careReceiver?.name ?? ""}
               </SheetDescription>
             </div>
           </div>
@@ -143,7 +169,6 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
               onSubmit={form.handleSubmit(onSubmit)}
               className="space-y-4"
             >
-
               <SectionLabel>Schedule</SectionLabel>
 
               <FormField
@@ -151,7 +176,9 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
                 name="frequency"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className={labelClass}>Visit Frequency</FormLabel>
+                    <FormLabel className={labelClass}>
+                      Visit Frequency
+                    </FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className={inputClass}>
@@ -180,7 +207,11 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
                       <FormLabel className={labelClass}>Start Date</FormLabel>
                       <FormControl>
                         <FieldWithIcon icon={Calendar}>
-                          <Input {...field} type="date" className={inputClass} />
+                          <Input
+                            {...field}
+                            type="date"
+                            className={inputClass}
+                          />
                         </FieldWithIcon>
                       </FormControl>
                       <FormMessage className="text-xs" />
@@ -194,12 +225,48 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
                     <FormItem>
                       <FormLabel className={labelClass}>
                         End Date{" "}
-                        <span className="text-slate-300 dark:text-slate-600 font-normal">(optional)</span>
+                        <span className="text-slate-300 dark:text-slate-600 font-normal">
+                          (optional)
+                        </span>
                       </FormLabel>
                       <FormControl>
                         <FieldWithIcon icon={Calendar}>
-                          <Input {...field} type="date" className={inputClass} />
+                          <Input
+                            {...field}
+                            type="date"
+                            min={startDate || undefined}
+                            className={inputClass}
+                          />
                         </FieldWithIcon>
+                      </FormControl>
+                      <FormMessage className="text-xs" />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <FormField
+                  control={form.control}
+                  name="startTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className={labelClass}>Start Time</FormLabel>
+                      <FormControl>
+                        <Input {...field} type="time" className={inputClass} />
+                      </FormControl>
+                      <FormMessage className="text-xs" />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="endTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className={labelClass}>End Time</FormLabel>
+                      <FormControl>
+                        <Input {...field} type="time" className={inputClass} />
                       </FormControl>
                       <FormMessage className="text-xs" />
                     </FormItem>
@@ -242,7 +309,9 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
                   <FormItem>
                     <FormLabel className={labelClass}>
                       Notes{" "}
-                      <span className="text-slate-300 dark:text-slate-600 font-normal">(optional)</span>
+                      <span className="text-slate-300 dark:text-slate-600 font-normal">
+                        (optional)
+                      </span>
                     </FormLabel>
                     <FormControl>
                       <Textarea
@@ -255,7 +324,6 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
                   </FormItem>
                 )}
               />
-
             </form>
           </Form>
         </div>
@@ -286,7 +354,7 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
                 "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white",
                 "shadow-sm hover:shadow-md hover:shadow-emerald-500/20",
                 "hover:-translate-y-px active:translate-y-0 transition-all duration-150",
-                "disabled:opacity-55 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none"
+                "disabled:opacity-55 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none",
               )}
             >
               {mutation.isPending ? (
@@ -303,7 +371,6 @@ export function EditAssignmentSheet({ assignment, isOpen, onClose }: EditAssignm
             </button>
           </div>
         </div>
-
       </SheetContent>
     </Sheet>
   );
